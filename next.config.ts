@@ -35,6 +35,16 @@ const nextConfig: NextConfig = {
   // for the client.
   devIndicators: false,
 
+  async headers() {
+    return [
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "wallprotectsolutions\\.vercel\\.app" }],
+        headers: [{ key: "X-Robots-Tag", value: "noindex" }],
+      },
+    ];
+  },
+
   /**
    * 301 redirects from the legacy WordPress URL structure (the old
    * frpinstallations.com Yoast sitemap) to the current routes, so old indexed
