@@ -114,9 +114,9 @@ h1, h2, h3, h4, h5, h6 {
   to { transform: scaleX(1); }
 }
 
-/* Ken Burns: slow zoom-out from 1.05x to 1.00x over a slide's dwell time. */
+/* Homepage carousel: subtle zoom-out within the visible hero frame. */
 @keyframes kenburns {
-  from { transform: scale(1.05); }
+  from { transform: scale(1.035); }
   to   { transform: scale(1.00); }
 }
 
@@ -676,4 +676,10 @@ img {
     padding-top: 4.5rem;
     padding-bottom: 5.5rem;
   }
+}
+
+/* Keep hash targets below the fixed header and breadcrumb. */
+main [id] { scroll-margin-top: 8rem; }
+@media (min-width: 768px) {
+  main [id] { scroll-margin-top: 13rem; }
 }

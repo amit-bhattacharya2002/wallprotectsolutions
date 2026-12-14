@@ -1,5 +1,6 @@
 {
-  "cover": "https://2u8xhjuusb19t6ck.public.blob.vercel-storage.com/projects/abbotsford-airport/cover.webp",
+  "cover": "https://2u8xhjuusb19t6ck.public.blob.vercel-storage.com/projects/abbotsford-airport/021.webp",
+  "coverAlt": "White smooth FRP wall panels in the Conair flight-simulator hydraulic room at Abbotsford Airport",
   "images": [
     {
       "src": "https://2u8xhjuusb19t6ck.public.blob.vercel-storage.com/projects/abbotsford-airport/001.webp",
@@ -84,6 +85,18 @@
     {
       "src": "https://2u8xhjuusb19t6ck.public.blob.vercel-storage.com/projects/abbotsford-airport/021.webp",
       "alt": "Abbotsford Airport — 021 Photo 2019 02 23 11 03 58 AM"
+    },
+    {
+      "src": "https://2u8xhjuusb19t6ck.public.blob.vercel-storage.com/projects/flight-simulator-room/001.webp",
+      "alt": "Flight Simulator Room — 001 Flight Simulator Room Wall Protection"
+    },
+    {
+      "src": "https://2u8xhjuusb19t6ck.public.blob.vercel-storage.com/projects/flight-simulator-room/002.webp",
+      "alt": "Flight Simulator Room — 002 Photo 2019 02 23 10 45 27 AM scaled"
+    },
+    {
+      "src": "https://2u8xhjuusb19t6ck.public.blob.vercel-storage.com/projects/flight-simulator-room/007.webp",
+      "alt": "Flight Simulator Room — 007 Photo 2019 03 03 1 59 45 PM 1"
     }
   ]
 }

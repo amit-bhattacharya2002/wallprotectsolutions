@@ -5,49 +5,53 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import type { FormEvent } from "react";
 import { createPortal } from "react-dom";
 import { useRouter } from "next/navigation";
-import { normalizeSearchValue, searchSite, type SearchEntry } from "@/app/data/search-index";
+import { normalizeSearchValue, searchDocs } from "@/app/lib/search/engine";
+import { searchTypeBadges, type SearchDoc } from "@/app/lib/search/types";
+import { useSearchIndex } from "@/app/lib/search/useSearchIndex";
+
+type PageEntry = SearchDoc & { badge: string };
 
 type SearchMode = "page" | "site";
 
-const pageEntries: SearchEntry[] = [
+const pageEntries: PageEntry[] = [
   {
     title: "UPCC Portfolio",
-    href: "/healthcare#upcc",
-    group: "page",
+    url: "/healthcare#upcc",
+    type: "page",
     badge: "This page",
-    description: "Urgent Primary Care Centre experience, clinic project pattern, and healthcare delivery proof.",
+    summary: "Urgent Primary Care Centre experience, clinic project pattern, and healthcare delivery proof.",
     keywords: ["upcc", "urgent primary care", "clinic", "portfolio", "projects", "healthcare work"],
   },
   {
     title: "Hospital Experience",
-    href: "/healthcare#hospitals",
-    group: "page",
+    url: "/healthcare#hospitals",
+    type: "page",
     badge: "This page",
-    description: "Major hospital environments, live-site renovation experience, and clinical project credibility.",
+    summary: "Major hospital environments, live-site renovation experience, and clinical project credibility.",
     keywords: ["hospital", "hospitals", "live site", "renovation", "clinical", "health authority"],
   },
   {
     title: "Healthcare Systems",
-    href: "/healthcare#systems",
-    group: "page",
+    url: "/healthcare#systems",
+    type: "page",
     badge: "This page",
-    description: "Wall protection, hygienic wall cladding, FRP, stainless protection, and support-space systems.",
+    summary: "Wall protection, hygienic wall cladding, FRP, stainless protection, and support-space systems.",
     keywords: ["systems", "wall protection", "hygienic cladding", "frp", "stainless", "altro", "acrovyn"],
   },
   {
     title: "Pre-Construction Support",
-    href: "/pre-construction",
-    group: "page",
+    url: "/pre-construction",
+    type: "page",
     badge: "Related",
-    description: "Specification review, budgeting, submittals, and product selection support before install.",
+    summary: "Specification review, budgeting, submittals, and product selection support before install.",
     keywords: ["pre construction", "specification", "budget", "submittal", "pricing", "coordination"],
   },
   {
     title: "Get a Quote",
-    href: "/quote",
-    group: "page",
+    url: "/quote",
+    type: "page",
     badge: "Action",
-    description: "Submit drawings, photos, project notes, or specifications for pricing support.",
+    summary: "Submit drawings, photos, project notes, or specifications for pricing support.",
     keywords: ["quote", "pricing", "estimate", "proposal", "submit", "project specifications"],
   },
 ];
@@ -64,7 +68,7 @@ function searchPage(query: string) {
   return pageEntries
     .map((entry) => {
       const haystack = normalizeSearchValue(
-        [entry.title, entry.description, entry.href, entry.badge, ...entry.keywords].filter(Boolean).join(" ")
+        [entry.title, entry.summary, entry.url, entry.badge, ...entry.keywords].filter(Boolean).join(" ")
       );
       const matchesAllTerms = terms.every((term) => haystack.includes(term));
 
@@ -73,7 +77,7 @@ function searchPage(query: string) {
       let score = 0;
       if (normalizeSearchValue(entry.title).includes(normalizedQuery)) score += 20;
       if (entry.keywords.some((keyword) => normalizeSearchValue(keyword).includes(normalizedQuery))) score += 14;
-      if (normalizeSearchValue(entry.description).includes(normalizedQuery)) score += 8;
+      if (normalizeSearchValue(entry.summary).includes(normalizedQuery)) score += 8;
 
       return { entry, score };
     })
@@ -90,15 +94,17 @@ export default function HealthcareHeroSearch() {
   const inputRef = useRef<HTMLInputElement>(null);
   const trimmedQuery = query.trim();
 
-  const results = useMemo(() => {
+  const { index } = useSearchIndex(isOpen);
+  const results = useMemo<(SearchDoc & { badge?: string })[]>(() => {
     if (mode === "page") return searchPage(trimmedQuery);
-    return trimmedQuery ? searchSite(trimmedQuery, 5) : searchSite("healthcare", 5);
-  }, [mode, trimmedQuery]);
+    if (!index) return [];
+    return searchDocs(index, trimmedQuery || "healthcare", 5);
+  }, [index, mode, trimmedQuery]);
 
   const helperText =
     mode === "page"
       ? "Search this healthcare page first, then jump to the matching section."
-      : "Search systems, services, manufacturers, projects, and resources across the website.";
+      : "Search products, services, manufacturers, projects and resources across the website.";
 
   useEffect(() => {
     if (!isOpen) return;
@@ -127,7 +133,7 @@ export default function HealthcareHeroSearch() {
     }
 
     if (results[0]) {
-      router.push(results[0].href);
+      router.push(results[0].url);
       setIsOpen(false);
     } else if (trimmedQuery) {
       setMode("site");
@@ -247,23 +253,31 @@ export default function HealthcareHeroSearch() {
                 {results.length > 0 ? (
                   results.slice(0, 5).map((result) => (
                     <Link
-                      key={`${result.href}-${result.title}`}
-                      href={result.href}
+                      key={`${result.url}-${result.title}`}
+                      href={result.url}
                       onClick={() => setIsOpen(false)}
                       className="group flex items-start justify-between gap-4 rounded-[0.85rem] border border-slate-200 bg-white px-4 py-3 text-left transition-colors hover:border-[#64A70B]/45 hover:bg-[#f8fafc]"
                     >
                       <span className="min-w-0">
                         <span className="mb-1 block text-[0.66rem] font-semibold uppercase tracking-[0.16em] text-[#64A70B]">
-                          {result.badge ?? (mode === "page" ? "This page" : "Result")}
+                          {result.badge ?? searchTypeBadges[result.type]}
                         </span>
                         <span className="block text-sm font-semibold text-[#0f172a]">{result.title}</span>
-                        <span className="mt-1 line-clamp-2 block text-xs leading-5 text-slate-500">{result.description}</span>
+                        <span className="mt-1 line-clamp-2 block text-xs leading-5 text-slate-500">{result.summary}</span>
                       </span>
                       <svg className="mt-1 h-4 w-4 shrink-0 text-slate-400 transition-transform group-hover:translate-x-1 group-hover:text-[#64A70B]" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M17 8l4 4m0 0l-4 4m4-4H3" />
                       </svg>
                     </Link>
                   ))
+                ) : mode === "site" ? (
+                  <p className="rounded-[0.85rem] border border-slate-200 bg-white px-4 py-4 text-sm text-slate-600" role="status">
+                    {index ? <>No results for &ldquo;{trimmedQuery}&rdquo;. </> : "Loading search… "}
+                    <Link href="/contact" onClick={() => setIsOpen(false)} className="font-semibold text-[#005EB8] hover:text-[#64A70B]">
+                      Contact our team
+                    </Link>{" "}
+                    for help finding what you need.
+                  </p>
                 ) : (
                   <button
                     type="button"

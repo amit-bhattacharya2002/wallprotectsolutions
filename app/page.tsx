@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/app/lib/metadata";
 import {
   Header,
   Hero,
@@ -5,7 +6,6 @@ import {
   Services,
   WhyFRP,
   Projects,
-  ContractorConfidence,
   Contact,
   Footer,
   FeaturedHealthcareProject,
@@ -17,10 +17,10 @@ import {
 } from "./components";
 import type { Metadata } from "next";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata("/", {
   // Homepage keeps the layout's default title; set only its self-canonical.
   alternates: { canonical: "/" },
-};
+});
 
 export default function Home() {
   return (
@@ -37,7 +37,6 @@ export default function Home() {
         <Testimonials />
         <ManufacturerStrip />
         <PreConstructionCTA />
-        <ContractorConfidence />
         <ResourcesPreview />
         <Contact />
       </main>

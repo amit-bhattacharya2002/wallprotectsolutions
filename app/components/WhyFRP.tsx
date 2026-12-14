@@ -1,37 +1,39 @@
-"use client";
-
+import { getStats } from "@/app/data/stats";
+import BondingShield from "./BondingShield";
 import Image from "next/image";
 import Link from "next/link";
 import { sitePhotos } from "@/app/data/site-photos";
 
+const [regions, years, bonding] = getStats("health-regions", "construction-years", "bonding");
+
 const stats = [
   {
-    number: "700+",
-    label: "Projects completed",
-    description: "Supply and install wall protection and hygienic systems across British Columbia for healthcare and institutional clients.",
+    heading: `${years.display} years`,
+    label: "Commercial construction experience",
+    description: "Our owner brings three decades of commercial contracting experience, including 10 years specializing in wall protection and specialty interior products.",
   },
   {
-    number: "20+",
-    label: "Years of commercial construction experience",
-    description: "GC-level construction background informing better trade coordination, specification support, and project delivery.",
+    heading: regions.display,
+    label: "BC health authority regions served",
+    description: "Our projects span the regions served by Fraser Health, Vancouver Coastal Health, Interior Health, Island Health and Northern Health.",
   },
   {
-    number: "16+",
-    label: "UPCC clinics completed",
-    description: "16+ Urgent Primary Care Centres completed across BC — more than any other wall protection subcontractor in the province.",
+    heading: "Healthcare",
+    label: "Specialist installation",
+    description: "Our teams coordinate wall protection with clinical requirements, infection control considerations and the work of other trades.",
   },
   {
-    number: "75%+",
-    label: "Healthcare work",
-    description: "Healthcare is not just one of our sectors — it is the core of our business. We understand the environments, the specs, and the expectations.",
+    heading: <BondingShield />,
+    label: bonding.display,
+    description: "Established bonding arrangements support larger and more complex commercial and institutional construction packages.",
   },
 ];
 
 const proofRows = [
   {
-    label: "Scope Control",
-    title: "Supply and install only",
-    description: "We keep product, procurement, installation quality, and warranty alignment under one accountable scope.",
+    label: "Preconstruction",
+    title: "Coordinated supply and installation",
+    description: "We review specifications, prepare preliminary budgets and plan procurement with the project team.",
   },
   {
     label: "Project Fit",
@@ -45,8 +47,8 @@ const proofRows = [
   },
   {
     label: "System Selection",
-    title: "Product-neutral recommendations",
-    description: "FRP is one option. We also work across welded hygienic systems, wall protection, FRL, wet wall, stainless, and Division 10.",
+    title: "Technical product recommendations",
+    description: "We compare products against the project specifications, expected traffic, cleaning requirements and budget.",
   },
 ];
 
@@ -58,18 +60,18 @@ export default function WhyFRP() {
         <div className="section-header reveal mx-auto mb-12 max-w-3xl text-center lg:mb-14">
           <span className="eyebrow">Why Choose Us</span>
           <h2 className="section-title mb-4">
-            Healthcare&apos;s trusted wall protection partner
+            Healthcare&apos;s trusted wall protection partner.
           </h2>
           <p className="section-lead mx-auto">
-            We are a specialist healthcare and institutional interior protection subcontractor — not a generalist installer. We supply and install complete systems and take responsibility for product selection, quality, and warranty alignment.
+            We specialize in the supply and installation of healthcare and institutional interior protection products. Our commercial construction background, manufacturer relationships and specialized installation experience allow us to deliver coordinated, specification-driven construction packages.
           </p>
         </div>
 
         <div className="reveal mb-12 grid overflow-hidden rounded-[1.5rem] border border-slate-200 bg-white shadow-[0_24px_70px_-46px_rgba(15,23,42,0.34)] lg:mb-14 lg:grid-cols-4">
           {stats.map((stat) => (
             <div key={stat.label} className="border-b border-slate-200 p-6 last:border-b-0 md:p-7 lg:border-b-0 lg:border-r lg:last:border-r-0">
-              <div className="mb-3 text-4xl font-semibold tracking-tight text-[#10233F] md:text-5xl">
-                {stat.number}
+              <div className="mb-3 text-3xl font-semibold tracking-tight text-[#10233F] xl:text-4xl">
+                {stat.heading}
               </div>
               <div className="mb-2 text-xs font-semibold uppercase tracking-[0.14em] text-[#4f8f16]">
                 {stat.label}
@@ -83,9 +85,9 @@ export default function WhyFRP() {
 
         <div className="grid lg:grid-cols-[0.92fr_1.08fr] gap-10 lg:gap-16 items-start">
           <div>
-            <span className="eyebrow">Why contractors choose us</span>
+            <span className="eyebrow">Project delivery</span>
             <h3 className="text-2xl md:text-3xl font-semibold text-[#0f172a] tracking-tight mb-4 leading-tight">
-              More than an installer — a construction partner
+              End-to-end contracting &amp; wall protection services
             </h3>
 
             <div
@@ -103,14 +105,14 @@ export default function WhyFRP() {
             </div>
 
             <p className="text-gray-600 leading-relaxed font-normal mb-6 text-base">
-              We focus on selecting the right system for the environment rather than promoting one manufacturer everywhere. Different wall protection and hygienic systems perform best in different applications, budgets, traffic patterns, and maintenance conditions.
+              From preconstruction support, product selection and procurement through to installation and project closeout, we provide a coordinated approach to every stage of our contracted scope.
             </p>
             <div className="border-y border-slate-200">
               {[
-                "Wall protection systems",
+                "Wall protection products",
                 "Hygienic cladding",
                 "FRP / FRL panels",
-                "Wet wall and stainless protection",
+                "Stainless steel protection and specialty cladding",
               ].map((item, index) => (
                 <div key={item} className="flex items-center gap-4 border-b border-slate-200 py-4 last:border-b-0">
                   <span className="w-7 shrink-0 text-xs font-semibold tabular-nums tracking-[0.16em] text-[#4f8f16]">

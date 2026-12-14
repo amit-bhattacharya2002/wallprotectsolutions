@@ -14,29 +14,34 @@ type StoryBeat = {
   photo: SitePhotoMeta;
 };
 
+// Copy: reviews/about.md §3 (verbatim). Photos are the existing placeholders.
 const BEATS: StoryBeat[] = [
   {
-    id: "foundation",
-    title: "Built on healthcare. Positioned for growth.",
-    body: "FRP Installations Inc. was founded with a background in commercial general contracting — which means we came into the wall protection space with a broader project understanding than most specialty subcontractors. We understand schedules, trade coordination, specification requirements, and the documentation demands of large institutional projects.",
+    id: "experience",
+    title: "Built on decades of construction experience.",
+    body: "FRP Installations Inc. is backed by three decades of commercial construction experience, including 10 years specializing in wall protection and architectural specialty products. Our general contracting background provides a strong understanding of construction schedules, trade coordination, specifications and project delivery.",
+    // TODO(photo): Owner Action Required — photo: Actual installation in progress.
     photo: sitePhotos.about.story,
   },
   {
     id: "healthcare",
-    title: "Healthcare is the core of the work.",
-    body: "Over 20 years, healthcare became the core of our business. We have now completed over 700 projects across British Columbia, with 75% or more of our work in healthcare and institutional environments — hospitals, clinics, UPCC facilities, long-term care, and medical office buildings.",
+    title: "Healthcare is at the core of our business.",
+    body: "Healthcare has become our primary area of expertise, with project experience across all five regional health authority regions in British Columbia. Our portfolio includes acute care hospitals, primary care centres, specialized clinical environments, mental health facilities, long-term care and private healthcare facilities.",
+    // TODO(photo): Owner Action Required — photo: Clinical project; Lions Gate angiography is a candidate.
     photo: sitePhotos.healthcare.featured,
   },
   {
-    id: "specialist",
-    title: "Not simply an FRP installer.",
-    body: "We are not simply an FRP installer. We are a specialist wall protection and hygienic systems subcontractor. We supply and install complete systems from leading manufacturers including Construction Specialties, Altro, Inpro, Panolam, Marlite, and others — selecting the right product for the application, not promoting a single brand.",
+    id: "products",
+    title: "Specialized products. Coordinated solutions.",
+    body: "Our extensive product knowledge and established manufacturer relationships allow us to deliver comprehensive wall protection, hygienic wall cladding and architectural specialty packages. We work with project teams to align product performance, architectural intent, technical requirements and construction budgets.",
+    // TODO(photo): Owner Action Required — photo: Completed healthcare installation showing several products.
     photo: sitePhotos.healthcare.hospital,
   },
   {
-    id: "name",
-    title: "A name that matches the work.",
-    body: "Over the next 12–18 months, we are transitioning from the FRP Installations Inc. brand toward Wall Protection Solutions Inc. — a name that better reflects the breadth of what we do and the clients we serve.",
+    id: "capabilities",
+    title: "Established expertise. Expanding capabilities.",
+    body: "As our business continues to evolve, we are expanding our architectural specialty product offerings, strengthening manufacturer relationships and developing our capacity to undertake increasingly complex construction projects across British Columbia and beyond.",
+    // TODO(photo): Owner Action Required — photo: Strong completed healthcare project photo.
     photo: sitePhotos.industries.healthcare,
   },
 ];
@@ -149,7 +154,7 @@ function StoryScroll() {
   const progress = useSpring(scrollYProgress, { stiffness: 90, damping: 28, mass: 0.28 });
 
   return (
-    <div ref={scrollRef} className="relative h-[280vh] bg-white">
+    <div ref={scrollRef} className="relative h-[360vh] bg-white">
       <div className="sticky top-16 flex h-[calc(100svh-4rem)] items-center overflow-hidden bg-white lg:top-[4.5rem] lg:h-[calc(100svh-4.5rem)]">
         <div className="mx-auto grid h-full w-full max-w-7xl items-center gap-10 px-6 py-10 md:grid-cols-[1.05fr_0.95fr] md:gap-12 lg:gap-16 lg:px-8 lg:py-14">
           <div className="flex min-h-0 flex-col justify-center">

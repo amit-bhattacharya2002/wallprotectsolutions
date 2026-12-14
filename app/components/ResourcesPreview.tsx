@@ -26,12 +26,12 @@ export default function ResourcesPreview() {
     <section className="section-shell bg-white border-t border-gray-100">
       <div className="max-w-7xl mx-auto px-6 lg:px-8">
         <div className="section-header reveal mx-auto mb-12 max-w-3xl text-center">
-          <span className="eyebrow">Healthcare Knowledge Centre</span>
+          <span className="eyebrow">Knowledge Centre</span>
           <h2 className="section-title mb-4">
-            Field-informed guidance for healthcare wall protection
+            Practical knowledge backed by real-world experience.
           </h2>
           <p className="section-lead mx-auto">
-            Practical content for general contractors, project managers, architects, and specification writers working through clinical room requirements, hygienic wall systems, and long-term maintenance decisions.
+            Technical information and practical guidance for architects, specification writers, general contractors, project managers and healthcare facility professionals. Explore wall protection products, hygienic cladding, clinical applications, installation considerations and long-term maintenance requirements.
           </p>
         </div>
 
@@ -39,7 +39,7 @@ export default function ResourcesPreview() {
           <div>
             <div className="mb-5 flex items-end justify-between gap-4 border-b border-slate-200 pb-4">
               <div>
-                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#4f8f16]">Selected healthcare notes</p>
+                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#4f8f16]">Technical Articles &amp; Resources</p>
               </div>
               <span className="hidden text-xs font-medium uppercase tracking-[0.14em] text-slate-400 sm:block">Clinical rooms / surfaces / systems</span>
             </div>
@@ -80,7 +80,7 @@ export default function ResourcesPreview() {
                 href="/resources"
                 className="inline-flex items-center gap-2 font-medium text-[#64A70B] transition-all hover:gap-3 hover:text-[#4f8f16]"
               >
-                Explore the healthcare knowledge centre
+                Explore the Knowledge Centre
                 <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
                 </svg>
@@ -93,9 +93,9 @@ export default function ResourcesPreview() {
                 the two don't wrap side-by-side awkwardly at tablet widths. */}
             <div className="mb-8 flex flex-col gap-4 max-lg:items-center max-lg:text-center lg:flex-row lg:items-center lg:justify-between lg:text-left">
               <div>
-                <span className="eyebrow mb-3">Popular Questions</span>
+                <span className="eyebrow mb-3">Frequently Asked Questions</span>
                 <h3 className="text-2xl md:text-3xl font-semibold text-[#0f172a] tracking-tight">
-                  Fast answers for project teams
+                  Common questions from project teams
                 </h3>
               </div>
               <Link

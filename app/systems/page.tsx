@@ -1,92 +1,55 @@
+import { pageMetadata } from "@/app/lib/metadata";
+import type { Metadata } from "next";
+import { products, type ProductId } from "@/app/data/products";
 import { Footer, Header, PageHero } from "@/app/components";
 import Link from "next/link";
 import { sitePhotos } from "@/app/data/site-photos";
 
-export const metadata = {
-  title: "Wall Protection Systems & Products | FRP Installations Inc. | Wall Protection Solutions",
-  description: "Supply and installation of wall protection systems, hygienic wall cladding, FRP/FRL panels, PVC liner systems, wet wall systems, stainless protection, and architectural specialties across British Columbia.",
+// Copy: reviews/products.md §7 (verbatim). Directory rows read from app/data/products.ts.
+const heroIntro =
+  "We provide interior protection products, hygienic wall cladding and architectural specialties for healthcare, institutional and commercial environments across British Columbia and beyond.";
+
+export const metadata: Metadata = pageMetadata("/systems", {
+  title: "Architectural Wall Protection & Specialty Products | FRP Installations Inc. | Wall Protection Solutions",
+  description: heroIntro,
+});
+
+const tags: Record<ProductId, string[]> = {
+  "wall-protection": ["Acrovyn", "Inpro", "Ricochet"],
+  "hygienic-cladding": ["Altro Whiterock", "Puraguard", "True North"],
+  "frl-decorative": ["Panolam FRL", "HardStop", "400+ Colours"],
+  stainless: ["Custom Fabrication", "Corner Guards", "Wall End Caps"],
+  frp: ["Glasbord", "Exceliner", "Glasliner"],
+  "wet-wall": ["Avonite", "Solid Surface"],
+  "architectural-specialties": ["Expansion Joints", "Entrance Mats", "Cubicle Tracks"],
+  washroom: ["Toilet Partitions", "Grab Bars", "Dispensers"],
+  "pvc-liner": ["Octaform", "Clean 16", "Agricultural"],
 };
 
-const systems = [
-  {
-    number: "01",
-    name: "Wall Protection Systems",
-    href: "/systems/wall-protection",
-    description: "Construction Specialties Acrovyn, Inpro, and Ricochet crash rails, corner guards, wall guards, handrails, and door and frame protection. BC distributor for C/S.",
-    tags: ["Acrovyn", "Inpro", "Ricochet", "Crash Rails", "Corner Guards"],
-  },
-  {
-    number: "02",
-    name: "Hygienic Wall Cladding",
-    href: "/systems/hygienic-wall-cladding",
-    description: "Altro Whiterock welded seamless systems, Altro Puraguard, True North, and AM-Clad. Altro-trained and approved installer. The right system matched to the infection-control requirement.",
-    tags: ["Altro Whiterock", "Puraguard", "True North", "AM-Clad", "Seamless"],
-  },
-  {
-    number: "03",
-    name: "FRP Wall Systems",
-    href: "/systems/frp-wall-systems",
-    description: "Traditional and decorative Fiberglass Reinforced Plastic panels from Valto (Glasbord, Varietex), Stabilit/Graham (Exceliner, Glasliner), Marlite, Panolam, and Nudo.",
-    tags: ["Glasbord", "Exceliner", "Glasliner", "Marlite", "Healthcare"],
-  },
-  {
-    number: "04",
-    name: "FRL / Decorative Wall Systems",
-    href: "/systems/frl-decorative",
-    description: "Panolam FRL (400+ colours), Formica HardStop, and Marlite decorative lines for healthcare corridors, public spaces, and institutional interiors requiring a finished appearance.",
-    tags: ["Panolam FRL", "HardStop", "400+ Colours", "Healthcare Corridors"],
-  },
-  {
-    number: "05",
-    name: "PVC Liner Systems",
-    href: "/systems/pvc-liner",
-    description: "Direct-to-stud PVC structural liner systems from Octaform, Clean 16, EZ Liner, AG-Tuf, and DelPro for industrial, agricultural, food processing, and washdown environments.",
-    tags: ["Octaform", "Clean 16", "Industrial", "Washdown", "Agricultural"],
-  },
-  {
-    number: "06",
-    name: "Wet Wall Systems",
-    href: "/systems/wet-wall",
-    description: "Avonite Wet Walls solid surface systems for healthcare washrooms, shower rooms, and wet areas requiring a seamless, waterproof, high-quality wall surface.",
-    tags: ["Avonite", "Healthcare Washrooms", "Solid Surface", "Waterproof"],
-  },
-  {
-    number: "07",
-    name: "Architectural Specialties / Division 10",
-    href: "/systems/architectural-specialties",
-    description: "Expansion joint covers, entrance mat systems, cubicle curtain tracks and curtains, and door and frame protection — primarily through Construction Specialties and Inpro.",
-    tags: ["Expansion Joints", "Entrance Mats", "Cubicle Tracks", "Division 10"],
-  },
-  {
-    number: "08",
-    name: "Stainless Protection",
-    href: "/systems/stainless-protection",
-    description: "Custom-fabricated stainless steel corner protection, wall end caps, and wall cladding for food processing, commercial kitchens, and environments requiring premium metal protection.",
-    tags: ["Custom Fabrication", "Food Processing", "Commercial Kitchen"],
-  },
-];
+const systems = products.map((p, i) => ({
+  number: String(i + 1).padStart(2, "0"),
+  name: p.name,
+  href: p.route,
+  description: p.description,
+  tags: tags[p.id],
+}));
 
 export default function SystemsPage() {
   return (
     <>
       <Header />
       <main>
+        {/* TODO(photo): Owner Action Required — replace the hero with a representative healthcare project. */}
         <PageHero
           visual="photo"
           backgroundPhoto={sitePhotos.systems.wallProtectionProducts}
-          title="Wall protection systems & products"
-          subtitle="We supply and install the complete range of interior protection systems for healthcare, institutional, and commercial construction across British Columbia."
+          eyebrow="OUR PRODUCTS"
+          title="Architectural Wall Protection & Specialty Products"
+          subtitle={heroIntro}
           subtitleClassName="text-lg md:text-xl"
-          breadcrumb="Systems & Products"
-          quickLinksTitle="Systems"
-          quickLinks={[
-            { label: "Wall Protection", href: "/systems/wall-protection" },
-            { label: "Hygienic Wall Cladding", href: "/systems/hygienic-wall-cladding" },
-            { label: "FRP Wall Systems", href: "/systems/frp-wall-systems" },
-            { label: "FRL / Decorative", href: "/systems/frl-decorative" },
-            { label: "PVC Liner", href: "/systems/pvc-liner" },
-            { label: "Wet Wall", href: "/systems/wet-wall" },
-          ]}
+          breadcrumb="Products Overview"
+          quickLinksTitle="Products"
+          quickLinks={products.map((p) => ({ label: p.shortName, href: p.route }))}
         />
 
         {/* Systems list */}
@@ -94,7 +57,7 @@ export default function SystemsPage() {
           <div className="max-w-7xl mx-auto px-6 lg:px-8">
             <div className="max-w-3xl mb-12">
               <p className="text-gray-500 leading-relaxed font-normal text-base md:text-lg">
-                We focus on selecting the right system for the environment, not promoting a single manufacturer. Different systems perform best in different applications, budgets, and maintenance conditions.
+                We select products based on application, architectural intent, performance, budget and long-term maintenance requirements. Our established manufacturer relationships allow us to recommend solutions suited to each facility.
               </p>
             </div>
             <div className="border-t border-gray-200">

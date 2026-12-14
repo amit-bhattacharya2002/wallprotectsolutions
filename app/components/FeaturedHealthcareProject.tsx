@@ -2,19 +2,19 @@ import Image from "next/image";
 import Link from "next/link";
 import ParallaxBackground from "./ParallaxBackground";
 
-const partners = ["Construction Specialties", "Altro", "Inpro", "Panolam", "Marlite", "Valto"];
+const partners = ["Construction Specialties", "Inpro"];
 const lilyDtesImages = [
   {
     src: "/actualphotos/lily-dtes-lounge.png",
-    alt: "Lily's DTES Health Centre waiting area with feature wall and seating",
+    alt: "Lily's Community Health Centre waiting area with feature wall and seating",
   },
   {
     src: "/actualphotos/lily-dtes-feature-wall.png",
-    alt: "Lily's DTES Health Centre glass feature wall and stairwell",
+    alt: "Lily's Community Health Centre glass feature wall and stairwell",
   },
   {
     src: "/actualphotos/lily-dtes-corridor.png",
-    alt: "Lily's DTES Health Centre clinical corridor with wall protection",
+    alt: "Lily's Community Health Centre clinical corridor with wall protection",
   },
 ];
 
@@ -32,20 +32,17 @@ export default function FeaturedHealthcareProject() {
           <div className="reveal lg:sticky lg:top-28">
             <span className="eyebrow">Featured Case Study</span>
             <h2 className="section-title section-title-dark mt-3 mb-5 [text-shadow:_0_3px_18px_rgb(7_21_34_/_0.48)]">
-              Lily&apos;s DTES Health Centre
+              Lily&apos;s Community Health Centre
             </h2>
             <p className="section-lead section-lead-dark [text-shadow:_0_2px_14px_rgb(7_21_34_/_0.42)]">
-              A full healthcare interior protection package in Vancouver&apos;s
-              Downtown Eastside, combining hygienic wall cladding, FRP, wall
-              protection, and architectural specialties under one coordinated
-              scope.
+              A comprehensive interior wall protection package for Vancouver Coastal Health in Vancouver’s Downtown Eastside, combining decorative and impact-resistant finishes from multiple manufacturers under one coordinated supply and installation scope.
             </p>
 
             <div className="mt-8 grid gap-4 border-y border-white/10 py-6 sm:grid-cols-2">
               {[
-                { label: "Project Value", value: "~$550K" },
-                { label: "Scope", value: "Full interior protection" },
-                { label: "Systems", value: "Altro Whiterock, FRP, wall protection" },
+                { label: "Health authority", value: "Vancouver Coastal Health" },
+                { label: "Scope", value: "Comprehensive wall protection" },
+                { label: "Facility", value: "Community health centre" },
                 { label: "Location", value: "Vancouver, BC" },
               ].map((stat) => (
                 <div key={stat.label} className="border-t border-white/10 pt-4 first:border-t-0 sm:[&:nth-child(-n+2)]:border-t-0">
@@ -61,12 +58,10 @@ export default function FeaturedHealthcareProject() {
 
             <div className="mt-7 border-l-2 border-[#64A70B] pl-5">
               <p className="text-[0.72rem] font-semibold uppercase tracking-[0.18em] text-[#9BCB4A]">
-                Why it matters
+                Project highlights
               </p>
               <p className="mt-2 text-sm font-medium leading-6 text-white/84 [text-shadow:_0_2px_12px_rgb(7_21_34_/_0.42)]">
-                This is the kind of project that signals premium capability:
-                multi-system scope, healthcare expectations, and careful
-                coordination with the broader construction team.
+                We coordinated the installation of multiple manufacturers’ products throughout the facility, balancing architectural design, durability and clinical requirements.
               </p>
             </div>
 
@@ -115,9 +110,9 @@ export default function FeaturedHealthcareProject() {
 
             <div className="mt-6 grid gap-4 border-t border-white/10 pt-6 sm:grid-cols-3">
               {[
-                "Healthcare build-out",
-                "Multi-manufacturer package",
-                "Coordinated supply & install",
+                "Acrovyn in woodgrain and solid colours, HRB-4C handrails and SSM corner guards",
+                "16-gauge Type 304 stainless steel corner protection",
+                "Inpro Continuum, Ricochet flexible wall protection and FRP wall panels",
               ].map((item) => (
                 <div key={item} className="flex items-start gap-3 text-sm text-white/72">
                   <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#64A70B]" />
@@ -130,7 +125,7 @@ export default function FeaturedHealthcareProject() {
 
         {/* Manufacturer partners bar */}
         <div className="mt-16 flex flex-col gap-4 border-t border-white/10 pt-8 max-lg:items-center max-lg:text-center lg:flex-row lg:items-center lg:text-left">
-          <p className="shrink-0 text-xs font-medium uppercase tracking-wider text-white/30">Key manufacturer partners</p>
+          <p className="shrink-0 text-xs font-medium uppercase tracking-wider text-white/30">Featured manufacturers</p>
           <div className="flex flex-1 flex-wrap justify-center gap-x-6 gap-y-2 text-center lg:justify-start lg:text-left">
             {partners.map((name, i) => (
               <span key={name} className="text-sm text-white/50 font-medium">
@@ -139,7 +134,7 @@ export default function FeaturedHealthcareProject() {
             ))}
           </div>
           <Link href="/manufacturers" className="shrink-0 text-xs font-medium text-[#9BCB4A] transition-colors hover:text-white max-lg:mx-auto lg:ml-auto">
-            All partners →
+            All manufacturers →
           </Link>
         </div>
       </div>

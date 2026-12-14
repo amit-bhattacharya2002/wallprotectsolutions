@@ -1,4 +1,4 @@
-import type { Project } from "@/app/data/projects";
+import type { PublicProject as Project } from "@/app/lib/project-display";
 import { projectHasMedia } from "@/app/lib/project-gallery";
 import ProjectImage from "./ProjectImage";
 
@@ -34,7 +34,7 @@ export default function ProjectCover({
 
   return (
     <ProjectImage
-      src={project.image}
+      src={project.photos.cover}
       alt={alt}
       variant={variant}
       priority={priority}

@@ -5,14 +5,17 @@ interface RelatedHealthcareResourcesProps {
   slugs: string[];
   title?: string;
   intro?: string;
+  /** Small label above the title; pass null to omit. */
+  eyebrow?: string | null;
   dark?: boolean;
   className?: string;
 }
 
 export default function RelatedHealthcareResources({
   slugs,
-  title = "Related Healthcare Resources",
+  title = "Related Resources",
   intro = "Field-informed guidance for healthcare wall protection, hygienic surfaces, and specification decisions.",
+  eyebrow = "Knowledge Centre",
   dark = false,
   className = "",
 }: RelatedHealthcareResourcesProps) {
@@ -25,9 +28,11 @@ export default function RelatedHealthcareResources({
   return (
     <div className={`${dark ? "border-white/10 bg-white/5 text-white" : "border-slate-200 bg-[#f8fafc] text-[#0f172a]"} border p-6 lg:p-8 ${className}`}>
       <div className="mb-5 max-w-2xl">
-        <p className={`mb-2 text-xs font-semibold uppercase tracking-[0.18em] ${dark ? "text-[#9BCB4A]" : "text-[#64A70B]"}`}>
-          Knowledge Centre
-        </p>
+        {eyebrow ? (
+          <p className={`mb-2 text-xs font-semibold uppercase tracking-[0.18em] ${dark ? "text-[#9BCB4A]" : "text-[#64A70B]"}`}>
+            {eyebrow}
+          </p>
+        ) : null}
         <h3 className="text-2xl font-semibold tracking-tight">{title}</h3>
         {intro ? (
           <p className={`mt-3 text-sm leading-relaxed ${dark ? "text-white/68" : "text-slate-600"}`}>

@@ -1,9 +1,12 @@
 import Link from "next/link";
-import { getProjectsBySlugs } from "@/app/data/projects";
+import { getProjectsBySlugs, projects as allProjects } from "@/app/data/projects";
+import type { ProductId } from "@/app/data/products";
 
 interface SystemProjectsListProps {
   systemName: string;
   projectSlugs: readonly string[];
+  /** When set, only projects whose record lists this product are shown, plus a filtered directory link. */
+  productId?: ProductId;
   className?: string;
   variant?: "light" | "dark";
 }
@@ -11,10 +14,12 @@ interface SystemProjectsListProps {
 export default function SystemProjectsList({
   systemName,
   projectSlugs,
+  productId,
   className = "",
   variant = "light",
 }: SystemProjectsListProps) {
-  const projects = getProjectsBySlugs(projectSlugs);
+  const projects = getProjectsBySlugs(projectSlugs).filter((project) => !productId || project.productCategories.includes(productId));
+  const total = productId ? allProjects.filter((project) => project.productCategories.includes(productId)).length : 0;
   if (projects.length === 0) return null;
 
   const isDark = variant === "dark";
@@ -48,6 +53,14 @@ export default function SystemProjectsList({
           </li>
         ))}
       </ul>
+      {productId && total > projects.length ? (
+        <Link
+          href={`/projects?product=${productId}#all`}
+          className={`mt-4 inline-flex text-sm font-semibold ${isDark ? "text-white hover:text-[#9BCB4A]" : "text-[#005EB8] hover:text-[#64A70B]"}`}
+        >
+          View all {total} {systemName} projects →
+        </Link>
+      ) : null}
     </div>
   );
 }

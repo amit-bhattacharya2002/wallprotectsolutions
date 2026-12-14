@@ -1,12 +1,14 @@
+import { pageMetadata } from "@/app/lib/metadata";
+import type { Metadata } from "next";
 import { Header, Footer, PageHero, SitePhoto } from "@/app/components";
 import { resourceArticles } from "@/app/data/resources";
 import Link from "next/link";
 import { sitePhotos } from "@/app/data/site-photos";
 
-export const metadata = {
-  title: "Healthcare Knowledge Centre | FRP Installations Inc. | Wall Protection Solutions",
-  description: "Healthcare wall systems knowledge centre for GCs, architects, and project teams. Guidance on sink splash zones, utility rooms, hygienic cladding, FRP, FRL, Acrovyn, and wall protection systems.",
-};
+export const metadata: Metadata = pageMetadata("/resources", {
+  title: "Knowledge Centre | FRP Installations Inc. | Wall Protection Solutions",
+  description: "Knowledge Centre articles for GCs, architects and project teams: sink splash zones, utility rooms, hygienic cladding, FRP, FRL, Acrovyn and Wall Protection Products.",
+});
 
 export default function ResourcesPage() {
   return (
@@ -15,8 +17,8 @@ export default function ResourcesPage() {
       <main>
         <PageHero
           visual="editorial"
-          eyebrow="Healthcare Knowledge Centre"
-          title="Healthcare wall systems knowledge centre"
+          eyebrow="Knowledge Centre"
+          title="Knowledge Centre"
           subtitle="Field-informed guidance for GCs, project managers, architects, and specification writers working with healthcare wall protection, hygienic surfaces, and clinical interior finish decisions."
           quickLinksTitle="Quick links"
           quickLinks={[

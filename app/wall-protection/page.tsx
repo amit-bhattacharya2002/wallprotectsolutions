@@ -1,61 +1,23 @@
+import { pageMetadata } from "@/app/lib/metadata";
+import { benefits } from "@/app/data/benefits";
+import { product } from "@/app/data/products";
 import { PageHero, Footer, Header, SitePhoto } from "@/app/components";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { sitePhotos } from "@/app/data/site-photos";
 
-export const metadata: Metadata = {
-  title: "Wall Protection Panels & Systems",
+export const metadata: Metadata = pageMetadata("/wall-protection", {
+  title: "Wall Protection Panels & Products",
   description:
     "FRP panels and wall protection solutions for commercial, industrial, and healthcare applications across British Columbia. Supply and installation from leading manufacturers.",
   alternates: { canonical: "/wall-protection" },
-};
+});
 
-const frpBenefits = [
-  {
-    slug: "cost-effective",
-    title: "Cost Effective",
-    description: "FRP Panels are a cost effective, readily available, and easy to install building material system compared to other wall covering solutions.",
-  },
-  {
-    slug: "corrosion-resistance",
-    title: "Corrosion Resistance",
-    description: "FRP Panels are protected against corrosion by a wide range of chemicals and are unaffected by moisture or being immersed in water.",
-  },
-  {
-    slug: "impact-resistance",
-    title: "Impact Resistance",
-    description: "FRP panels will not permanently deform or break under impact, making them ideal for high-traffic areas.",
-  },
-  {
-    slug: "lightweight",
-    title: "Lightweight",
-    description: "FRP is a lightweight material that helps reduce installation and maintenance costs significantly.",
-  },
-  {
-    slug: "high-strength",
-    title: "High Strength",
-    description: "FRP Panels have great flexural strength, beating timber, and pound-for-pound is usually stronger than common metals.",
-  },
-  {
-    slug: "flexibility",
-    title: "Flexibility",
-    description: "FRP is more than three times as rigid as lumber and will not deform permanently, adapting to various surfaces.",
-  },
-  {
-    slug: "thermal-properties",
-    title: "Thermal Properties",
-    description: "FRP has low thermal conductivity which makes it a good insulator for temperature-sensitive environments.",
-  },
-  {
-    slug: "electrical-properties",
-    title: "Electrical Properties",
-    description: "FRP Panels are non-conductive and do not need to be grounded due to their high dielectric capability.",
-  },
-];
+
 
 const frpManufacturers = [
-  { name: "Graham", type: "FRP", href: "/wall-protection/manufacturers/graham" },
-  { name: "Crane Composites", type: "FRP", href: "/wall-protection/manufacturers/crane-composites" },
+  { name: "Stabilit / Graham", type: "FRP", href: "/wall-protection/manufacturers/stabilit-graham" },
+  { name: "Valto", type: "FRP", href: "/wall-protection/manufacturers/valto" },
   { name: "Marlite", type: "FRP", href: "/wall-protection/manufacturers/marlite" },
   { name: "Nudo", type: "FRP", href: "/wall-protection/manufacturers/nudo" },
   { name: "Panolam", type: "FRP", href: "/wall-protection/manufacturers/panolam" },
@@ -65,7 +27,7 @@ const frpManufacturers = [
 const otherProducts = [
   {
     name: "FRL Panels",
-    description: "Fire-rated laminate panels for applications requiring fire resistance ratings.",
+    description: "Fiber Reinforced Laminate panels.",
     brands: ["Pionite", "Nevamar", "Panolam"],
   },
   {
@@ -80,7 +42,7 @@ const otherProducts = [
   },
   {
     name: "Korogard Wall Protection",
-    description: "Rigid thermoset wall protection with superior durability.",
+    description: "Rigid thermoset wall protection with durability.",
     brands: ["Korogard"],
   },
   {
@@ -94,7 +56,6 @@ const applications = [
   { name: "Restaurants" },
   { name: "Commercial Kitchens" },
   { name: "Grocery Stores" },
-  { name: "Walk-in Coolers & Freezers" },
   { name: "Food Processing Plants" },
   { name: "Bathrooms" },
   { name: "Hospitals" },
@@ -122,14 +83,14 @@ export default function WallProtectionPage() {
           visual="photo"
           backgroundPhoto={sitePhotos.wallProtection}
           title="Wall Protection Panels"
-          subtitle="FRP panels and wall protection solutions for healthcare, commercial, and industrial applications across BC. Prefer a system overview? Start with our systems library."
+          subtitle="FRP panels and wall protection solutions for healthcare, commercial, and industrial applications across BC. Prefer a product overview? Start with our products directory."
           breadcrumb="Products"
-          quickLinksTitle="Systems"
+          quickLinksTitle="Products"
           quickLinks={[
-            { label: "Wall Protection Systems", href: "/systems/wall-protection" },
-            { label: "Hygienic Wall Cladding", href: "/systems/hygienic-wall-cladding" },
-            { label: "FRP Wall Systems", href: "/systems/frp-wall-systems" },
-            { label: "All Systems", href: "/systems" },
+            { label: product("wall-protection").name, href: product("wall-protection").route },
+            { label: product("hygienic-cladding").name, href: product("hygienic-cladding").route },
+            { label: product("frp").name, href: product("frp").route },
+            { label: "All Products", href: "/systems" },
             { label: "Get a Quote", href: "/quote" },
           ]}
         />
@@ -144,14 +105,14 @@ export default function WallProtectionPage() {
                 </h2>
                 <div className="space-y-4 text-gray-600 leading-relaxed font-normal">
                   <p>
-                    Fiberglass Reinforced Plastic Panels (FRP Panels) are flexible composite panels 
-                    constructed from a polymer matrix and reinforced with fiberglass. Where durability, 
+                    Fibreglass Reinforced Plastic Panels (FRP Panels) are flexible composite panels
+                    constructed from a polymer matrix and reinforced with fibreglass. Where durability, 
                     strength, impact resistance, and sanitation are key requirements, FRP Panels check 
                     all these boxes and more.
                   </p>
                   <p>
                     FRP Panels are a cost-effective &quot;wall covering&quot; and &quot;wall protection&quot; solution 
-                    compared to other wall covering systems due to their relatively low cost, 
+                    compared to other wall covering products due to their relatively low cost, 
                     availability, and ease of installation.
                   </p>
                   <p>
@@ -203,20 +164,20 @@ export default function WallProtectionPage() {
           </div>
         </section>
 
-        {/* Why FRP Section */}
+        {/* Why Wall Protection Section */}
         <section className="brand-blue-surface py-20 lg:py-28">
           <div className="max-w-7xl mx-auto px-6 lg:px-8">
             <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 mb-16">
               <div>
                 <h2 className="text-3xl md:text-4xl font-semibold text-white tracking-tight mb-4">
-                  Why FRP?
+                  Why Wall Protection?
                 </h2>
                 <p className="text-white/80 font-normal max-w-2xl">
-                  FRP panels offer numerous advantages that make them the preferred choice for wall protection.
+                  Select products suited to the demands of each environment.
                 </p>
               </div>
               <Link
-                href="/frp-benefits"
+                href="/why-wall-protection"
                 className="inline-flex items-center gap-2 text-white/80 hover:text-white font-medium transition-colors shrink-0"
               >
                 View all benefits
@@ -226,10 +187,10 @@ export default function WallProtectionPage() {
               </Link>
             </div>
             <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-              {frpBenefits.map((benefit, index) => (
+              {benefits.map((benefit, index) => (
                 <Link 
                   key={benefit.slug} 
-                  href={`/frp-benefits/${benefit.slug}`}
+                  href={`/why-wall-protection#${benefit.slug}`}
                   className="group bg-white/5 backdrop-blur-sm border border-white/10 rounded-xl p-6 hover:bg-white/10 hover:border-[#005EB8]/50 transition-all"
                 >
                   <div className="text-sm text-[#64A70B] font-medium mb-3">0{index + 1}</div>
@@ -347,10 +308,6 @@ export default function WallProtectionPage() {
                   <div className="bg-white/10 backdrop-blur-sm rounded-xl p-6 text-center">
                     <div className="text-4xl font-bold text-white mb-2">20+</div>
                     <div className="text-white/80 text-sm">Applications</div>
-                  </div>
-                  <div className="bg-white/10 backdrop-blur-sm rounded-xl p-6 text-center">
-                    <div className="text-4xl font-bold text-white mb-2">12</div>
-                    <div className="text-white/80 text-sm">Month Warranty</div>
                   </div>
                 </div>
               </div>

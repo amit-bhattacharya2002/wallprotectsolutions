@@ -2,24 +2,28 @@ import Link from "next/link";
 
 const supportSteps = [
   {
+    phase: "Design Development",
+    description: "Product recommendations, preliminary budgets, specification support and technical consultation.",
+  },
+  {
     phase: "Tender",
-    title: "Scope review and budget pricing",
-    description: "We review drawings, specs, alternates, and risk areas so the number going in is tied to a buildable scope.",
+    description: "Drawing and specification review, detailed estimating, scope clarification and value engineering.",
   },
   {
     phase: "Submittals",
-    title: "Samples, data sheets, and shop drawings",
-    description: "We prepare the package project teams need to keep approvals moving across manufacturers and system types.",
+    description: "Samples, technical data, shop drawings and coordination of product approvals.",
   },
   {
     phase: "Procurement",
-    title: "Lead times and substitutions",
-    description: "We flag long-lead materials early and recommend practical alternates when schedule or budget pressure appears.",
+    description: "Manufacturer coordination, material availability, lead times and delivery planning.",
   },
   {
-    phase: "Site",
-    title: "Transitions and closeout",
-    description: "We coordinate details at corners, doors, wet zones, adjacent finishes, and documentation before they become field issues.",
+    phase: "Installation",
+    description: "Site coordination, phased installation, technical detailing and quality workmanship.",
+  },
+  {
+    phase: "Project Closeout",
+    description: "Deficiency resolution, warranty documentation, maintenance information and closeout submittals.",
   },
 ];
 
@@ -30,20 +34,22 @@ export default function PreConstructionCTA() {
         <div className="grid gap-12 lg:grid-cols-[0.86fr_1.14fr] lg:gap-16 lg:items-start">
           <div className="reveal">
             <div className="mb-6 border-b border-slate-200 pb-6">
-              <span className="eyebrow">Pre-Construction Support</span>
+              <span className="eyebrow">Preconstruction Support</span>
               <h2 className="section-title mb-4 max-w-xl">
-                We work best when we&apos;re involved early
+                Better project outcomes start with early collaboration.
               </h2>
               <p className="section-lead text-sm md:text-base">
-                Wall protection and hygienic cladding scopes are frequently value-engineered, and often incorrectly. Getting us involved during design development or tender means the budget, product selection, and field details are tied together early.
+                Early involvement allows us to work with architects, consultants, general contractors and owners to identify suitable products, establish realistic budgets, evaluate alternatives and address installation requirements before construction begins.
               </p>
             </div>
             <ul className="mb-8 space-y-3">
               {[
-                "Specification and product alignment",
-                "Budget pricing for healthcare and institutional work",
-                "Value engineering that protects performance",
-                "Submittals, samples, and closeout support",
+                "Specification review and product recommendations",
+                "Preliminary budgets and tender pricing",
+                "Value engineering and alternatives",
+                "Technical details and installation planning",
+                "Availability and procurement planning",
+                "Samples, technical submittals and shop drawings",
               ].map((item) => (
                 <li key={item} className="flex items-start gap-3 text-gray-600 text-sm">
                   <svg className="w-4 h-4 text-[#64A70B] mt-0.5 shrink-0" fill="currentColor" viewBox="0 0 20 20">
@@ -55,7 +61,7 @@ export default function PreConstructionCTA() {
             </ul>
             <div className="flex flex-col gap-4 max-sm:items-center sm:flex-row sm:items-center">
               <Link href="/pre-construction" className="inline-flex items-center gap-2 rounded-full bg-[#005EB8] px-6 py-3 font-medium text-white transition-colors hover:bg-[#004A91]">
-                Pre-construction services
+                Preconstruction services
               </Link>
               <Link href="/contact" className="inline-flex items-center gap-2 text-sm font-medium text-[#64A70B] transition-all hover:gap-3 hover:text-[#4f8f16]">
                 Discuss a project
@@ -70,20 +76,19 @@ export default function PreConstructionCTA() {
             <div className="overflow-hidden rounded-[1.25rem] border border-slate-200 bg-[#f8fafc]">
               <div className="grid border-b border-slate-200 bg-white px-5 py-4 text-xs font-semibold uppercase tracking-[0.16em] text-slate-500 sm:grid-cols-[0.34fr_0.66fr] md:px-6">
                 <span>Phase</span>
-                <span className="hidden sm:block">How we reduce scope risk</span>
+                <span className="hidden sm:block">How we support project teams</span>
               </div>
               {supportSteps.map((item) => (
                 <div key={item.phase} className="grid gap-3 border-b border-slate-200 bg-white/70 px-5 py-5 last:border-b-0 sm:grid-cols-[0.34fr_0.66fr] md:px-6">
                   <div className="text-xs font-semibold uppercase tracking-[0.16em] text-[#4f8f16]">{item.phase}</div>
                   <div>
-                    <h3 className="mb-2 text-base font-semibold tracking-tight text-[#0f172a]">{item.title}</h3>
                     <p className="text-sm leading-relaxed text-gray-600">{item.description}</p>
                   </div>
                 </div>
               ))}
             </div>
-            <div className="mt-5 grid gap-4 border-t border-slate-200 pt-5 sm:grid-cols-3">
-              {["GCs", "Architects", "Owners / PMs"].map((role) => (
+            <div className="mt-5 flex flex-wrap gap-4 border-t border-slate-200 pt-5">
+              {["General Contractors", "Architects", "Consultants", "Owners", "Project Managers"].map((role) => (
                 <div key={role} className="text-sm font-semibold text-slate-700">{role}</div>
               ))}
             </div>

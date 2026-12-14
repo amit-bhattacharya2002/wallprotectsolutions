@@ -1,61 +1,51 @@
 "use client";
+import { product } from "@/app/data/products";
 
 import Image from "next/image";
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { ParallaxLayer } from "./ParallaxBackground";
 import VrcaBadge from "./VrcaBadge";
 
 /**
  * Real project photography used by the homepage carousel.
  */
-const heroImages = [
-  {
-    src: "/actualphotos/8.jpg",
-    alt: "Healthcare reception and corridor with wood-grain hygienic wall cladding, glass partitions, and coved flooring",
-  },
+const slides = [
   {
     src: "/actualphotos/hero-healthcare-corridor.jpg",
-    alt: "Bright healthcare corridor with installed wall protection panels",
-  },
-  {
-    src: "/actualphotos/14.jpg",
-    alt: "Restaurant interior with finished wall protection behind service area",
-  },
-  {
-    src: "/actualphotos/hero-hygienic-production-room-v2.jpg",
-    alt: "Hygienic production room with FRP wall panel installation",
-  },
-];
-
-/**
- * Copy that rotates in sync with the background carousel. Length must match
- * `heroImages` — we index both with the same `activeIndex`.
- */
-const slideCopy = [
-  {
+    alt: "Acrovyn by Design wall protection along a sunlit healthcare corridor",
     eyebrow: "Healthcare Corridors",
-    headline: "Wall protection, installed where it matters most.",
+    headline: "Design-driven wall protection solutions for healthcare interiors.",
+    caption: "Featured installation · Acrovyn by Design® · Hatch, Mother of Pearl",
     ctaLabel: "See our healthcare work",
     ctaHref: "/healthcare",
   },
   {
-    eyebrow: "Institutional Scope",
-    headline: "Hygienic corridor systems for live hospital work.",
-    ctaLabel: "Browse interior systems",
-    ctaHref: "/systems",
+    src: "/actualphotos/8.jpg",
+    alt: "Woodgrain wall protection in a healthcare reception area",
+    eyebrow: "Healthcare Waiting & Reception",
+    headline: "Where wall protection becomes part of the design.",
+    caption: "Featured installation · Acrovyn® Woodgrain Wall Protection",
+    ctaLabel: "See our healthcare work",
+    ctaHref: "/healthcare",
   },
   {
-    eyebrow: "Wall Protection Specialists",
-    headline: "Surfaces built to outlast the traffic they carry.",
-    ctaLabel: "Explore wall protection systems",
-    ctaHref: "/systems/wall-protection",
+    src: "https://2u8xhjuusb19t6ck.public.blob.vercel-storage.com/projects/vgh-endoscopy/011.webp?v=20260907",
+    alt: "Blue Altro Whiterock cladding behind hand hygiene sinks at Vancouver General Hospital",
+    eyebrow: "Hygienic Wall Cladding",
+    headline: "Hygienic wall protection for critical healthcare spaces.",
+    caption: "Featured installation · Altro Whiterock® · Flint",
+    ctaLabel: "Explore hygienic wall cladding",
+    ctaHref: product("hygienic-cladding").route,
   },
   {
-    eyebrow: "FRP Wall Panels",
-    headline: "FRP systems installed to spec, on schedule.",
-    ctaLabel: "Explore FRP wall systems",
-    ctaHref: "/systems/frp-wall-systems",
+    src: "https://2u8xhjuusb19t6ck.public.blob.vercel-storage.com/projects/lions-gate-hospital-angiography-upgrade/014.webp",
+    unoptimized: true,
+    alt: "Front view of the angiography room at Lions Gate Hospital",
+    eyebrow: "Critical Clinical Environments",
+    headline: "Wall protection for the Lions Gate Hospital angiography room.",
+    caption: "Lions Gate Hospital · Angiography Room · Acrovyn® 949 White + 262 Driftwood",
+    ctaLabel: "See our healthcare work",
+    ctaHref: "/healthcare",
   },
 ];
 
@@ -106,9 +96,9 @@ function HeroPartnerStack({ layout }: { layout: "mobile" | "desktop" }) {
         <VrcaBadge variant="color" className="rounded-sm border border-black bg-white px-3 py-1.5" imgClassName="h-5 w-auto md:h-7 lg:h-9" />
       </div>
       <div className="h-0.5 w-full max-w-[300px] bg-linear-to-r from-[#005EB8] to-[#64A70B]" />
-      <p className="text-sm font-semibold tracking-tight text-white md:text-lg">Wall Protection Construction Partner.</p>
+      <p className="text-sm font-semibold tracking-tight text-white md:text-lg">Solutions-Driven Wall Protection Partner</p>
       <p className="text-xs leading-relaxed text-white/75 md:text-sm">
-        Specializing in healthcare and institutional interior protection systems across British Columbia.
+        Specializing in healthcare and institutional interior protection products across British Columbia.
       </p>
     </div>
   );
@@ -129,7 +119,7 @@ function HeroCarouselDots({
 }) {
   return (
     <div className={className}>
-      {heroImages.map((slide, idx) => {
+      {slides.map((slide, idx) => {
         const isActive = idx === activeIndex;
         return (
           <button
@@ -197,7 +187,7 @@ export default function Hero() {
   const regionRef = useRef<HTMLElement | null>(null);
 
   const advance = useCallback((step = 1) => {
-    setActiveIndex((prev) => (prev + step + heroImages.length) % heroImages.length);
+    setActiveIndex((prev) => (prev + step + slides.length) % slides.length);
   }, []);
 
   useEffect(() => {
@@ -242,7 +232,7 @@ export default function Hero() {
     <section
       id="home"
       ref={regionRef}
-      className="relative h-[100svh] overflow-hidden"
+      className="relative h-[100svh] min-h-[660px] overflow-hidden md:min-h-[730px]"
       aria-roledescription="carousel"
       aria-label="Featured wall protection project imagery"
       onMouseEnter={() => setIsPaused(true)}
@@ -250,59 +240,39 @@ export default function Hero() {
       onFocus={() => setIsPaused(true)}
       onBlur={() => setIsPaused(false)}
     >
-      {/* ── Background layer: cross-fading slides with Ken Burns + parallax ── */}
-      <ParallaxLayer desktopOnly>
-        {heroImages.map((slide, index) => {
-          const isActive = index === activeIndex;
-          return (
-            <div
-              key={index}
-              aria-hidden={!isActive}
-              className={`absolute inset-0 transition-opacity duration-1000 ease-in-out ${
-                isActive ? "opacity-100" : "opacity-0"
-              }`}
-            >
-              <div
-                // `key={activeIndex}` re-mounts this inner div on each rotation
-                // so the Ken Burns animation restarts from 1.05× every time
-                // this slide becomes active. Only the active slide runs the
-                // animation; others stay neutral to avoid wasted GPU work.
-                key={isActive ? activeIndex : `idle-${index}`}
-                className="absolute inset-0"
-                style={
-                  isActive && !reduceMotion
-                    ? {
-                        animation: `kenburns ${SLIDE_DURATION_MS + 1000}ms ease-out forwards`,
-                      }
-                    : undefined
-                }
-              >
-                <Image
-                  src={slide.src}
-                  alt={slide.alt}
-                  fill
-                  // Slide 0 gets `priority` (preload + fetchpriority=high) for
-                  // LCP. The remaining slides still need to load eagerly — they sit at
-                  // opacity:0 inside fixed-position parents, where native
-                  // `loading="lazy"` heuristics can defer the fetch and leave
-                  // a blank slot when the carousel rotates onto them.
-                  priority={index === 0}
-                  loading={index === 0 ? undefined : "eager"}
-                  className="object-cover filter-[saturate(0.85)_brightness(0.97)]"
-                  sizes="100vw"
-                />
-              </div>
-            </div>
-          );
-        })}
-      </ParallaxLayer>
+      {slides.map((slide, index) => {
+        const isActive = index === activeIndex;
+        return (
+          <div
+            key={slide.src}
+            aria-hidden={!isActive}
+            className={`pointer-events-none absolute inset-0 transition-opacity duration-1000 ease-in-out ${
+              isActive ? "opacity-100" : "opacity-0"
+            }`}
+          >
+            <Image
+              src={slide.src}
+              alt={slide.alt}
+              fill
+              priority={index === 0}
+              loading={index === 0 ? undefined : "eager"}
+              unoptimized={slide.unoptimized}
+              style={isActive && !reduceMotion ? {
+                animation: `kenburns ${SLIDE_DURATION_MS}ms linear both`,
+              } : undefined}
+              className="object-cover filter-[saturate(0.85)_brightness(0.97)]"
+              sizes="100vw"
+            />
+          </div>
+        );
+      })}
 
       {/* Desktop wash — left-weighted navy so type stays readable. */}
       <div
         className="pointer-events-none absolute inset-0 hidden md:block"
         style={{
           background:
-            "linear-gradient(to right, rgba(16,35,63,0.72) 0%, rgba(16,35,63,0.42) 35%, rgba(16,35,63,0.08) 65%, rgba(16,35,63,0) 100%)",
+            "linear-gradient(to right, rgba(16,35,63,0.84) 0%, rgba(16,35,63,0.61) 35%, rgba(16,35,63,0.08) 70%, rgba(16,35,63,0) 100%)",
         }}
       />
       <div className="pointer-events-none absolute inset-0 hidden bg-linear-to-t from-black/30 via-transparent to-transparent md:block" />
@@ -314,13 +284,13 @@ export default function Hero() {
             linear-gradient(
               90deg,
               rgba(11,28,52,0.62) 0%,
-              rgba(11,28,52,0.38) 52%,
-              rgba(11,28,52,0.12) 100%
+              rgba(11,28,52,0.55) 52%,
+              rgba(11,28,52,0.26) 100%
             ),
             linear-gradient(
               180deg,
               rgba(11,28,52,0.04) 0%,
-              rgba(11,28,52,0.08) 55%,
+              rgba(11,28,52,0.24) 55%,
               rgba(11,28,52,0.30) 100%
             )
           `,
@@ -338,15 +308,15 @@ export default function Hero() {
         {/* Heading — one slot, each slide supplies its own eyebrow + headline.
              All variants stack in a single grid cell and crossfade in sync
              with the background slideshow. */}
-        <div className="pointer-events-none relative z-40 shrink-0 px-5 pb-0 md:absolute md:inset-x-0 md:top-[28dvh] md:px-8 md:pb-24 md:pt-0 lg:top-[30dvh] lg:pb-0 lg:pl-10 lg:pr-8">
+        <div className="pointer-events-none relative z-40 shrink-0 px-5 pb-0 md:absolute md:inset-x-0 md:top-[max(11rem,20%)] md:px-8 md:pb-24 md:pt-4 lg:top-[max(11rem,21%)] lg:pb-0 lg:pl-10 lg:pr-8">
           {/*
             Stacked in one grid cell. Do NOT crossfade outgoing + incoming copy
             with the same long opacity transition — both sit at ~50% opacity in
             the middle of the tween and the headlines read as jumbled (worse
             on narrow widths). Outgoing snaps off; only the active line fades in.
           */}
-          <div className="isolate grid" aria-live="polite">
-            {slideCopy.map((slide, idx) => (
+          <div className="isolate grid md:w-[45%] lg:w-[55%]" aria-live="polite">
+            {slides.map((slide, idx) => (
               <div
                 key={idx}
                 className={`col-start-1 row-start-1 text-left ${
@@ -359,9 +329,12 @@ export default function Hero() {
                 <p className="mb-1.5 text-[clamp(0.6rem,1.55svh,0.72rem)] font-semibold uppercase tracking-[0.24em] text-[#9BCB4A] md:mb-5 md:text-[0.72rem]">
                   {slide.eyebrow}
                 </p>
-                <h2 className="max-w-[16ch] text-[clamp(1.28rem,3.5svh+0.4vw,1.8rem)] font-semibold leading-[1.05] tracking-[-0.045em] text-white [text-shadow:0_2px_8px_rgb(7_21_34_/_0.40),0_10px_32px_rgb(7_21_34_/_0.24)] md:max-w-[14ch] md:text-6xl md:font-bold md:leading-[1.06] md:tracking-tight lg:text-7xl">
+                <h2 className="max-w-[21ch] text-[clamp(1.28rem,3.5svh+0.4vw,1.8rem)] font-semibold leading-[1.05] tracking-[-0.045em] text-white [text-shadow:0_2px_8px_rgb(7_21_34_/_0.40),0_10px_32px_rgb(7_21_34_/_0.24)] md:max-w-[17ch] md:text-[clamp(2rem,4.2vw,3.5rem)] md:font-bold md:leading-[1.06] md:tracking-tight lg:text-[clamp(2.5rem,min(4.5vw,6.6vh),4rem)]">
                   {slide.headline}
                 </h2>
+                <p className="mt-3 max-w-md text-xs leading-relaxed text-white/95 drop-shadow-md md:text-sm">
+                  {slide.caption}
+                </p>
                 <Link
                   href={slide.ctaHref}
                   tabIndex={idx === activeIndex ? 0 : -1}
@@ -426,28 +399,9 @@ export default function Hero() {
                 </p>
 
                 <p className="mb-2.5 line-clamp-2 max-w-[36ch] text-[clamp(0.68rem,1.8svh,0.85rem)] leading-snug text-slate-600 md:mb-5 md:line-clamp-none md:max-w-none md:text-base md:leading-relaxed">
-                  Healthcare and institutional interior protection systems across
+                  Healthcare and institutional interior protection products across
                   British Columbia.
                 </p>
-
-                <div className="mb-2.5 grid grid-cols-2 border-y border-slate-200 py-2 md:mb-6 md:gap-4 md:py-3">
-                  <div className="pr-5">
-                    <div className="text-[clamp(1.05rem,2.9svh,1.4rem)] font-medium leading-none tracking-[-0.04em] text-[#10233F] md:text-2xl md:font-semibold">
-                      700+
-                    </div>
-                    <div className="mt-1 text-[clamp(0.5rem,1.3svh,0.62rem)] font-semibold uppercase tracking-[0.18em] text-slate-500 md:mt-2 md:text-[0.68rem]">
-                      Projects
-                    </div>
-                  </div>
-                  <div className="border-l border-slate-200 pl-5 md:pl-6">
-                    <div className="text-[clamp(1.05rem,2.9svh,1.4rem)] font-medium leading-none tracking-[-0.04em] text-[#10233F] md:text-2xl md:font-semibold">
-                      16+
-                    </div>
-                    <div className="mt-1 text-[clamp(0.5rem,1.3svh,0.62rem)] font-semibold uppercase tracking-[0.18em] text-slate-500 md:mt-2 md:text-[0.68rem]">
-                      UPCC Clinics
-                    </div>
-                  </div>
-                </div>
 
                 <div className="flex flex-col items-stretch gap-1.5 md:gap-3 lg:flex-row">
                   <Link

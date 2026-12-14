@@ -22,7 +22,6 @@ import gallery19 from "./dtes.json";
 import gallery20 from "./enterprise-kelowna.json";
 import gallery21 from "./enterprise-richmond.json";
 import gallery22 from "./five-west-hastings.json";
-import gallery23 from "./flight-simulator-room.json";
 import gallery24 from "./fraser-health-authority-urgent-and-primary-care-center.json";
 import gallery25 from "./good-fortune-restaurant.json";
 import gallery26 from "./hastings-street-residence.json";
@@ -74,7 +73,6 @@ const galleries: Record<string, ProjectGalleryData> = {
   "enterprise-kelowna": gallery20 as ProjectGalleryData,
   "enterprise-richmond": gallery21 as ProjectGalleryData,
   "five-west-hastings": gallery22 as ProjectGalleryData,
-  "flight-simulator-room": gallery23 as ProjectGalleryData,
   "fraser-health-authority-urgent-and-primary-care-center": gallery24 as ProjectGalleryData,
   "good-fortune-restaurant": gallery25 as ProjectGalleryData,
   "hastings-street-residence": gallery26 as ProjectGalleryData,

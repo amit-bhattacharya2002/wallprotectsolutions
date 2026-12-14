@@ -1,4 +1,4 @@
-import Link from "next/link";
+import ProjectsBackLink from "./ProjectsBackLink";
 import ProjectImage from "./ProjectImage";
 import ViewGalleryButton from "./ViewGalleryButton";
 
@@ -34,15 +34,12 @@ export default function ProjectPageHero({
         <div className="pointer-events-none absolute inset-0 bg-linear-to-t from-[#07162c]/88 via-[#07162c]/35 to-[#07162c]/25" />
 
         <div className="absolute inset-x-0 top-0 z-10 px-5 pt-[calc(4.75rem+env(safe-area-inset-top,0px))]">
-          <Link
-            href="/projects"
-            className="inline-flex items-center gap-2 text-sm text-white/80 transition-colors hover:text-white"
-          >
+          <ProjectsBackLink className="inline-flex items-center gap-2 text-sm text-white/80 transition-colors hover:text-white">
             <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden>
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
             </svg>
             Back to Projects
-          </Link>
+          </ProjectsBackLink>
         </div>
 
         <div className="absolute inset-x-0 bottom-0 z-10 px-5 pb-7 pt-28">

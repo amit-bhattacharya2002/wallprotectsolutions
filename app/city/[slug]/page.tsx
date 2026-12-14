@@ -1,350 +1,170 @@
+// City page template — reviews/service-areas.md §3 (Dec 10, 2026).
+// Cities listed are locations served; no local office or permanent crew is implied.
+// Removed: fabricated aggregateRating, per-city LocalBusiness address, unoffered brands,
+// fire-class / timing / "in stock" claims and the retired on-site measurement CTA.
+import { pageMetadata } from "@/app/lib/metadata";
+import { products } from "@/app/data/products";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { Header, Footer, PageHero } from "@/app/components";
 import { cities, getCityBySlug, getAllCitySlugs } from "@/app/data/cities";
+import { projectIndustryLabel, projects } from "@/app/data/projects";
+import { site, SITE_URL } from "@/app/data/site";
 import { sitePhotos } from "@/app/data/site-photos";
 
-// Generate static params for all cities
 export function generateStaticParams() {
   if (process.env.NODE_ENV === "development") return [];
-  return getAllCitySlugs().map((slug) => ({
-    slug: slug,
-  }));
+  return getAllCitySlugs().map((slug) => ({ slug }));
 }
 
-// Generate metadata for each city
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const city = getCityBySlug(slug);
   if (!city) return { title: "City Not Found" };
-  
-  return {
-    title: `${city.name} FRP Panel Installation & Sales | Wall Protection Experts`,
-    description: `Professional FRP panel sales, installation and service in ${city.name}, BC. Trusted wall protection solutions for restaurants, healthcare, food processing & commercial facilities. Free quotes & site visits.`,
-    keywords: [
-      `FRP Panels ${city.name}`,
-      `Wall Protection ${city.name}`,
-      `FRP Installation ${city.name} BC`,
-      `Commercial Wall Panels ${city.region}`,
-      `Restaurant Wall Protection ${city.name}`,
-    ],
-    openGraph: {
-      title: `${city.name} FRP Panels & Wall Protection | FRP Installations`,
-      description: `Professional FRP panel installation in ${city.name}, BC. 500+ projects completed across British Columbia.`,
-      url: `https://frpinstallations.com/city/${slug}`,
-      type: "website",
-    },
-    alternates: {
-      canonical: `https://frpinstallations.com/city/${slug}`,
-    },
-  };
+
+  return pageMetadata(`/city/${slug}`, {
+    title: `${city.name}, BC — Wall Protection, Hygienic Cladding & Architectural Specialties | FRP Installations Inc.`,
+    description: `Supply and installation of wall protection, hygienic wall cladding, FRP and FRL panels, washroom accessories, toilet partitions and architectural specialties for projects in ${city.name} and the ${city.region} region.`,
+  });
 }
 
-const frpManufacturers = [
-  { name: "Graham", href: "/wall-protection/manufacturers/graham" },
-  { name: "Crane Composites", href: "/wall-protection/manufacturers/crane-composites" },
-  { name: "Marlite", href: "/wall-protection/manufacturers/marlite" },
-  { name: "Nudo", href: "/wall-protection/manufacturers/nudo" },
-  { name: "Panolam", href: "/wall-protection/manufacturers/panolam" },
-];
-
-const otherManufacturers = [
-  { name: "Pionite", type: "FRL" },
-  { name: "Nevamar", type: "FRL" },
-  { name: "Panolam", type: "FRL" },
-  { name: "Muralex", type: "PVC Liner" },
-  { name: "DelPro", type: "PVC Liner" },
-  { name: "Octaform", type: "PVC Liner" },
-  { name: "Acrovyn", type: "Wall Protection" },
-  { name: "Korogard", type: "Wall Protection" },
-];
+/** Completed projects whose recorded location names this city. */
+function projectsIn(cityName: string) {
+  return projects.filter((project) => project.city === cityName && project.status === "complete");
+}
 
 export default async function CityPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const city = getCityBySlug(slug);
-  
+
   if (!city) {
     notFound();
   }
 
-  // Get nearby cities (same region, excluding current)
-  const nearbyCities = cities
-    .filter(c => c.region === city.region && c.slug !== city.slug)
-    .slice(0, 6);
+  const nearbyCities = cities.filter((c) => c.region === city.region && c.slug !== city.slug).slice(0, 6);
+  const localProjects = projectsIn(city.name);
 
   const heroQuickLinks = nearbyCities.slice(0, 4).map((nearbyCity) => ({
     label: nearbyCity.name,
     href: `/city/${nearbyCity.slug}`,
   }));
 
-  // Local SEO JSON-LD Schema
-  const localBusinessSchema = {
+  const serviceSchema = {
     "@context": "https://schema.org",
-    "@type": "LocalBusiness",
-    name: `FRP Installations - ${city.name}`,
-    description: `Professional FRP panel sales, installation and service in ${city.name}, British Columbia.`,
-    url: `https://frpinstallations.com/city/${slug}`,
-    telephone: "+1-604-715-9469",
-    email: "info@frpinstallations.com",
-    address: {
-      "@type": "PostalAddress",
-      addressLocality: city.name,
-      addressRegion: "BC",
-      addressCountry: "CA",
-    },
+    "@type": "Service",
+    name: `Wall protection and architectural specialties — ${city.name}, BC`,
+    serviceType: "Supply and installation of wall protection, hygienic wall cladding and architectural specialty products",
+    url: `${SITE_URL}/city/${slug}`,
+    provider: { "@id": `${SITE_URL}/#business` },
     areaServed: {
       "@type": "City",
       name: city.name,
-      containedIn: {
-        "@type": "State",
-        name: "British Columbia",
-      },
-    },
-    serviceArea: {
-      "@type": "GeoCircle",
-      geoMidpoint: {
-        "@type": "GeoCoordinates",
-        addressCountry: "CA",
-        addressRegion: "BC",
-      },
-      geoRadius: "50km",
-    },
-    priceRange: "$$",
-    aggregateRating: {
-      "@type": "AggregateRating",
-      ratingValue: "5.0",
-      reviewCount: "47",
+      containedInPlace: { "@type": "AdministrativeArea", name: "British Columbia" },
     },
   };
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessSchema) }}
-      />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }} />
       <Header />
       <main>
+        {/* TODO(photo): city-specific installation photo when available (service-areas.md §5); current image kept. */}
         <PageHero
           visual="photo"
           backgroundPhoto={sitePhotos.pages.city}
-          breadcrumb={`Service Area · ${city.region}`}
-          title={`${city.name} Wall Protection & FRP Installation`}
-          subtitle={`We supply and install wall protection systems, hygienic cladding, FRP/FRL panels, and related interior protection throughout ${city.name} and the surrounding ${city.region} region.`}
+          breadcrumb={`Service Areas · ${city.region}`}
+          title={`Wall Protection & Architectural Specialties in ${city.name}`}
+          subtitle={`We supply and install architectural wall protection, hygienic wall cladding, washroom accessories, toilet partitions and architectural specialty products for healthcare, institutional, commercial and industrial projects in ${city.name} and across the ${city.region} region.`}
           quickLinksTitle={heroQuickLinks.length > 0 ? `Nearby in ${city.region}` : "Explore"}
-          quickLinks={heroQuickLinks.length > 0 ? heroQuickLinks : [
-            { label: "Wall Protection Systems", href: "/systems/wall-protection" },
-            { label: "FRP Wall Systems", href: "/systems/frp-wall-systems" },
-            { label: "Get a Quote", href: "/quote" },
-            { label: "Contact", href: "/contact" },
-          ]}
+          quickLinks={
+            heroQuickLinks.length > 0
+              ? heroQuickLinks
+              : [
+                  { label: "Products & Systems", href: "/systems" },
+                  { label: "Service Areas", href: "/city" },
+                  { label: "Request a Quote", href: "/quote" },
+                  { label: "Contact", href: "/contact" },
+                ]
+          }
           fullHeight={false}
         />
 
-        {/* FRP Panels Section */}
         <section className="section-shell-lg bg-white">
-          <div className="max-w-7xl mx-auto px-6 lg:px-8">
-            <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-start">
+          <div className="mx-auto max-w-7xl px-6 lg:px-8">
+            <div className="grid items-start gap-12 lg:grid-cols-2 lg:gap-16">
               <div>
-                <span className="eyebrow">
-                  Wall Protection Panels
-                </span>
-                <h2 className="text-3xl md:text-4xl font-semibold text-[#0f172a] tracking-tight mb-6">
-                  FRP Panels
+                <span className="eyebrow">Projects in {city.name}</span>
+                <h2 className="mb-6 text-3xl font-semibold tracking-tight text-[#0f172a] md:text-4xl">
+                  Based in British Columbia. Equipped to work beyond.
                 </h2>
-                <div className="space-y-4 text-gray-700 leading-relaxed font-normal">
+                <div className="space-y-4 font-normal leading-relaxed text-gray-700">
                   <p>
-                    Fiberglass Reinforced Plastic Panels (FRP Panels) are flexible composite panels 
-                    constructed from a polymer matrix and reinforced with fiberglass. Where durability, 
-                    strength, impact resistance and sanitation are key requirements, FRP Panels check 
-                    all these boxes and more.
+                    From major hospital projects to smaller commercial renovations, we coordinate materials, transportation, manpower and installation to meet the needs of projects across the province and beyond.
                   </p>
                   <p>
-                    FRP Panels are a cost-effective &quot;wall covering&quot; and &quot;wall protection&quot; solution
-                    compared to other wall covering systems due to their relatively low cost, 
-                    availability, and ease of installation.
-                  </p>
-                  <p>
-                    FRP Panels are scratch and impact resistant; they are extremely easy to clean; 
-                    and are impervious to mold and mildew. As a result of these properties, FRP 
-                    Panels tend to be the wall protection solution required and specified by the 
-                    various health authorities and architects throughout North America.
+                    For projects in {city.name}, we can help with preliminary budgets, product selection, submittals, procurement and installation of the products specified for your project.
                   </p>
                 </div>
-                
                 <div className="mt-8 flex flex-wrap gap-3">
-                  <Link
-                    href="/quote"
-                    className="inline-flex items-center gap-3 bg-[#005EB8] text-white px-6 py-3 rounded-full font-medium hover:bg-[#64A70B] transition-all"
-                  >
-                    Get a Quote
-                    <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
-                    </svg>
+                  <Link href="/quote" className="inline-flex items-center justify-center bg-[#005EB8] px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#004A91]">
+                    Request a Quote
                   </Link>
-                  <Link
-                    href="/systems/wall-protection"
-                    className="inline-flex items-center gap-3 border border-gray-300 text-[#0f172a] px-6 py-3 rounded-full font-medium hover:border-[#64A70B] hover:text-[#64A70B] transition-all"
-                  >
-                    FRP Options
+                  <Link href="/contact" className="inline-flex items-center justify-center border border-slate-300 px-6 py-3 text-sm font-semibold text-[#0f172a] transition-colors hover:border-[#64A70B] hover:text-[#64A70B]">
+                    Discuss a Project
                   </Link>
                 </div>
               </div>
 
-              <div className="sticky-side">
-                <div className="surface-card-muted p-8">
-                  <h3 className="text-lg font-semibold text-[#0f172a] mb-6">FRP Manufacturers</h3>
-                  <div className="space-y-3">
-                    {frpManufacturers.map((mfr) => (
-                      <Link
-                        key={mfr.name}
-                        href={mfr.href}
-                        className="flex items-center justify-between p-4 bg-white rounded-xl border border-gray-200 hover:border-[#64A70B] transition-colors group"
-                      >
-                        <span className="font-medium text-[#0f172a] group-hover:text-[#64A70B] transition-colors">
-                          {mfr.name}
-                        </span>
-                        <svg className="w-4 h-4 text-gray-500 group-hover:text-[#64A70B] transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-                        </svg>
-                      </Link>
+              <div className="surface-card-muted sticky-side p-8">
+                <h3 className="mb-4 text-lg font-semibold text-[#0f172a]">Completed projects in {city.name}</h3>
+                {localProjects.length > 0 ? (
+                  <ul className="space-y-3">
+                    {localProjects.map((project) => (
+                      <li key={project.slug}>
+                        <Link href={`/projects/${project.slug}`} className="group flex items-center justify-between gap-3 border border-gray-200 bg-white p-4 transition-colors hover:border-[#64A70B]">
+                          <span className="font-medium text-[#0f172a] group-hover:text-[#64A70B]">{project.title}</span>
+                          <span className="text-xs font-semibold uppercase tracking-[0.12em] text-slate-500">{projectIndustryLabel(project)}</span>
+                        </Link>
+                      </li>
                     ))}
-                  </div>
-                </div>
+                  </ul>
+                ) : (
+                  <p className="text-sm leading-relaxed text-slate-600">
+                    {city.name} is within our service area. See our{" "}
+                    <Link href="/projects" className="font-semibold text-[#005EB8] underline underline-offset-2">
+                      project portfolio
+                    </Link>{" "}
+                    for completed work across British Columbia.
+                  </p>
+                )}
               </div>
             </div>
           </div>
         </section>
 
-        {/* Other Wall Protection */}
         <section className="section-shell-lg bg-[#f8fafc]">
-          <div className="max-w-7xl mx-auto px-6 lg:px-8">
-            <div className="max-w-2xl mb-12">
-              <h2 className="text-3xl md:text-4xl font-semibold text-[#0f172a] tracking-tight mb-6">
-                Other Wall Protection Panels
-              </h2>
-              <p className="text-gray-700 leading-relaxed font-normal">
-                In addition to FRP, we also offer a wide assortment of wall protection panels including 
-                FRL Panels, PVC Liner Panels, Acrovyn, Korogard, and Stainless Steel wall panels.
+          <div className="mx-auto max-w-7xl px-6 lg:px-8">
+            <div className="mb-10 max-w-2xl">
+              <h2 className="mb-4 text-3xl font-semibold tracking-tight text-[#0f172a] md:text-4xl">Products we supply and install in {city.name}</h2>
+              <p className="font-normal leading-relaxed text-gray-700">
+                Select a product category for applications, manufacturers and installation information.
               </p>
             </div>
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-              {otherManufacturers.map((mfr) => (
-                <div
-                  key={mfr.name}
-                  className="surface-card p-5"
-                >
-                  <span className="text-xs text-[#64A70B] font-medium uppercase tracking-wider block mb-2">
-                    {mfr.type}
-                  </span>
-                  <span className="font-medium text-[#0f172a]">{mfr.name}</span>
-                </div>
+            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {products.map((p) => (
+                <Link key={p.id} href={p.route} className="surface-card group p-5 transition-colors hover:border-[#64A70B]">
+                  <span className="block font-semibold text-[#0f172a] group-hover:text-[#64A70B]">{p.name}</span>
+                  <span className="mt-2 block text-sm leading-relaxed text-slate-600">{p.description}</span>
+                </Link>
               ))}
             </div>
-            <div className="mt-8">
-              <Link
-                href="/systems/wall-protection"
-                className="inline-flex items-center gap-2 text-[#64A70B] font-medium hover:gap-3 transition-all"
-              >
-                View all wall protection options
-                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
-                </svg>
-              </Link>
-            </div>
           </div>
         </section>
 
-        {/* City Experts Section */}
-        <section className="section-shell-lg bg-white">
-          <div className="max-w-7xl mx-auto px-6 lg:px-8">
-            <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-start">
-              <div>
-                <h2 className="text-3xl md:text-4xl font-semibold text-[#0f172a] tracking-tight mb-6">
-                  {city.name} Wall Protection Experts
-                </h2>
-                <p className="text-gray-700 leading-relaxed font-normal mb-6">
-                  We are happy to work with you on your project in {city.name}. Specifying the proper FRP product, 
-                  as well as adhesive will help to make sure it lasts for years to come. Installations only 
-                  take one day, and we receive standard FRP panels usually within 2-3 days from the order date.
-                </p>
-                <p className="text-gray-700 leading-relaxed font-normal mb-8">
-                  We understand every day matters in your construction schedule, and with that in mind, 
-                  we can accommodate expedited orders, installation timeframes, and even off-hour installations.
-                </p>
-                <Link
-                  href="/contact"
-                  className="inline-flex items-center gap-3 bg-[#005EB8] text-white px-6 py-3 rounded-full font-medium hover:bg-[#64A70B] transition-all"
-                >
-                  Contact Our {city.name} Team
-                  <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
-                  </svg>
-                </Link>
-              </div>
-
-              <div className="surface-card-muted p-8 lg:p-10 sticky-side">
-                <div className="flex items-start gap-4 mb-8">
-                  <div className="w-12 h-12 rounded-full bg-[#005EB8] flex items-center justify-center shrink-0">
-                    <svg className="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 20 20">
-                      <path fillRule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clipRule="evenodd" />
-                    </svg>
-                  </div>
-                  <div>
-                    <h3 className="text-[#0f172a] font-semibold mb-2">Pro Tip</h3>
-                    <p className="text-slate-600 font-normal">
-                      FRP offers different classes based on flame spread ratings and smoke spread ratings.
-                    </p>
-                  </div>
-                </div>
-
-                <h3 className="text-[#0f172a] font-semibold mb-4">General Contractors Corner</h3>
-                <p className="text-slate-600 font-normal text-sm mb-6">
-                  Are you quoting a new project that specifies FRP or Wall Protection? Get in touch 
-                  with our expert team for a detailed quotation.
-                </p>
-                <ul className="space-y-3">
-                  {[
-                    "Class A & Class C Panels Available",
-                    "Popular Colours In-Stock",
-                    "Experienced & Professional Installers",
-                    "Knowledgeable Sales Team",
-                  ].map((item) => (
-                    <li key={item} className="flex items-start gap-3 text-sm">
-                      <svg className="w-5 h-5 text-[#64A70B] mt-0.5 shrink-0" fill="currentColor" viewBox="0 0 20 20">
-                        <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
-                      </svg>
-                      <span className="text-slate-600">{item}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </div>
-          </div>
-        </section>
-{/* City CTA */}
-<div className="border-t bg-white border-slate-200 ">
-          <div className="mx-auto text-center flex max-w-7xl flex-col gap-1.5 px-6 py-4 h-auto sm:flex-row sm:items-center sm:justify-center lg:px-8">
-            <div className="max-w-3xl">
-              <h2 className="text-xs font-medium tracking-tight text-slate-700 sm:text-sm">
-                Schedule an on-site measurement in {city.name}.
-              </h2>
-            </div>
-            <Link
-              href="/contact"
-              className="inline-flex h-8 shrink-0 items-center justify-center border hover:bg-linear-to-r from-[#005EB8] via-[#0d6fc7] to-[#347f6a] hover:text-white sm:border-b border-slate-200 px-3 text-xs font-medium text-slate-700 transition-colors hover:bg-slate-100  "
-            >
-              Schedule On-Site Measurement
-            </Link>
-          </div>
-        </div>
-        {/* Nearby Cities */}
         {nearbyCities.length > 0 && (
-          <section className="section-shell-lg bg-[#f8fafc]">
-            <div className="max-w-7xl mx-auto px-6 lg:px-8">
-              <h2 className="text-2xl font-semibold text-[#0f172a] mb-8">
-                Also Serving Nearby Areas
-              </h2>
+          <section className="section-shell-lg bg-white">
+            <div className="mx-auto max-w-7xl px-6 lg:px-8">
+              <h2 className="mb-8 text-2xl font-semibold text-[#0f172a]">Also serving the {city.region} region</h2>
               <div className="grid border-y border-slate-200 sm:grid-cols-2 lg:grid-cols-3">
                 {nearbyCities.map((nearbyCity) => (
                   <Link
@@ -356,11 +176,24 @@ export default async function CityPage({ params }: { params: Promise<{ slug: str
                   </Link>
                 ))}
               </div>
+              <Link href="/city" className="mt-6 inline-flex text-sm font-semibold text-[#64A70B] hover:text-[#4E8A0A]">
+                All service areas →
+              </Link>
             </div>
           </section>
         )}
-{/* bg-linear-to-r from-[#005EB8] via-[#0d6fc7] to-[#347f6a] */}
-        
+
+        <section className="border-t border-slate-200 bg-[#f8fafc] py-12">
+          <div className="mx-auto max-w-4xl px-6 text-center lg:px-8">
+            <h2 className="text-2xl font-semibold tracking-tight text-[#0f172a]">Discuss your {city.name} project</h2>
+            <p className="mx-auto mt-3 max-w-2xl text-gray-600">
+              Contact our team to discuss your project location, scope and installation requirements. Call {site.phone} or send us your project details.
+            </p>
+            <Link href="/contact" className="mt-6 inline-flex items-center justify-center bg-[#005EB8] px-7 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-[#004A91]">
+              Discuss Your Project
+            </Link>
+          </div>
+        </section>
       </main>
       <Footer />
     </>

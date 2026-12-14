@@ -1,3 +1,4 @@
+import { site, address, SITE_URL } from "@/app/data/site";
 import type { Metadata } from "next";
 import { Red_Hat_Display } from "next/font/google";
 import "./globals.css";
@@ -14,19 +15,19 @@ const redHatDisplay = Red_Hat_Display({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "https://frpinstallations.com"),
+  metadataBase: new URL(SITE_URL),
   title: {
     default: "FRP Installations Inc. | Wall Protection Solutions — Healthcare & Institutional Interior Protection BC",
     template: "%s | FRP Installations | Wall Protection Solutions",
   },
-  description: "British Columbia's specialist healthcare and institutional interior protection subcontractor. Supply and installation of wall protection systems, hygienic wall cladding, FRP/FRL panels, wet wall systems, and architectural specialties. 700+ projects. 16+ UPCC clinics. Free quotes.",
+  description: "FRP Installations Inc. supplies and installs wall protection, hygienic wall cladding and architectural specialty products for healthcare, institutional and commercial projects across British Columbia.",
   keywords: [
-    "Wall Protection Systems BC",
+    "Wall Protection Products BC",
     "Healthcare Interior Protection",
     "Hygienic Wall Cladding",
     "FRP Installation British Columbia",
     "FRL Wall Panels",
-    "Altro Whiterock Installer",
+    "Altro Whiterock",
     "Construction Specialties Acrovyn",
     "Institutional Wall Protection",
     "Hospital Wall Protection BC",
@@ -40,7 +41,7 @@ export const metadata: Metadata = {
     "Hygienic Systems Healthcare",
     "Wall Protection Contractor Vancouver",
   ],
-  authors: [{ name: "FRP Installations Inc. | Wall Protection Solutions", url: "https://frpinstallations.com" }],
+  authors: [{ name: "FRP Installations Inc. | Wall Protection Solutions", url: `${SITE_URL}` }],
   creator: "FRP Installations Inc.",
   publisher: "FRP Installations Inc.",
   formatDetection: {
@@ -50,8 +51,8 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: "FRP Installations Inc. | Wall Protection Solutions — Healthcare & Institutional Interior Protection",
-    description: "Specialist healthcare and institutional interior protection subcontractor across British Columbia. 700+ projects. 16+ UPCC clinics. Supply and install wall protection, hygienic cladding, FRP/FRL, and more.",
-    url: "https://frpinstallations.com",
+    description: "Specialized supply and installation of wall protection and hygienic wall cladding for healthcare and institutional interiors across British Columbia.",
+    url: `${SITE_URL}`,
     siteName: "FRP Installations Inc. | Wall Protection Solutions",
     type: "website",
     locale: "en_CA",
@@ -95,26 +96,21 @@ const jsonLd = {
   "@graph": [
     {
       "@type": "LocalBusiness",
-      "@id": "https://frpinstallations.com/#business",
+      "@id": `${SITE_URL}/#business`,
       name: "FRP Installations Inc. | Wall Protection Solutions",
       alternateName: "Wall Protection Solutions",
-      image: "https://frpinstallations.com/actualphotos/8.jpg",
-      description: "Specialist healthcare and institutional interior protection subcontractor across British Columbia. Supply and installation of wall protection systems, hygienic wall cladding, FRP/FRL panels, wet wall systems, stainless protection, and architectural specialties.",
-      url: "https://frpinstallations.com",
-      telephone: "+1-604-715-9469",
-      email: "info@frpinstallations.com",
-      address: {
+      image: `${SITE_URL}/actualphotos/8.jpg`,
+      description: "Specialist healthcare and institutional interior protection subcontractor across British Columbia. Supply and installation of Wall Protection Products, hygienic wall cladding, FRP/FRL panels, wet wall systems, stainless protection, and architectural specialties.",
+      url: `${SITE_URL}`,
+      telephone: `+1-${site.phone}`,
+      email: site.email,
+      address: address && {
         "@type": "PostalAddress",
-        streetAddress: "145-1685 Pinetree Way",
-        addressLocality: "Coquitlam",
-        addressRegion: "BC",
-        postalCode: "V3E 3A1",
-        addressCountry: "CA",
-      },
-      geo: {
-        "@type": "GeoCoordinates",
-        latitude: 49.2827,
-        longitude: -122.7931,
+        streetAddress: address.streetAddress,
+        addressLocality: address.addressLocality,
+        addressRegion: address.addressRegion,
+        postalCode: address.postalCode,
+        addressCountry: address.addressCountry,
       },
       areaServed: {
         "@type": "State",
@@ -132,32 +128,32 @@ const jsonLd = {
     },
     {
       "@type": "WebSite",
-      "@id": "https://frpinstallations.com/#website",
-      url: "https://frpinstallations.com",
+      "@id": `${SITE_URL}/#website`,
+      url: `${SITE_URL}`,
       name: "FRP Installations Inc. | Wall Protection Solutions",
       description: "Healthcare and institutional interior protection systems across British Columbia",
       potentialAction: {
         "@type": "SearchAction",
-        target: "https://frpinstallations.com/search?q={search_term_string}",
+        target: `${SITE_URL}/search?q={search_term_string}`,
         "query-input": "required name=search_term_string",
       },
       publisher: {
-        "@id": "https://frpinstallations.com/#business",
+        "@id": `${SITE_URL}/#business`,
       },
     },
     {
       "@type": "Service",
-      "@id": "https://frpinstallations.com/#service",
+      "@id": `${SITE_URL}/#service`,
       name: "Healthcare & Institutional Interior Protection Systems",
       provider: {
-        "@id": "https://frpinstallations.com/#business",
+        "@id": `${SITE_URL}/#business`,
       },
       serviceType: "Wall Protection Installation",
       areaServed: {
         "@type": "State",
         name: "British Columbia",
       },
-      description: "Supply and installation of wall protection systems, hygienic wall cladding, FRP/FRL wall panels, wet wall systems, stainless protection, and architectural specialties for healthcare and institutional facilities.",
+      description: "Supply and installation of Wall Protection Products, hygienic wall cladding, FRP/FRL wall panels, wet wall systems, stainless protection, and architectural specialties for healthcare and institutional facilities.",
     },
   ],
 };
@@ -178,9 +174,6 @@ export default function RootLayout({
         <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
         <meta name="theme-color" content="#005EB8" />
         <meta name="geo.region" content="CA-BC" />
-        <meta name="geo.placename" content="Coquitlam" />
-        <meta name="geo.position" content="49.2827;-122.7931" />
-        <meta name="ICBM" content="49.2827, -122.7931" />
       </head>
       <body className="antialiased">
         <a

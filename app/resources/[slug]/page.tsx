@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/app/lib/metadata";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
@@ -20,11 +21,10 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     };
   }
 
-  return {
-    title: `${article.title} | Resources | FRP Installations Inc. | Wall Protection Solutions`,
+  return pageMetadata(`/resources/${slug}`, {
+    title: `${article.title} | Knowledge Centre | FRP Installations Inc. | Wall Protection Solutions`,
     description: article.description,
-    alternates: { canonical: `/resources/${slug}` },
-  };
+  });
 }
 
 export default async function ResourceArticlePage({ params }: { params: Promise<{ slug: string }> }) {
@@ -41,13 +41,13 @@ export default async function ResourceArticlePage({ params }: { params: Promise<
       <main>
         <PageHero
           visual="editorial"
-          breadcrumb="Resources"
-          eyebrow="Healthcare Knowledge Centre"
+          breadcrumb="Knowledge Centre"
+          eyebrow="Knowledge Centre"
           title={article.title}
           subtitle={article.description}
           fullHeight={false}
           quickLinks={[
-            { label: "All Resources", href: "/resources" },
+            { label: "Knowledge Centre", href: "/resources" },
             { label: "FAQ", href: "/faq" },
             { label: "Pre-Construction", href: "/pre-construction" },
             { label: "Contact", href: "/contact" },
@@ -102,14 +102,16 @@ export default async function ResourceArticlePage({ params }: { params: Promise<
 
             <div className="mt-8 border-l-2 border-[#64A70B] bg-[#f8fafc] px-5 py-4">
               <p className="text-sm leading-relaxed text-slate-600">
-                Final requirements vary by project specifications, health authority standards, room classification, and Infection Prevention & Control review. This article is intended as a planning resource for construction teams, not as design direction.
+                {article.healthcareTopic
+                  ? "Review applicable specifications, health authority requirements, room use, and Infection Prevention & Control (IPAC). Confirm current adopted CSA requirements with the responsible design team."
+                  : "This article is a planning resource for construction teams, not design direction. Confirm product data and project requirements with the responsible design team."}
               </p>
             </div>
 
             {article.relatedSlugs ? (
               <RelatedHealthcareResources
                 slugs={article.relatedSlugs}
-                title="Related knowledge centre articles"
+                title="Related Knowledge Centre articles"
                 intro=""
                 className="mt-8"
               />
@@ -120,7 +122,7 @@ export default async function ResourceArticlePage({ params }: { params: Promise<
                 href="/resources"
                 className="inline-flex items-center gap-2 text-[#64A70B] font-medium hover:gap-3 transition-all"
               >
-                Back to all resources
+                Back to the Knowledge Centre
                 <svg className="w-4 h-4 rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
                 </svg>

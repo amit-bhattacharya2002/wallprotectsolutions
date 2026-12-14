@@ -42,12 +42,14 @@ const BEATS: PhilosophyBeat[] = [
   {
     id: "healthcare",
     title: "Especially relevant in healthcare",
-    body: "This is especially relevant in healthcare, where overspecifying can waste project budget and underspecifying can create long-term performance and infection-control problems.",
+    // Copy: reviews/about.md §7 (verbatim).
+    body: "Appropriate product selection in healthcare requires a balance between clinical requirements, durability, infection prevention, construction budgets and long-term maintenance.",
     points: [
-      "Overspecifying wastes project budget",
-      "Underspecifying creates infection-control risk",
-      "The clinical environment decides the finish",
+      "Performance appropriate to the clinical environment.",
+      "Responsible use of construction budgets.",
+      "Long-term maintainability and replacement material availability.",
     ],
+    // TODO(photo): Owner Action Required: replace Breathe Medical photograph with a more recent actual healthcare installation (Vernon Jubilee autopsy, Lions Gate angiography, Peace Arch telemetry, South Surrey UPCC or Lily’s). Confirm permission, caption and scope.
     photo: sitePhotos.healthcare.upcc,
   },
   {
@@ -55,6 +57,7 @@ const BEATS: PhilosophyBeat[] = [
     title: "Factors we consider in system selection",
     body: "Each room is reviewed against the conditions that actually decide the finish — not a catalogue default.",
     factors: FACTORS,
+    // TODO(photo): Owner Action Required: replace CSN Pharma image with a recent healthcare installation highlighting product choices, adjacent finishes or transitions; Lily’s is a candidate. Update the caption.
     photo: sitePhotos.systems.hygienic,
   },
   {
@@ -67,6 +70,7 @@ const BEATS: PhilosophyBeat[] = [
       "Selected for the right fit — never by default",
     ],
     partners: true,
+    // TODO(photo): Owner Action Required: replace with a better, more recent actual healthcare photograph showing complementary products from several manufacturers. Update caption. Avoid duplicate images.
     photo: sitePhotos.manufacturers,
   },
 ];

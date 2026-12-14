@@ -1,64 +1,81 @@
+import { pageMetadata } from "@/app/lib/metadata";
+import type { Metadata } from "next";
+import { product } from "@/app/data/products";
 import Link from "next/link";
 import { Header, Footer, PageHero, RelatedHealthcareResources, SystemOverview, SystemProjectsList } from "@/app/components";
 import { sitePhotos } from "@/app/data/site-photos";
 import { systemOverviews } from "@/app/data/system-overviews";
 import { systemProjects } from "@/app/data/system-projects";
+import { isVisible } from "@/app/lib/visibility";
 
 const frlProjects = systemProjects["frl-decorative"];
 
-export const metadata = {
-  title: "FRL & Decorative Wall Systems | FRP Installations Inc. | Wall Protection Solutions",
-  description: "Panolam FRL distributor — 400+ colours. Formica HardStop and Marlite decorative lines. FRL and decorative wall panels for healthcare corridors and institutional interiors across BC.",
+// Copy: reviews/products.md §11 — proposed; detailed page not yet reviewed by Beau.
+const proposal = {
+  confirmed: false,
+  description: "Decorative wall panels combining architectural design flexibility with durable, easily maintained interior finishes for healthcare, institutional and commercial environments.",
 };
+const heroIntro = isVisible(proposal) ? proposal.description : product("frl-decorative").description;
 
+export const metadata: Metadata = pageMetadata("/systems/frl-decorative", {
+  title: "FRL & Decorative Wall Panels | FRP Installations Inc. | Wall Protection Solutions",
+  description: heroIntro,
+});
+
+// Relationship badges and product lines: confirm with Beau (BEAU_CONFIRMATIONS §C).
 const systems = [
   {
     name: "Panolam Surface Systems — FRL",
     href: "/wall-protection/manufacturers/panolam",
     relationship: "Distributor",
-    description: "FRL (Fiberglass Reinforced Liner) wall panels in 400+ colours. A significant portion of our healthcare work uses Panolam FRL in corridors, reception areas, and public-facing spaces where a finished appearance is required alongside durability.",
-    highlights: ["400+ colour options", "Approx. $200K in FRL in recent healthcare work", "Full distributor relationship — competitive pricing and availability"],
+    description: "FRL (Fiber Reinforced Laminate) wall panels. Panolam FRL offers 400+ colour and pattern options.",
+    highlights: [] as string[],
+    confirmed: true,
   },
   {
     name: "Formica HardStop",
     href: "/wall-protection/manufacturers/formica",
     relationship: "Supplier",
-    description: "HardStop FRL wall panels from Formica — an alternative FRL system for projects where Formica is specified or preferred.",
-    highlights: ["FRL composite panel", "Alternative to Panolam for specified projects"],
+    description: "HardStop wall panels from Formica.",
+    highlights: [] as string[],
+    confirmed: true,
   },
   {
     name: "Marlite Decorative Lines",
     href: "/wall-protection/manufacturers/marlite",
     relationship: "Supplier",
-    description: "Marlite Induro (HPL-faced FRP), Symmetrix (tile appearance), and Artizan Max (decorative) for applications requiring a more architectural surface finish alongside FRP core properties.",
-    highlights: ["Induro — HPL-faced, most affordable decorative option", "Symmetrix — tile appearance with Sani-coat sealer", "Artizan Max — custom finishes and swatch patterns"],
+    description: "Marlite Induro, Symmetrix and Artizan Max decorative panels.",
+    highlights: [] as string[],
+    confirmed: false,
   },
   {
-    name: "Graphic / Custom Wall Systems",
-    href: "/systems/frl-decorative",
+    name: "Graphic / Custom Wall Products",
+    href: product("wall-protection").route,
     relationship: "Multiple manufacturers",
-    description: "For public-facing healthcare spaces where custom imagery or patterns are desired integrated into the wall protection system.",
-    highlights: ["Acrovyn by Design (Construction Specialties)", "Inpro Aspex custom graphic system", "Valto Varietex decorative FRP line"],
+    description: "Custom imagery or patterns for public-facing spaces.",
+    highlights: ["Acrovyn by Design (Construction Specialties)", "Inpro Aspex custom graphics", "Valto Varietex decorative FRP"],
+    confirmed: true,
   },
-];
+].filter(isVisible);
 
 export default function FRLDecorativePage() {
   return (
     <>
       <Header />
       <main>
+        {/* TODO(photo): Owner action — choose confirmed FRL installations and relevant decorative finishes (manufacturer-approved images where needed); verify project names and captions. */}
         <PageHero
           visual="photo"
           backgroundPhoto={sitePhotos.systems.frl}
-          eyebrow="FRL / Decorative Wall Systems"
-          title="FRL and decorative wall systems for healthcare and institutional interiors"
-          subtitle="Panolam FRL distributor (400+ colours), Formica HardStop, and Marlite decorative lines — for healthcare corridors, reception areas, and institutional interiors where a finished appearance is required alongside impact and moisture resistance."
-          quickLinksTitle="Related systems"
+          eyebrow="FRL & DECORATIVE WALL PANELS"
+          title="FRL & Decorative Wall Panels"
+          subtitle={heroIntro}
+          quickLinksTitle="Related Products"
           quickLinks={[
-            { label: "FRP Wall Systems", href: "/systems/frp-wall-systems" },
-            { label: "Wall Protection Systems", href: "/systems/wall-protection" },
-            { label: "Hygienic Wall Cladding", href: "/systems/hygienic-wall-cladding" },
-            { label: "All Systems", href: "/systems" },
+            { label: product("frp").shortName, href: product("frp").route },
+            { label: product("wall-protection").shortName, href: product("wall-protection").route },
+            { label: product("hygienic-cladding").shortName, href: product("hygienic-cladding").route },
+            { label: "Explore All Products", href: "/systems" },
           ]}
         />
 
@@ -67,9 +84,7 @@ export default function FRLDecorativePage() {
         <section className="py-20 lg:py-28 bg-white">
           <div className="max-w-7xl mx-auto px-6 lg:px-8">
             <div className="mb-14 max-w-3xl">
-              <p className="text-gray-500 leading-relaxed font-normal text-base md:text-lg">
-                FRL offers 400+ colour options and a significantly more finished appearance, while still retaining the durability of a fibre-reinforced core.
-              </p>
+              <h2 className="text-3xl md:text-4xl font-semibold text-[#0f172a] tracking-tight">Products we supply &amp; install</h2>
             </div>
             <div className="space-y-12">
               {systems.map((system, index) => (
@@ -85,8 +100,8 @@ export default function FRLDecorativePage() {
                     </div>
                     <p className="text-gray-600 leading-relaxed font-normal">{system.description}</p>
                   </div>
-                  <div className="rounded-xl border border-gray-100 bg-[#f8fafc] p-6">
-                    <div className="text-xs font-medium text-gray-500 uppercase tracking-wider mb-4">Key Points</div>
+                  {system.highlights.length > 0 && <div className="rounded-xl border border-gray-100 bg-[#f8fafc] p-6">
+                    <div className="text-xs font-medium text-gray-500 uppercase tracking-wider mb-4">Includes</div>
                     <ul className="space-y-3">
                       {system.highlights.map((h) => (
                         <li key={h} className="flex items-start gap-3">
@@ -97,11 +112,12 @@ export default function FRLDecorativePage() {
                         </li>
                       ))}
                     </ul>
-                  </div>
+                  </div>}
                 </div>
               ))}
             </div>
             <SystemProjectsList
+                  productId="frl-decorative"
               systemName={frlProjects.name}
               projectSlugs={frlProjects.slugs}
               className="mt-12"

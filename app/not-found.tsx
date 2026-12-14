@@ -5,14 +5,14 @@ import { Header, Footer } from "@/app/components";
 export const metadata: Metadata = {
   title: "Page Not Found",
   description:
-    "The page you requested could not be found. Explore wall protection systems, healthcare projects, or contact FRP Installations Inc. for a quote.",
+    "The page you requested could not be found. Explore Wall Protection Products, healthcare projects, or contact FRP Installations Inc. for a quote.",
   robots: { index: false, follow: true },
 };
 
 const helpfulLinks = [
   {
     href: "/systems",
-    title: "Wall Protection Systems",
+    title: "Wall Protection Products",
     description: "Hygienic cladding, FRP/FRL panels, wet wall, and more",
   },
   {
@@ -23,7 +23,7 @@ const helpfulLinks = [
   {
     href: "/projects",
     title: "Projects",
-    description: "700+ completed installations province-wide",
+    description: "Explore installations across British Columbia",
   },
   {
     href: "/quote",
@@ -38,7 +38,7 @@ const helpfulLinks = [
   {
     href: "/contact",
     title: "Contact",
-    description: "Speak with our Coquitlam-based team",
+    description: "Speak with our team",
   },
 ];
 
@@ -145,7 +145,7 @@ export default function NotFound() {
                 </h2>
                 <p className="text-gray-600 max-w-xl">
                   Our team can point you to the right system, project reference, or
-                  quote path. Mon–Fri 8am–5pm PST.
+                  quote path. Mon–Fri 8am–5pm Pacific Time.
                 </p>
               </div>
               <div className="flex flex-col sm:flex-row gap-4 shrink-0">
@@ -156,10 +156,10 @@ export default function NotFound() {
                   info@frpinstallations.com
                 </a>
                 <Link
-                  href="/schedule-on-site-measurement"
+                  href="/contact"
                   className="inline-flex items-center justify-center px-6 py-3 border border-[#005EB8] text-[#005EB8] hover:bg-[#005EB8] hover:text-white font-medium transition-colors"
                 >
-                  Schedule Site Measurement
+                  Discuss a Project
                 </Link>
               </div>
             </div>

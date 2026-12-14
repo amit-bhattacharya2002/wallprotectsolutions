@@ -1,19 +1,21 @@
 import Link from "next/link";
 import SitePhoto from "./SitePhoto";
 import type { SystemOverviewContent } from "@/app/data/system-overviews";
+import { isVisible } from "@/app/lib/visibility";
 
 export default function SystemOverview({
   overview,
 }: {
   overview: SystemOverviewContent;
 }) {
+  if (!isVisible(overview)) return null;
   return (
     <section className="border-b border-slate-200/80 bg-white py-14 lg:py-20">
       <div className="mx-auto max-w-7xl px-6 lg:px-8">
         <div className="grid items-center gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
           <div>
             <p className="mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-[#64A70B]">
-              What this system is
+              {overview.eyebrow}
             </p>
             <h2 className="text-3xl font-semibold tracking-tight text-[#0f172a] md:text-4xl">
               {overview.name}
@@ -32,7 +34,7 @@ export default function SystemOverview({
         </div>
 
         <div className="mt-10 grid gap-8 sm:grid-cols-2">
-          <div>
+          {overview.includes.length > 0 && <div>
             <p className="text-xs font-medium uppercase tracking-wider text-gray-500">
               Typically includes
             </p>
@@ -43,8 +45,8 @@ export default function SystemOverview({
                 </li>
               ))}
             </ul>
-          </div>
-          <div>
+          </div>}
+          {overview.usedFor.length > 0 && <div>
             <p className="text-xs font-medium uppercase tracking-wider text-gray-500">
               Commonly used in
             </p>
@@ -55,7 +57,7 @@ export default function SystemOverview({
                 </li>
               ))}
             </ul>
-          </div>
+          </div>}
         </div>
       </div>
     </section>
