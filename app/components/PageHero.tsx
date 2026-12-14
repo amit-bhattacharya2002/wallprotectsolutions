@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import ProjectsBackLink from "./ProjectsBackLink";
 import type { ReactNode } from "react";
 import type { SitePhotoMeta } from "@/app/data/site-photos";
 
@@ -180,7 +181,25 @@ export default function PageHero({
           }
         >
           <div className="text-left">
-            {backLink && (
+            {backLink && (backLink.href === "/projects" ? (
+              <ProjectsBackLink className="inline-flex items-center gap-2 text-sm text-white/70 hover:text-white transition-colors mb-6">
+                <svg
+                  className="w-4 h-4"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2}
+                    d="M15 19l-7-7 7-7"
+                  />
+                </svg>
+                {backLink.label}
+              </ProjectsBackLink>
+            ) : (
               <Link
                 href={backLink.href}
                 className="inline-flex items-center gap-2 text-sm text-white/70 hover:text-white transition-colors mb-6"
@@ -201,7 +220,7 @@ export default function PageHero({
                 </svg>
                 {backLink.label}
               </Link>
-            )}
+            ))}
 
             {hasEyebrowRow && (
               <div className="flex flex-wrap items-center gap-3 mb-4">

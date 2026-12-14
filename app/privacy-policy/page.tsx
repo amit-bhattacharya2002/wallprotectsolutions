@@ -1,19 +1,20 @@
+import { pageMetadata } from "@/app/lib/metadata";
 import { Header, Footer, PageHero } from "@/app/components";
 import Link from "next/link";
 import type { Metadata } from "next";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata("/privacy-policy", {
   title: "Privacy Policy",
   description:
     "Privacy policy for FRP Installations Inc. | Wall Protection Solutions — how we collect, use, and protect information submitted through our website.",
   alternates: { canonical: "/privacy-policy" },
-};
+});
 
 const sections = [
   {
     heading: "Information We Collect",
     body: [
-      "We collect information you voluntarily provide when you contact us, request a quote, schedule an on-site measurement, or otherwise communicate with us — such as your name, company, email address, phone number, and any project details you choose to share.",
+      "We collect information you voluntarily provide when you contact us, request a quote, request a site visit or consultation, or otherwise communicate with us — such as your name, company, email address, phone number, and any project details you choose to share.",
       "We also collect limited technical information automatically when you visit the site, such as your browser type, device, and pages viewed, through standard web analytics.",
     ],
   },

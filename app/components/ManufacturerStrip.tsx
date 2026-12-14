@@ -9,21 +9,21 @@ const manufacturers = [
     logoSrc: "/cs.png",
     useCase: "Impact protection",
     note: "Acrovyn sheets, crash rails, corner guards, handrails, door protection",
-    href: "/manufacturers",
+    href: "/wall-protection/manufacturers/construction-specialties",
   },
   {
     name: "Altro",
     logoSrc: "/altro.webp",
     useCase: "Hygienic cladding",
     note: "Whiterock welded hygienic systems and Puraguard panel systems",
-    href: "/manufacturers",
+    href: "/wall-protection/manufacturers/altro",
   },
   {
     name: "Inpro",
     logoSrc: "/inpro.jpg",
     useCase: "Corridor protection",
     note: "Wall protection, door protection, corridor systems, and Aspex graphics",
-    href: "/manufacturers",
+    href: "/wall-protection/manufacturers/inpro",
   },
   {
     name: "Panolam",
@@ -44,7 +44,7 @@ const manufacturers = [
     logoSrc: "/valto.png",
     useCase: "FRP systems",
     note: "Glasbord FRP and Varietex decorative wall systems",
-    href: "/wall-protection/manufacturers/crane-composites",
+    href: "/wall-protection/manufacturers/valto",
   },
 ];
 
@@ -55,9 +55,9 @@ export default function ManufacturerStrip() {
         {/* Logo row sits directly beneath the section heading so visitors get
              a quick visual roll-call of partners before the detail cards. */}
         <div className="mb-12 text-center lg:mb-14 reveal">
-          <span className="eyebrow">Manufacturer Depth</span>
+          <span className="eyebrow">Manufacturer Relationships</span>
           <h2 className="section-title mx-auto mb-6 max-w-4xl">
-            Strong manufacturer relationships, without product bias
+            Established relationships with industry-leading manufacturers.
           </h2>
           <ManufacturerLogoStrip
             items={[
@@ -72,8 +72,8 @@ export default function ManufacturerStrip() {
         </div>
 
         <div className="grid items-stretch gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
-          <div className="min-h-[28rem] lg:min-h-0">
-            <div className="relative h-full overflow-hidden rounded-[1.25rem] shadow-[0_22px_60px_-38px_rgba(15,23,42,0.35)]">
+          <div className="flex min-h-[28rem] lg:min-h-0">
+            <div className="relative flex w-full items-end overflow-hidden rounded-[1.25rem] shadow-[0_22px_60px_-38px_rgba(15,23,42,0.35)]">
               <Image
                 src="/actualphotos/3.jpg"
                 alt="Healthcare corridor prepared for coordinated wall protection scope"
@@ -81,10 +81,10 @@ export default function ManufacturerStrip() {
                 sizes="(min-width: 1024px) 40vw, 100vw"
                 className="object-cover"
               />
-              <div className="absolute inset-x-0 bottom-0 px-5 pb-8 pt-24 sm:px-6 sm:pb-10 sm:pt-28">
+              <div className="relative px-5 pb-8 pt-24 sm:px-6 sm:pb-10 sm:pt-28">
                 <FrostWash />
                 <p className="relative text-[17px] font-semibold leading-relaxed text-white [text-shadow:0_1px_2px_rgba(7,22,44,0.7),0_8px_24px_rgba(7,22,44,0.5)] md:text-[19px] md:leading-[1.65]">
-                  We regularly work with products from leading manufacturers including Construction Specialties, Altro, Inpro, Panolam, Marlite, and others. The goal is not to push one brand everywhere. It is to choose the right system for the application, specification, budget, and maintenance conditions.
+                  Our established manufacturer relationships and extensive product knowledge allow us to offer a broad range of wall protection, hygienic cladding and architectural specialty products. We work with project teams to identify solutions that align with specifications, performance requirements, budgets and construction schedules.
                 </p>
               </div>
             </div>
@@ -92,8 +92,8 @@ export default function ManufacturerStrip() {
           <div className="overflow-hidden rounded-[1.25rem] border border-slate-200 bg-white shadow-[0_22px_60px_-42px_rgba(15,23,42,0.28)]">
             <div className="grid border-b border-slate-200 bg-[#f8fafc] px-5 py-4 text-xs font-semibold uppercase tracking-[0.16em] text-slate-500 md:grid-cols-[0.85fr_0.8fr_1.35fr] lg:px-6">
               <span>Manufacturer</span>
-              <span className="hidden md:block">Best fit</span>
-              <span className="hidden md:block">Typical scope</span>
+              <span className="hidden md:block">Product Specialties</span>
+              <span className="hidden md:block">Product Lines</span>
             </div>
             {manufacturers.map((m, index) => (
               <Link key={m.name} href={m.href} className="grid gap-4 border-b border-slate-200 px-5 py-5 transition-colors last:border-b-0 hover:bg-[#f8fafc] md:grid-cols-[0.85fr_0.8fr_1.35fr] md:items-center lg:px-6">
@@ -111,11 +111,11 @@ export default function ManufacturerStrip() {
                   </div>
                 </div>
                 <div>
-                  <div className="text-xs font-semibold uppercase tracking-[0.16em] text-[#4f8f16] md:hidden">Best fit</div>
+                  <div className="text-xs font-semibold uppercase tracking-[0.16em] text-[#4f8f16] md:hidden">Product Specialties</div>
                   <div className="text-sm font-semibold text-[#0f172a]">{m.useCase}</div>
                 </div>
                 <div>
-                  <div className="text-xs font-semibold uppercase tracking-[0.16em] text-[#4f8f16] md:hidden">Typical scope</div>
+                  <div className="text-xs font-semibold uppercase tracking-[0.16em] text-[#4f8f16] md:hidden">Product Lines</div>
                   <div className="text-sm leading-relaxed text-gray-500">{m.note}</div>
                 </div>
               </Link>
@@ -137,15 +137,15 @@ export default function ManufacturerStrip() {
           </div>
           <ul className="grid gap-5 text-sm text-gray-600 md:grid-cols-3 md:divide-x md:divide-slate-200">
             {[
-              "Better alternates and value-engineering options when lead times or budgets tighten",
-              "System selection driven by application suitability rather than catalogue preference",
-              "Cleaner coordination across wall protection, hygienic systems, FRP/FRL, and Division 10 scopes",
+              { title: "Value Engineering", detail: "Product alternatives and cost-saving opportunities that meet specified performance requirements." },
+              { title: "Technical Product Knowledge", detail: "Specification support, product comparisons, samples and technical installation expertise." },
+              { title: "Procurement & Coordination", detail: "Multi-manufacturer procurement, lead-time planning and coordinated installation under one contracted scope." },
             ].map((item) => (
-              <li key={item} className="flex items-start gap-3 md:pr-6 md:last:pr-0 md:not-first:pl-6">
+              <li key={item.title} className="flex items-start gap-3 md:pr-6 md:last:pr-0 md:not-first:pl-6">
                 <svg className="w-4 h-4 text-[#64A70B] mt-0.5 shrink-0" fill="currentColor" viewBox="0 0 20 20">
                   <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
                 </svg>
-                <span>{item}</span>
+                <span><strong className="mb-1 block text-[#10233F]">{item.title}</strong>{item.detail}</span>
               </li>
             ))}
           </ul>

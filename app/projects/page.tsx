@@ -1,52 +1,55 @@
+// Copy: reviews/projects.md §1 (Dec 9, 2026). Stats: DECISIONS.md (health-regions, primary-care,
+// hospitals, construction-years). Industry links match the Industries page exactly.
+import { pageMetadata } from "@/app/lib/metadata";
+import type { Metadata } from "next";
 import { Footer, Header, PageHero } from "@/app/components";
+import Credentials from "@/app/components/Credentials";
 import ProjectsGrid from "@/app/components/ProjectsGrid";
+import { industries, industryProjectsHref } from "@/app/data/industries";
 import { sitePhotos } from "@/app/data/site-photos";
+import { parseProjectFilters } from "@/app/lib/project-filters";
+import { featuredProjects, projects, toPublicProject } from "@/app/data/projects";
 
-export const metadata = {
+const intro =
+  "Our portfolio reflects extensive experience in architectural wall protection, hygienic wall cladding and specialty products across healthcare, institutional, commercial and industrial construction projects.";
+
+export const metadata: Metadata = pageMetadata("/projects", {
   title: "Projects | FRP Installations Inc. | Wall Protection Solutions",
-  description: "700+ wall protection and hygienic cladding projects across British Columbia — hospitals, UPCC clinics, educational facilities, food service, and industrial environments.",
-};
+  description: intro,
+});
 
-const stats = [
-  { value: "700+", label: "Projects completed" },
-  { value: "16+", label: "UPCC clinics" },
-  { value: "75%+", label: "Healthcare portfolio" },
-  { value: "20+", label: "Years in construction" },
-];
+export default async function ProjectsPage({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
+  const filters = parseProjectFilters(await searchParams);
 
-export default function ProjectsPage() {
   return (
     <>
       <Header />
       <main>
         <PageHero
           visual="photo"
-          backgroundPhoto={sitePhotos.healthcare.featured}
-          title="700+ projects across British Columbia"
-          subtitle="Healthcare is the core of our portfolio: hospitals, UPCC clinics, and long-term care facilities across BC. We also work in education, food service, agriculture, and commercial environments."
-          breadcrumb="Our Work"
-          quickLinksTitle="Browse by sector"
+          backgroundPhoto={sitePhotos.projectsHero}
+          title="Our project portfolio across British Columbia"
+          subtitle={intro}
+          breadcrumb="Projects"
+          quickLinksTitle="Browse by industry"
           quickLinks={[
-            { label: "Healthcare Projects", href: "/projects#healthcare" },
-            { label: "Education", href: "/projects#education" },
-            { label: "Food & Beverage", href: "/projects#food-beverage" },
-            { label: "Special Projects", href: "/projects#special-projects" },
+            ...industries.map((industry) => ({ label: industry.name, href: `${industryProjectsHref(industry.id)}#all` })),
             { label: "View All Projects", href: "/projects#all" },
           ]}
-          supportingContent={
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-px bg-white/10 rounded-2xl overflow-hidden max-w-2xl">
-              {stats.map((s) => (
-                <div key={s.label} className="bg-white/5 px-6 py-5">
-                  <div className="text-2xl font-semibold text-white tracking-tight">{s.value}</div>
-                  <div className="text-xs text-white/60 mt-0.5">{s.label}</div>
-                </div>
-              ))}
-            </div>
-          }
         />
 
-        {/* Projects grid with filter */}
-        <ProjectsGrid />
+        <section className="bg-[#10233F] py-8" aria-label="Portfolio credentials">
+          <div className="mx-auto max-w-7xl px-6 lg:px-8">
+            <Credentials ids={["health-regions", "primary-care", "hospitals", "construction-years"]} />
+          </div>
+        </section>
+
+        <ProjectsGrid
+          key={JSON.stringify(filters)}
+          initialFilters={filters}
+          projects={projects.map(toPublicProject)}
+          featuredProjects={featuredProjects.map(toPublicProject)}
+        />
       </main>
       <Footer />
     </>

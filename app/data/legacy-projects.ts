@@ -21,16 +21,16 @@ export const legacyProjects = [
     slug: "hello-fresh-abbotsford-warehouse",
     title: "Hello Fresh Abbotsford Warehouse",
     category: "Food & Beverage",
-    description: "Bright white Graham Exceliner FRP in kitchen, storage, and walk-in cooler spaces at HelloFresh Abbotsford.",
+    description: "Bright white Graham Exceliner FRP in kitchen, storage, and refrigerated room spaces at HelloFresh Abbotsford.",
     fullDescription:
-      "Bright white Graham Exceliner FRP panels lining meal-prep, storage, and walk-in cooler walls at the HelloFresh warehouse in Abbotsford. Class C pebbled panels were used so the rooms stay sanitary and washable for food handling.",
+      "Bright white Graham Exceliner FRP panels lining meal-prep, storage, and refrigerated room walls at the HelloFresh warehouse in Abbotsford. Class C pebbled panels were used so the rooms stay sanitary and washable for food handling.",
     image: "https://2u8xhjuusb19t6ck.public.blob.vercel-storage.com/projects/hello-fresh-abbotsford-warehouse/cover.webp",
     details: {
       location: "Abbotsford, BC",
       year: "2021",
       finish: "White Pebbled",
       industry: "Grocery Stores",
-      rooms: ["Kitchen", "Storage Room", "Walk-In Cooler"],
+      rooms: ["Kitchen", "Storage Room", "refrigerated room"],
       products: ["Graham Exceliner", "FRP Panels"],
     },
   },
@@ -91,7 +91,7 @@ export const legacyProjects = [
     category: "Healthcare",
     description: "Panolam FRL panels in six to seven exam rooms for a Fraser Health UPCC in Surrey.",
     fullDescription:
-      "FRL (fiberglass reinforced laminate) panels installed in six to seven exam rooms for a Fraser Health Authority Urgent and Primary Care Centre in Surrey, detailed with clear anodized aluminum trims.",
+      "FRL (Fiber Reinforced Laminate) panels installed in six to seven exam rooms for a Fraser Health Authority Urgent and Primary Care Centre in Surrey, detailed with clear anodized aluminum trims.",
     image: "https://2u8xhjuusb19t6ck.public.blob.vercel-storage.com/projects/fraser-health-authority-urgent-and-primary-care-center/cover.webp",
     details: {
       location: "Surrey, BC",
@@ -125,30 +125,13 @@ export const legacyProjects = [
     description: "White Graham pebbled FRP in cultivation, curing, and drying rooms at a Langley cannabis facility.",
     fullDescription:
       "White Graham pebbled FRP panels in cultivation, curing, and drying rooms for a smaller cannabis producer in Langley. The panels were specified to take moisture and washdown associated with production while staying sanitary.",
-    image: "https://2u8xhjuusb19t6ck.public.blob.vercel-storage.com/projects/langley-cannabis-producer/cover.webp",
+    image: "https://2u8xhjuusb19t6ck.public.blob.vercel-storage.com/projects/langley-cannabis-producer/005.webp",
     details: {
       location: "Langley, BC",
       year: "2019",
       finish: "Pebbled",
       industry: "Cannabis",
       rooms: ["Cultivation Room", "Curing Room", "Drying Room"],
-      products: ["Graham Exceliner", "FRP Panels"],
-    },
-  },
-  {
-    slug: "flight-simulator-room",
-    title: "Flight Simulator Room",
-    category: "Special Projects",
-    description: "Graham white smooth FRP in the hydraulic room at Conair’s Abbotsford flight-simulator training facility.",
-    fullDescription:
-      "Graham white smooth FRP installed in the hydraulic room at Conair’s flight-simulator training facility in Abbotsford. The room supports aerial firefighting simulator training and needed wall protection that can take equipment use without a painted finish.",
-    image: "https://2u8xhjuusb19t6ck.public.blob.vercel-storage.com/projects/flight-simulator-room/cover.webp",
-    details: {
-      location: "Abbotsford, BC",
-      year: "2019",
-      finish: "White Smooth",
-      industry: "Education",
-      rooms: ["Equipment Room", "Hydraulic Room"],
       products: ["Graham Exceliner", "FRP Panels"],
     },
   },
@@ -175,7 +158,7 @@ export const legacyProjects = [
     category: "Education",
     description: "Panolam FRL panels in BCIT’s Centre for Applied Research and Innovation laboratory in Burnaby.",
     fullDescription:
-      "Panolam FRL (fiberglass reinforced laminate) panels installed in BCIT’s Centre for Applied Research and Innovation (CARI) lab in Burnaby. FRL was specified for chemical resistance and temperature cycling in a laboratory environment.",
+      "Panolam FRL (Fiber Reinforced Laminate) panels installed in BCIT’s Centre for Applied Research and Innovation (CARI) lab in Burnaby. FRL was specified for chemical resistance and temperature cycling in a laboratory environment.",
     image: "https://2u8xhjuusb19t6ck.public.blob.vercel-storage.com/projects/bcit-cari-lab/cover.webp",
     details: {
       location: "Burnaby, BC",
@@ -192,7 +175,7 @@ export const legacyProjects = [
     category: "Special Projects",
     description: "Graham Exceliner FRP at Houweling’s Farm in Delta — corridors, kitchen, garment rooms, and shipping.",
     fullDescription:
-      "Graham Exceliner FRP (0.09″ Class C, CFIA / Agri-Canada certified) installed at Houweling’s Farm in Delta. Coverage included corridors, kitchen, garment rooms, break room, shipping, and storage — a thicker agricultural-grade panel than standard 0.075″ FRP.",
+      "Graham Exceliner FRP (0.09″ Class C) installed at Houweling’s Farm in Delta. Coverage included corridors, kitchen, garment rooms, break room, shipping, and storage — a thicker agricultural-grade panel than standard 0.075″ FRP.",
     image: "https://2u8xhjuusb19t6ck.public.blob.vercel-storage.com/projects/houwellings-delta/cover.webp",
     details: {
       location: "Delta, BC",
@@ -277,7 +260,7 @@ export const legacyProjects = [
     description: "Graham white pebbled FRP on kitchen and prep walls at Good Fortune Restaurant in Sidney.",
     fullDescription:
       "Graham white pebbled FRP on kitchen and prep walls at Good Fortune Restaurant in Sidney. The panels take regular sanitation, temperature swings, and moisture in an active kitchen.",
-    image: "https://2u8xhjuusb19t6ck.public.blob.vercel-storage.com/projects/good-fortune-restaurant/cover.webp",
+    image: "https://2u8xhjuusb19t6ck.public.blob.vercel-storage.com/projects/good-fortune-restaurant/004.webp",
     details: {
       location: "Sidney, BC",
       year: "2019",
@@ -294,7 +277,7 @@ export const legacyProjects = [
     description: "Graham white pebbled FRP in kitchen, corridors, and storage at Tim Hortons on 41st and Victoria.",
     fullDescription:
       "Graham white pebbled FRP installed at Tim Hortons on 41st and Victoria in Vancouver, covering kitchen, corridors, hallway, and storage.",
-    image: "https://2u8xhjuusb19t6ck.public.blob.vercel-storage.com/projects/tim-hortons-41st-victoria/cover.webp",
+    image: "https://2u8xhjuusb19t6ck.public.blob.vercel-storage.com/projects/tim-hortons-41st-victoria/008.webp",
     details: {
       location: "Vancouver, BC",
       year: "2019",
@@ -362,7 +345,7 @@ export const legacyProjects = [
     description: "Graham white smooth FRP in the Conair flight-simulator hydraulic room at Abbotsford Airport.",
     fullDescription:
       "Graham white smooth FRP installed in the Conair flight-simulator hydraulic room at Abbotsford Airport.",
-    image: "https://2u8xhjuusb19t6ck.public.blob.vercel-storage.com/projects/abbotsford-airport/cover.webp",
+    image: "https://2u8xhjuusb19t6ck.public.blob.vercel-storage.com/projects/abbotsford-airport/021.webp",
     details: {
       location: "Abbotsford, BC",
       year: "2019",
@@ -395,7 +378,7 @@ export const legacyProjects = [
     description: "Graham white pebbled FRP in the games room at Capital City Arcade in New Westminster.",
     fullDescription:
       "Graham white pebbled FRP installed in the games room at Capital City Arcade in New Westminster.",
-    image: "https://2u8xhjuusb19t6ck.public.blob.vercel-storage.com/projects/capital-city-arcade/cover.webp",
+    image: "https://2u8xhjuusb19t6ck.public.blob.vercel-storage.com/projects/capital-city-arcade/007.webp",
     details: {
       location: "New Westminster, BC",
       year: "2019",
@@ -545,16 +528,16 @@ export const legacyProjects = [
     slug: "33-acres-brewery",
     title: "33 Acres Brewery",
     category: "Food & Beverage",
-    description: "Crane Composites FRP over a damaged metal walk-in cooler, extended onto adjacent drywall, at 33 Acres in Vancouver.",
+    description: "Crane Composites FRP over a damaged metal refrigerated room, extended onto adjacent drywall, at 33 Acres in Vancouver.",
     fullDescription:
-      "Crane Composites white smooth FRP restoring a damaged metal walk-in cooler at 33 Acres Brewery in Vancouver, then extended along adjacent drywall. Specialized adhesive was used where FRP bonded over metal.",
+      "Crane Composites white smooth FRP restoring a damaged metal refrigerated room at 33 Acres Brewery in Vancouver, then extended along adjacent drywall. Specialized adhesive was used where FRP bonded over metal.",
     image: "https://2u8xhjuusb19t6ck.public.blob.vercel-storage.com/projects/33-acres-brewery/cover.webp",
     details: {
       location: "Vancouver, BC",
       year: "2018",
       finish: "White Smooth",
       industry: "Brewery",
-      rooms: ["Corridors", "Hallway", "Walk-In Cooler"],
+      rooms: ["Corridors", "Hallway", "refrigerated room"],
       products: ["Crane Composites", "FRP Panels"],
     },
   },
@@ -581,7 +564,7 @@ export const legacyProjects = [
     category: "Special Projects",
     description: "Graham white smooth FRP kitchen backsplashes in a Hastings Street residence in Vancouver.",
     fullDescription:
-      "Graham white smooth FRP installed as kitchen backsplashes in a Hastings Street residence in Vancouver — a waterproof, easy-to-clean alternative to tile in a residential kitchen.",
+      "Graham white smooth FRP installed as kitchen backsplashes in a Hastings Street residence in Vancouver — a moisture-resistant, easy-to-clean alternative to tile in a residential kitchen.",
     image: "https://2u8xhjuusb19t6ck.public.blob.vercel-storage.com/projects/hastings-street-residence/cover.webp",
     details: {
       location: "Vancouver, BC",

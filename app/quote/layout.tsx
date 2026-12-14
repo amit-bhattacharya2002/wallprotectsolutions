@@ -1,11 +1,11 @@
+import { pageMetadata } from "@/app/lib/metadata";
 import type { Metadata } from "next";
 
-export const metadata: Metadata = {
-  title: "Request a Quote",
+export const metadata: Metadata = pageMetadata("/quote", {
+  title: "Get a Quote",
   description:
-    "Request a free project quote for wall protection, FRP, hygienic cladding, and interior protection systems across British Columbia. Supply and install.",
-  alternates: { canonical: "/quote" },
-};
+    "Submit your project information, drawings and specifications to our estimating team for quotations on architectural wall protection, hygienic wall cladding and architectural specialty products across British Columbia and beyond.",
+});
 
 export default function QuoteLayout({ children }: { children: React.ReactNode }) {
   return children;

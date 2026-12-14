@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { cities, getCitiesByRegion, type City } from "@/app/data/cities";
+import { regions as regionOrder } from "@/app/data/regions";
 
 function matchesQuery(city: City, query: string) {
   if (!query) return true;
@@ -19,7 +20,11 @@ export default function ServiceAreasDirectory() {
   const [region, setRegion] = useState("all");
 
   const citiesByRegion = useMemo(() => getCitiesByRegion(), []);
-  const regions = useMemo(() => Object.keys(citiesByRegion).sort(), [citiesByRegion]);
+  // Regions follow the editable order in app/data/regions.ts; any unlisted region is appended.
+  const regions = useMemo(() => {
+    const ordered: string[] = regionOrder.filter((name) => citiesByRegion[name]?.length);
+    return [...ordered, ...Object.keys(citiesByRegion).filter((name) => !ordered.includes(name)).sort()];
+  }, [citiesByRegion]);
 
   const grouped = useMemo(() => {
     const next: Record<string, City[]> = {};
@@ -124,7 +129,7 @@ export default function ServiceAreasDirectory() {
         <div className="rounded-2xl border border-slate-200 bg-[#f8fafc] px-6 py-12 text-center">
           <p className="text-base font-semibold text-[#0f172a]">No cities match that search</p>
           <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-gray-600">
-            We still serve all of British Columbia. Try another name, pick a region, or contact us about your project location.
+            We work throughout British Columbia and welcome project inquiries beyond the province. Try another name, pick a region, or contact us about your project location.
           </p>
           <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
             <button
@@ -143,13 +148,17 @@ export default function ServiceAreasDirectory() {
           </div>
         </div>
       ) : (
-        <div className="space-y-16">
+        <div className="space-y-6 md:space-y-10">
           {visibleRegions.map((name) => (
-            <div key={name}>
-              <h3 className="mb-6 flex items-center gap-3 text-2xl font-semibold text-[#0f172a]">
-                <span className="h-px w-8 bg-[#005EB8]" />
+            <details key={name} open className="group border-b border-slate-200 pb-4 md:pb-8">
+              <summary className="flex cursor-pointer list-none items-center gap-3 py-2 text-xl font-semibold text-[#0f172a] md:text-2xl [&::-webkit-details-marker]:hidden">
+                <span className="h-px w-8 bg-[#005EB8]" aria-hidden />
                 {name}
-              </h3>
+                <span className="text-sm font-medium text-slate-500">({grouped[name].length})</span>
+                <svg className="ml-auto h-5 w-5 text-slate-400 transition-transform group-open:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden>
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+                </svg>
+              </summary>
               <div className="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6">
                 {grouped[name].map((city) => (
                   <Link
@@ -161,7 +170,7 @@ export default function ServiceAreasDirectory() {
                   </Link>
                 ))}
               </div>
-            </div>
+            </details>
           ))}
         </div>
       )}

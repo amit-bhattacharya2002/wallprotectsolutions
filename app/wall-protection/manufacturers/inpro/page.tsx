@@ -1,35 +1,43 @@
+import { pageMetadata } from "@/app/lib/metadata";
+import type { Metadata } from "next";
+import { product } from "@/app/data/products";
 import Image from "next/image";
 import Link from "next/link";
 import { Footer, Header, PageHero } from "@/app/components";
 import { sitePhotos } from "@/app/data/site-photos";
 
-export const metadata = {
-  title: "Inpro Wall Protection | FRP Installations Inc.",
+export const metadata: Metadata = pageMetadata("/wall-protection/manufacturers/inpro", {
+  title: "Inpro | Manufacturer Partners | FRP Installations Inc.",
   description:
-    "Inpro wall protection systems including crash rails, wall guards, corner guards, handrails, door protection, expansion joints, and Aspex graphic wall protection for BC healthcare and institutional projects.",
-};
+    "Inpro supply and installation in British Columbia: sheet goods, impact protection, handrails, door and frame protection, Aspex graphics and Ricochet flexible decorative wall protection.",
+});
 
 const productGroups = [
   {
-    title: "Wall Protection",
-    description: "Impact protection for corridors, patient areas, back-of-house routes, service rooms, and public-facing circulation zones.",
-    items: ["Crash rails", "Wall guards", "Corner guards", "Sheet protection", "Door and frame protection"],
+    title: "Sheet Goods and Graphics",
+    description: "Rigid wall protection sheets for corridors, patient areas and public-facing walls.",
+    items: ["Sheet goods", "Aspex graphics", "Ricochet flexible decorative wall protection"],
   },
   {
-    title: "Handrails + Combination Rails",
-    description: "Support and protection profiles for healthcare, assisted living, institutional, and high-use public interiors.",
-    items: ["Handrails", "Combination handrail / crash rail profiles", "Column protection", "Custom transitions"],
+    title: "Impact Protection and Handrails",
+    description: "Profiles for corridors, service routes and high-traffic circulation.",
+    items: ["Crash rails", "Wall guards", "Corner guards", "Handrails"],
   },
   {
-    title: "Specialty Interior Products",
-    description: "Coordinated Division 10 and interior protection items that often sit beside wall protection scopes.",
-    items: ["Cubicle curtain tracks", "Entrance systems", "Expansion joints", "Aspex custom graphic wall systems"],
+    title: "Door and Frame Protection",
+    description: "Protection for doors and frames exposed to carts, beds and equipment.",
+    items: ["Door protection", "Frame protection"],
+  },
+  {
+    title: "Specialty Products",
+    description: "Architectural specialties coordinated alongside wall protection scopes where specified.",
+    items: ["Expansion joint covers", "Entrance systems", "Cubicle curtain tracks"],
   },
 ];
 
 const selectionFactors = [
   "Impact exposure and cart traffic",
-  "Clinical or institutional cleanability requirements",
+  "Cleaning and maintenance practices",
   "Profile height, wall backing, and substrate condition",
   "Colour, finish, and wayfinding requirements",
   "Coordination with doors, casework, millwork, and corner conditions",
@@ -45,12 +53,13 @@ export default function InproManufacturerPage() {
           visual="photo"
           backgroundPhoto={sitePhotos.wallProtection}
           eyebrow="Manufacturer Partner"
-          title="Inpro wall protection systems"
-          subtitle="Inpro gives project teams access to a broad wall protection and specialty interiors lineup, including crash rails, wall guards, corner guards, handrails, door protection, cubicle track, expansion joints, and Aspex graphic wall systems."
+          title="Inpro"
+          subtitle="We supply and install Inpro wall protection products, including sheet goods, impact protection, handrails, door and frame protection, Aspex graphics and Ricochet flexible decorative wall protection."
           subtitleClassName="text-lg md:text-xl"
           quickLinksTitle="Explore"
           quickLinks={[
-            { label: "Wall Protection Systems", href: "/systems/wall-protection" },
+            { label: product("wall-protection").name, href: product("wall-protection").route },
+            { label: "Ricochet", href: "#ricochet" },
             { label: "Healthcare Experience", href: "/healthcare" },
             { label: "Manufacturer Partners", href: "/manufacturers" },
             { label: "Get a Quote", href: "/quote" },
@@ -58,9 +67,9 @@ export default function InproManufacturerPage() {
           supportingContent={
             <div className="grid gap-4 border-y border-white/14 py-6 md:grid-cols-3">
               {[
-                ["Wall protection", "Primary fit"],
-                ["Full access", "Relationship"],
-                ["Healthcare", "Common use"],
+                [product("wall-protection").name, "Product category"],
+                ["Supply & Installation", "Relationship"],
+                ["British Columbia", "Service area"],
               ].map(([value, label]) => (
                 <div key={label} className="border-white/12 md:border-r md:pr-6 md:last:border-r-0">
                   <div className="text-xl font-semibold tracking-tight text-white md:text-2xl">{value}</div>
@@ -79,13 +88,13 @@ export default function InproManufacturerPage() {
                   <Image src="/inpro.jpg" alt="Inpro logo" width={180} height={90} className="max-h-14 w-auto object-contain" />
                 </div>
                 <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#64A70B]">
-                  Product access
+                  Supply & Installation
                 </p>
                 <h2 className="mt-3 text-2xl font-semibold tracking-tight text-[#0f172a]">
-                  Broad wall protection coverage for complex interiors.
+                  Wall Protection Products
                 </h2>
                 <p className="mt-4 text-sm font-medium leading-7 text-slate-600">
-                  Inpro is especially useful when a project needs multiple protection profiles coordinated across rooms, corridors, doors, corners, and public-facing spaces.
+                  {product("wall-protection").description}
                 </p>
               </div>
             </aside>
@@ -95,10 +104,10 @@ export default function InproManufacturerPage() {
                 Where Inpro Fits
               </p>
               <h2 className="max-w-3xl text-3xl font-semibold tracking-tight text-[#0f172a] md:text-4xl">
-                A complete wall protection option for healthcare and institutional projects.
+                Inpro products we supply and install
               </h2>
               <p className="mt-5 max-w-3xl text-base font-medium leading-8 text-slate-600">
-                Inpro products are commonly considered where impact resistance, cleanability, profile coordination, and long-term maintenance are all part of the decision. We help project teams compare Inpro against other wall protection options and coordinate the correct product mix for the room conditions.
+                We help project teams select Inpro products based on room use, substrate, impact exposure, project specifications, budget and lead times, and coordinate samples, submittals and installation.
               </p>
 
               <div className="mt-10 grid gap-px overflow-hidden border border-slate-200 bg-slate-200">
@@ -132,10 +141,10 @@ export default function InproManufacturerPage() {
                 Selection Support
               </p>
               <h2 className="text-3xl font-semibold tracking-tight text-[#0f172a] md:text-4xl">
-                The product line is only half the decision.
+                The right product for the right environment.
               </h2>
               <p className="mt-5 text-base font-medium leading-8 text-slate-600">
-                Inpro can cover a lot of the protection package, but the important work is matching the right profile, height, backing, finish, and accessory coordination to the actual site condition.
+                We match profile, height, backing, finish and accessory coordination to the actual site condition. Performance data is product-specific and is confirmed against the project specification before submittal.
               </p>
             </div>
             <div className="border-y border-slate-200">
@@ -154,19 +163,36 @@ export default function InproManufacturerPage() {
               Scope Review
             </p>
             <h2 className="mx-auto max-w-3xl text-3xl font-semibold tracking-tight text-white md:text-4xl">
-              Need help comparing Inpro with other wall protection options?
+              Need help selecting wall protection products?
             </h2>
             <p className="mx-auto mt-5 max-w-2xl text-base font-medium leading-8 text-white/86">
-              Send drawings, room schedules, finish tags, or photos. We can help identify where Inpro makes sense and where another system may be the better fit.
+              Send drawings, room schedules, finish tags or photos, and we will help identify the appropriate products for each area.
             </p>
             <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
               <Link href="/quote" className="inline-flex items-center justify-center bg-white px-7 py-3.5 text-sm font-semibold text-[#0f172a] transition-colors hover:bg-[#9BCB4A]">
-                Submit project specifications
+                Request Product Guidance
               </Link>
-              <Link href="/systems/wall-protection" className="inline-flex items-center justify-center border border-white/24 px-7 py-3.5 text-sm font-semibold text-white transition-colors hover:border-white/45 hover:bg-white/8">
-                View wall protection systems
+              <Link href={product("wall-protection").route} className="inline-flex items-center justify-center border border-white/24 px-7 py-3.5 text-sm font-semibold text-white transition-colors hover:border-white/45 hover:bg-white/8">
+                View Wall Protection Products
               </Link>
             </div>
+          </div>
+        </section>
+        {/* Ricochet: reviews/manufacturer-details.md §2 — a product section within Inpro; /ricochet redirects here. */}
+        <section id="ricochet" className="scroll-mt-32 border-t border-slate-200 bg-white py-14 lg:py-20">
+          <div className="mx-auto max-w-7xl px-6 lg:px-8">
+            <p className="mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-[#64A70B]">Part of the Inpro lineup</p>
+            <h2 className="text-3xl font-semibold tracking-tight text-[#0f172a] md:text-4xl">Ricochet</h2>
+            <p className="mt-5 max-w-3xl text-base font-medium leading-8 text-slate-600">
+              Ricochet is a flexible decorative wall protection product within the Inpro lineup. We supply and install it where a project calls for decorative wall protection.
+            </p>
+            <p className="mt-4 max-w-3xl text-sm font-medium leading-7 text-slate-600">
+              Manufacturer technical data:{" "}
+              <a href="https://prod.inprocorp.com/globalassets/resource-documents/ricochet-flexible-wall-protection_specifications.pdf" target="_blank" rel="noopener noreferrer" className="font-semibold text-[#005EB8] underline underline-offset-2 hover:text-[#64A70B]">
+                Inpro Ricochet specification
+              </a>
+              .
+            </p>
           </div>
         </section>
       </main>

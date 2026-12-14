@@ -1,3 +1,6 @@
+import { pageMetadata } from "@/app/lib/metadata";
+import type { Metadata } from "next";
+import { product } from "@/app/data/products";
 import Image from "next/image";
 import { Header, Footer, PageHero, RelatedHealthcareResources, SitePhoto, SystemOverview, SystemProjectsList } from "@/app/components";
 import Link from "next/link";
@@ -7,11 +10,16 @@ import { systemProjects } from "@/app/data/system-projects";
 
 const wallProtectionProjects = systemProjects["wall-protection"];
 
-export const metadata = {
-  title: "Wall Protection Systems | FRP Installations Inc. | Wall Protection Solutions",
-  description: "Supply and installation of Acrovyn wall protection, Inpro, and Ricochet crash rails, corner guards, wall guards, handrails, and door protection for healthcare and institutional facilities across BC.",
-};
+// Copy: reviews/search.md §4 (hero, overview; newer) and reviews/products.md §8.
+const heroIntro =
+  "We supply and install wall protection sheets, crash rails, corner guards, handrails, door and frame protection, and related architectural products for healthcare, institutional and commercial environments.";
 
+export const metadata: Metadata = pageMetadata("/systems/wall-protection", {
+  title: "Wall Protection Products | FRP Installations Inc. | Wall Protection Solutions",
+  description: heroIntro,
+});
+
+// Relationship badges: confirm before publication (search.md §4).
 const products = [
   {
     manufacturer: "Construction Specialties (C/S)",
@@ -19,47 +27,44 @@ const products = [
     logoSrc: "/cs.png",
     relationship: "BC Distributor",
     items: [
-      "Acrovyn wall protection sheets and panels",
-      "Crash rails, wall guards, corner guards",
-      "Handrails, combination rails, column protectors",
+      "Acrovyn PETG rigid sheets",
+      "Woodgrains",
+      "Acrovyn by Design",
+      "Wall panels",
+      "Crash rails and wall guards",
+      "Handrails and combination rails",
+      "Corner and column protection",
       "Door and frame protection",
-      "Cubicle curtain tracks",
-      "Expansion joint covers and entrance mat systems",
-      "Acrovyn by Design custom graphic systems",
     ],
-    note: "C/S Acrovyn has been our leading wall protection product, with approximately $450K in sales in 2025. Widely specified by Canadian healthcare authorities.",
   },
   {
     manufacturer: "Inpro",
     href: "/wall-protection/manufacturers/inpro",
     logoSrc: "/inpro.jpg",
-    relationship: "Full product access",
+    relationship: "Product Partner",
     items: [
-      "PVC wall protection systems",
-      "Crash rails, corner guards, wall guards, handrails",
+      "Rigid vinyl (PVC) wall protection",
+      "Aspex custom graphics",
+      "Ricochet flexible wall protection",
+      "Crash rails and wall guards",
+      "Handrails and combination rails",
+      "Corner and column protection",
       "Door and frame protection",
-      "Cubicle curtain tracks",
-      "Entrance systems and expansion joints",
-      "Aspex custom graphic wall systems",
     ],
-    subItems: {
-      title: "Ricochet (Inpro lineup)",
-      items: [
-        "Resilient wall protection products",
-        "Impact-resistant rails and guards for laundry, linen, loading areas, and corridors with heavy wheeled cart traffic",
-      ],
-    },
-    note: "Inpro offers a comparable product range to C/S with competitive pricing and strong availability across all product types. Ricochet — part of the Inpro lineup — adds higher-impact resilience for the heaviest-traffic zones.",
   },
 ];
 
 const applications = [
-  "Healthcare corridors and nursing stations",
-  "Hospital patient rooms and washrooms",
-  "Clinical support spaces and utility rooms",
-  "Education facilities and high-traffic hallways",
-  "Commercial lobbies and reception areas",
-  "Long-term care and assisted living facilities",
+  "Corridors and circulation",
+  "Patient and treatment rooms",
+  "Nursing stations",
+  "Diagnostic and critical spaces",
+  "Reception and waiting areas",
+  "Long-term care",
+  "Behavioural health",
+  "Education and institutional interiors",
+  "Commercial public spaces",
+  "High-traffic service areas",
 ];
 
 export default function WallProtectionSystemsPage() {
@@ -67,19 +72,20 @@ export default function WallProtectionSystemsPage() {
     <>
       <Header />
       <main>
+        {/* TODO(photo): Beau to supply an actual architectural wall protection corridor/installation photo (rails, guards, sheets, decorative protection) to replace the CSN Pharma hero. */}
         <PageHero
           visual="photo"
           backgroundPhoto={sitePhotos.systems.wallProtection}
-          eyebrow="Wall Protection Systems"
-          title="Wall protection systems for healthcare and institutional environments"
-          subtitle="Supply and installation of crash rails, corner guards, wall guards, handrails, door and frame protection, and related architectural hardware — primarily through Construction Specialties and Inpro."
+          eyebrow="ARCHITECTURAL WALL PROTECTION"
+          title="Architectural wall protection for demanding environments"
+          subtitle={heroIntro}
           compact
-          quickLinksTitle="Related systems"
+          quickLinksTitle="Related Products"
           quickLinks={[
-            { label: "Hygienic Wall Cladding", href: "/systems/hygienic-wall-cladding" },
-            { label: "FRP Wall Systems", href: "/systems/frp-wall-systems" },
-            { label: "FRL / Decorative", href: "/systems/frl-decorative" },
-            { label: "All Systems", href: "/systems" },
+            { label: product("hygienic-cladding").shortName, href: product("hygienic-cladding").route },
+            { label: product("architectural-specialties").shortName, href: product("architectural-specialties").route },
+            { label: product("frl-decorative").shortName, href: product("frl-decorative").route },
+            { label: "Explore All Products", href: "/systems" },
           ]}
         />
 
@@ -91,11 +97,16 @@ export default function WallProtectionSystemsPage() {
             <div className="grid lg:grid-cols-[1fr_340px] gap-12 lg:gap-16 items-start mb-14">
               <div className="max-w-2xl">
                 <span className="text-sm font-medium text-[#64A70B] tracking-wider uppercase mb-4 block">Manufacturer Partners</span>
-                <h2 className="text-3xl md:text-4xl font-semibold text-[#0f172a] tracking-tight mb-4">Products we supply and install</h2>
+                <h2 className="text-3xl md:text-4xl font-semibold text-[#0f172a] tracking-tight mb-4">Established manufacturers. Expanded product possibilities.</h2>
                 <p className="text-gray-600 leading-relaxed font-normal">
-                  We work with both Construction Specialties and Inpro — which means we can recommend the best fit for your specification, budget, and availability requirements without being locked into a single brand.
+                  We work with Construction Specialties and Inpro, selecting products to suit the specification, architectural design, budget and maintenance needs of each project.
+                </p>
+                <p className="mt-4 text-sm text-gray-600">
+                  Expansion joint covers, entrance mats and cubicle curtain tracks are listed under{" "}
+                  <Link href={product("architectural-specialties").route} className="font-medium text-[#005EB8] hover:underline">Architectural Specialties</Link>.
                 </p>
               </div>
+              {/* TODO(photo): Replace CSN Pharma image with a relevant C/S or Inpro installation. */}
               <SitePhoto
                 photo={sitePhotos.systems.wallProtectionProducts}
                 overlay="gradient"
@@ -130,9 +141,6 @@ export default function WallProtectionSystemsPage() {
                         <span className="mt-2 inline-flex rounded-full bg-[#005EB8] px-3 py-1 text-xs font-semibold text-white">{product.relationship}</span>
                       </div>
                     </div>
-                    <div>
-                      <p className="text-sm leading-relaxed text-slate-600">{product.note}</p>
-                    </div>
                   </div>
 
                   <ul className="border-y border-slate-200/80">
@@ -146,23 +154,11 @@ export default function WallProtectionSystemsPage() {
                     ))}
                   </ul>
 
-                  {"subItems" in product && product.subItems ? (
-                    <div className="mt-5 border-l-2 border-[#005EB8]/35 pl-5">
-                      <p className="mb-3 text-xs font-semibold uppercase tracking-[0.16em] text-[#005EB8]">{product.subItems.title}</p>
-                      <div className="grid gap-2.5">
-                        {product.subItems.items.map((item) => (
-                          <div key={item} className="flex items-start gap-3 text-slate-600">
-                            <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#005EB8]" aria-hidden="true" />
-                            <span className="text-sm leading-relaxed">{item}</span>
-                          </div>
-                        ))}
-                      </div>
-                    </div>
-                  ) : null}
                 </div>
               ))}
             </div>
             <SystemProjectsList
+                  productId="wall-protection"
               systemName={wallProtectionProjects.name}
               projectSlugs={wallProtectionProjects.slugs}
               className="mt-12"
@@ -176,7 +172,7 @@ export default function WallProtectionSystemsPage() {
             <div className="grid lg:grid-cols-2 gap-16 items-start">
               <div>
                 <span className="text-sm font-medium text-[#64A70B] tracking-wider uppercase mb-4 block">Applications</span>
-                <h2 className="text-3xl md:text-4xl font-semibold text-[#0f172a] tracking-tight mb-6">Where wall protection systems are specified</h2>
+                <h2 className="text-3xl md:text-4xl font-semibold text-[#0f172a] tracking-tight mb-6">Where architectural wall protection is used</h2>
                 <ul className="space-y-4">
                   {applications.map((app) => (
                     <li key={app} className="flex items-baseline gap-3">
@@ -187,16 +183,13 @@ export default function WallProtectionSystemsPage() {
                 </ul>
               </div>
               <div className="brand-blue-surface rounded-2xl p-10">
-                <h3 className="text-xl font-semibold text-white mb-4">Acrovyn vs Inpro: Which is right for your project?</h3>
-                <p className="text-white/70 leading-relaxed text-sm mb-4">
-                  Both systems cover the same product categories. C/S Acrovyn has a longer heritage in Canadian healthcare and is widely specified by health authorities. Inpro offers competitive pricing and availability.
+                <h3 className="text-xl font-semibold text-white mb-4">Selecting the right wall protection product</h3>
+                <p className="text-white/70 leading-relaxed text-sm mb-6">
+                  Product selection extends beyond appearance and initial cost. Impact resistance, material compatibility, specification requirements, regional availability and long-term maintenance all play an important role. We work with project teams and facility operators to evaluate these considerations and identify suitable products for each environment.
                 </p>
-                <p className="text-white/60 leading-relaxed text-sm mb-6">
-                  We work with both and can recommend the best fit based on your specification, budget, and schedule. Where the spec names one product, we can often propose the other as an approved equal.
-                </p>
-                <Link href="/faq#wall-protection-systems" className="inline-flex items-center gap-2 text-[#9BCB4A] text-sm font-medium hover:gap-3 transition-all">
-                  See the full FAQ on wall protection systems
-                  <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <Link href="/resources" className="inline-flex items-center gap-2 text-[#9BCB4A] text-sm font-medium hover:gap-3 transition-all">
+                  Explore the Knowledge Centre
+                  <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
                   </svg>
                 </Link>

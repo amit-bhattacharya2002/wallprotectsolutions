@@ -1,33 +1,46 @@
+import { pageMetadata } from "@/app/lib/metadata";
+import type { Metadata } from "next";
+import { product } from "@/app/data/products";
 import Link from "next/link";
 import { Header, Footer, PageHero, SystemOverview, SystemProjectsList } from "@/app/components";
 import { sitePhotos } from "@/app/data/site-photos";
 import { systemOverviews } from "@/app/data/system-overviews";
 import { systemProjects } from "@/app/data/system-projects";
+import { isVisible } from "@/app/lib/visibility";
 
 const wetWallProjects = systemProjects["wet-wall"];
 
-export const metadata = {
-  title: "Wet Wall Systems | FRP Installations Inc. | Wall Protection Solutions",
-  description: "Avonite Wet Walls — solid surface wet wall systems for healthcare washrooms, shower rooms, and wet areas. Installed at multiple UPCC clinics across BC.",
+// Copy: reviews/products.md §14 — proposed; detailed page not yet reviewed by Beau.
+// Confirm Avonite sourcing, installation requirements, documentation and relationship before publication.
+const proposal = {
+  confirmed: false,
+  description: "Solid surface wet wall solutions for healthcare, institutional and commercial washrooms, showers and bathing areas, selected to meet project-specific design and maintenance requirements.",
 };
+const heroIntro = isVisible(proposal) ? proposal.description : product("wet-wall").description;
+
+export const metadata: Metadata = pageMetadata("/systems/wet-wall", {
+  title: "Solid Surface Wet Wall Systems | FRP Installations Inc. | Wall Protection Solutions",
+  description: heroIntro,
+});
 
 export default function WetWallPage() {
   return (
     <>
       <Header />
       <main>
+        {/* TODO(photo): Owner action — supply verified photos or manufacturer-approved images showing system construction and joint/transition details; confirm projects actually using the specified solid surface system. */}
         <PageHero
           visual="photo"
           backgroundPhoto={sitePhotos.systems.wetWall}
-          eyebrow="Wet Wall Systems"
-          title="Solid surface wet wall systems for healthcare environments"
-          subtitle="Avonite Wet Walls for healthcare washrooms, shower rooms, and wet areas requiring a seamless, waterproof, durable wall surface."
-          quickLinksTitle="Related systems"
+          eyebrow="SOLID SURFACE WET WALL SYSTEMS"
+          title="Solid surface wet wall systems"
+          subtitle={heroIntro}
+          quickLinksTitle="Related Products"
           quickLinks={[
-            { label: "Hygienic Wall Cladding", href: "/systems/hygienic-wall-cladding" },
-            { label: "PVC Liner Systems", href: "/systems/pvc-liner" },
-            { label: "FRP Wall Systems", href: "/systems/frp-wall-systems" },
-            { label: "All Systems", href: "/systems" },
+            { label: product("hygienic-cladding").shortName, href: product("hygienic-cladding").route },
+            { label: product("washroom").shortName, href: product("washroom").route },
+            { label: product("frp").shortName, href: product("frp").route },
+            { label: "Explore All Products", href: "/systems" },
           ]}
         />
 
@@ -39,24 +52,13 @@ export default function WetWallPage() {
               <Link href="/wall-protection/manufacturers/avonite" className="mb-4 block text-sm font-medium uppercase tracking-wider text-[#64A70B] transition-colors hover:text-[#005EB8]">
                 Avonite Wet Walls
               </Link>
-              <h2 className="text-3xl md:text-4xl font-semibold text-[#0f172a] tracking-tight mb-6">The right wet wall solution for healthcare washrooms</h2>
+              <h2 className="text-3xl md:text-4xl font-semibold text-[#0f172a] tracking-tight mb-6">Avonite Wet Walls</h2>
               <p className="text-gray-600 leading-relaxed font-normal mb-6">
-                Avonite Wet Walls is a solid surface wet wall system that provides a seamless, non-porous, fully waterproof wall surface for healthcare washrooms, shower rooms, and wet areas. We have installed wet wall and hygienic systems at UPCC clinics across BC, including the Chilliwack Urgent and Primary Care Centre.
+                Hygienic wall cladding can also be suitable for shower wet walls when specified and installed as an appropriate complete wet-area assembly.{" "}
+                <Link href={product("hygienic-cladding").route} className="font-medium text-[#005EB8] hover:underline">{product("hygienic-cladding").name}</Link>
               </p>
-              <p className="text-gray-600 leading-relaxed font-normal mb-8">
-                For high infection-control classification wet areas, we recommend either Avonite Wet Walls or Altro Whiterock welded hygienic cladding — the right choice depending on the clinical requirement, budget, and transition details.
-              </p>
-              <div className="space-y-3">
-                {["Healthcare washrooms and shower rooms", "UPCC clinic washrooms", "Wet areas in clinical environments", "Spaces requiring fully waterproof, non-porous surfaces"].map((app) => (
-                  <div key={app} className="flex items-start gap-3">
-                    <svg className="w-5 h-5 text-[#64A70B] mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
-                      <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
-                    </svg>
-                    <span className="text-gray-600">{app}</span>
-                  </div>
-                ))}
-              </div>
               <SystemProjectsList
+                  productId="wet-wall"
                 systemName={wetWallProjects.name}
                 projectSlugs={wetWallProjects.slugs}
                 className="mt-8"
@@ -64,7 +66,6 @@ export default function WetWallPage() {
             </div>
           </div>
         </section>
-
       </main>
       <Footer />
     </>

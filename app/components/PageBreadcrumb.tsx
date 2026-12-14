@@ -1,4 +1,6 @@
 "use client";
+import { productLinks } from "@/app/data/products";
+import { services } from "@/app/data/services";
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -19,25 +21,13 @@ const ACRONYMS = new Set([
 // Special overrides for segments whose title-cased form doesn't read well
 // (e.g. compound healthcare terms or pluralization quirks).
 const SEGMENT_LABELS: Record<string, string> = {
-  "wall-protection": "Wall Protection",
-  "hygienic-wall-cladding": "Hygienic Wall Cladding",
-  "frl-decorative": "FRL Decorative",
-  "architectural-specialties": "Architectural Specialties",
-  "frp-wall-systems": "FRP Wall Systems",
-  "stainless-protection": "Stainless Protection",
-  "pvc-liner": "PVC Liner",
-  "wet-wall": "Wet Wall Systems",
-  "frp-benefits": "Why FRP",
-  "pre-construction": "Pre-Construction",
-  "frp-service": "FRP Service",
-  "frp-sales": "FRP Sales",
-  "frp-installation": "FRP Installation",
-  "crane-composites": "Crane Composites",
-  "schedule-on-site-measurement": "Schedule Measurement",
+  ...Object.fromEntries([...productLinks, ...services].map(link => [link.href.split("/").pop(), link.name])),
+  "why-wall-protection": "Why Wall Protection?",
+  "pre-construction": "Preconstruction Support",
   city: "Service Areas",
   manufacturers: "Manufacturer Partners",
-  projects: "Our Work",
-  systems: "Systems & Products",
+  projects: "Projects",
+  systems: "Products",
   resources: "Knowledge Centre",
   industries: "Industries",
   healthcare: "Healthcare",
@@ -84,11 +74,17 @@ export default function PageBreadcrumb() {
   const items = segments.map((segment, idx) => {
     const href = "/" + segments.slice(0, idx + 1).join("/");
     return {
-      label: prettySegment(segment),
+      label: pathname === "/systems" ? "Products Overview" : prettySegment(segment),
       href,
       isLast: idx === segments.length - 1,
     };
   });
+
+  // Manufacturer detail pages sit under /wall-protection/manufacturers, whose
+  // index redirects to /manufacturers. Link the directory directly.
+  if (pathname.startsWith("/wall-protection/manufacturers/")) {
+    items.splice(0, items.length - 1, { label: "Manufacturer Partners", href: "/manufacturers", isLast: false });
+  }
 
   return (
     <>

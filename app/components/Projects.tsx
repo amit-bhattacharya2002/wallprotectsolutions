@@ -1,13 +1,14 @@
-"use client";
-
 import Link from "next/link";
 import FrostWash from "@/app/components/FrostWash";
 import ProjectImage from "@/app/components/ProjectImage";
 import {
   getHomepageFeaturedProject,
   getHomepageProjects,
+  projectIndustryLabel,
+  projectLocation,
+  projectProductNames,
 } from "@/app/data/projects";
-import { getProjectCoverImage } from "@/app/lib/project-gallery";
+import { getProjectCoverImage, projectCoverAlt } from "@/app/lib/project-gallery";
 
 export default function Projects() {
   const featuredProject = getHomepageFeaturedProject();
@@ -15,10 +16,12 @@ export default function Projects() {
 
   if (!featuredProject) return null;
 
+  const featuredProjectItems = featuredProject.manufacturerDetails ?? projectProductNames(featuredProject);
+
   const featuredFacts = [
-    { label: "Sector", value: featuredProject.category },
-    { label: "Location", value: featuredProject.details.location ?? "British Columbia" },
-    { label: "Scope", value: featuredProject.signature ? "Signature healthcare package" : "Supply and install" },
+    { label: "Sector", value: projectIndustryLabel(featuredProject) },
+    { label: "Location", value: projectLocation(featuredProject) },
+    { label: "Scope", value: featuredProject.signature ? "Comprehensive wall protection package" : "Supply and install" },
   ];
 
   return (
@@ -27,10 +30,9 @@ export default function Projects() {
         <div className="mb-14 flex flex-col items-center gap-6 text-center">
           <div className="section-header reveal mx-auto max-w-3xl">
             <span className="eyebrow">Our Work</span>
-            <h2 className="section-title mb-4">700+ projects across BC</h2>
+            <h2 className="section-title mb-4">Projects across British Columbia</h2>
             <p className="section-lead mx-auto">
-              Healthcare is the core of our portfolio — hospitals, UPCC clinics, and long-term care
-              facilities. We also work across education, food service, and commercial sectors.
+              Healthcare is at the core of our portfolio, with extensive experience in hospitals, primary care centres, mental health and long-term care facilities. We also serve the education, food service, institutional and commercial sectors.
             </p>
           </div>
           <Link
@@ -50,7 +52,7 @@ export default function Projects() {
               <div className="relative isolate aspect-16/10 overflow-hidden lg:aspect-auto lg:min-h-[420px]">
                 <ProjectImage
                   src={getProjectCoverImage(featuredProject)}
-                  alt={featuredProject.title}
+                  alt={projectCoverAlt(featuredProject)}
                   variant="hero"
                   priority
                   className="object-cover transition-transform duration-700 group-hover:scale-105"
@@ -67,7 +69,7 @@ export default function Projects() {
                       Featured case study
                     </p>
                     <p className="max-w-lg text-sm font-medium leading-relaxed text-white lg:text-[0.9375rem] lg:leading-[1.65]">
-                      {featuredProject.fullDescription ?? featuredProject.description}
+                      {featuredProject.overview}
                     </p>
                   </div>
                 </div>
@@ -85,14 +87,14 @@ export default function Projects() {
                   ))}
                 </div>
                 <p className="mb-6 text-gray-600 leading-relaxed max-lg:order-3 lg:hidden">
-                  {featuredProject.fullDescription ?? featuredProject.description}
+                  {featuredProject.overview}
                 </p>
                 <p className="mb-6 hidden text-gray-600 leading-relaxed lg:order-3 lg:block">
-                  {featuredProject.description}
+                  {featuredProject.shortDescription}
                 </p>
-                {featuredProject.details.products && (
+                {featuredProjectItems.length > 0 && (
                   <ul className="mb-6 grid max-w-sm grid-cols-1 gap-2 max-lg:order-4 sm:max-w-none sm:grid-cols-2 lg:order-4">
-                    {featuredProject.details.products.slice(0, 4).map((item) => (
+                    {featuredProjectItems.map((item) => (
                       <li
                         key={item}
                         className="flex items-center justify-start gap-2 border-t border-slate-100 pt-2 text-sm text-gray-600"
@@ -129,23 +131,23 @@ export default function Projects() {
                 <div className="relative isolate aspect-4/3 overflow-hidden">
                   <ProjectImage
                     src={getProjectCoverImage(project)}
-                    alt={project.title}
+                    alt={projectCoverAlt(project)}
                     variant="card"
                     className="object-cover transition-transform duration-700 group-hover:scale-105 filter-[saturate(0.85)_brightness(0.97)]"
                   />
                   <div className="absolute inset-x-0 bottom-0 z-10 bg-linear-to-t from-[#07162c]/80 via-[#07162c]/20 to-transparent px-5 pb-5 pt-16 transition duration-300 group-hover:translate-y-3 group-hover:opacity-0 [@media(hover:none)]:hidden">
-                    <span className="mb-1.5 block text-xs font-medium text-[#9BCB4A]">{project.category}</span>
+                    <span className="mb-1.5 block text-xs font-medium text-[#9BCB4A]">{projectIndustryLabel(project)}</span>
                     <h3 className="text-base font-semibold tracking-tight text-white">{project.title}</h3>
                   </div>
                   <div className="absolute inset-0 z-20 flex translate-y-full flex-col justify-end px-5 pb-5 pt-16 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-y-0 group-focus-within:translate-y-0 [@media(hover:none)]:translate-y-0">
                     <FrostWash />
                     <div className="relative [text-shadow:0_1px_2px_rgba(7,22,44,0.65),0_8px_24px_rgba(7,22,44,0.4)]">
-                      <span className="mb-1.5 block text-xs font-medium text-[#9BCB4A]">{project.category}</span>
+                      <span className="mb-1.5 block text-xs font-medium text-[#9BCB4A]">{projectIndustryLabel(project)}</span>
                       <p className="text-base font-semibold tracking-tight text-white" aria-hidden>
                         {project.title}
                       </p>
                       <p className="mt-2 line-clamp-3 text-sm font-medium leading-relaxed text-white">
-                        {project.description}
+                        {project.shortDescription}
                       </p>
                     </div>
                   </div>

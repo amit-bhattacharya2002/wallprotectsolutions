@@ -1,4 +1,7 @@
 "use client";
+import { site } from "@/app/data/site";
+import { productLinks } from "@/app/data/products";
+import { services } from "@/app/data/services";
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
@@ -17,27 +20,14 @@ const navigation = [
     ],
   },
   {
-    name: "Systems",
+    name: "Products",
     href: "/systems",
-    children: [
-      { name: "Wall Protection Systems", href: "/systems/wall-protection" },
-      { name: "Hygienic Wall Cladding", href: "/systems/hygienic-wall-cladding" },
-      { name: "FRP Wall Systems", href: "/systems/frp-wall-systems" },
-      { name: "FRL / Decorative Wall Systems", href: "/systems/frl-decorative" },
-      { name: "PVC Liner Systems", href: "/systems/pvc-liner" },
-      { name: "Wet Wall Systems", href: "/systems/wet-wall" },
-      { name: "Architectural Specialties", href: "/systems/architectural-specialties" },
-      { name: "Stainless Protection", href: "/systems/stainless-protection" },
-    ],
+    children: productLinks,
   },
   {
     name: "Services",
     href: "/services",
-    children: [
-      { name: "FRP Sales", href: "/services/frp-sales" },
-      { name: "FRP Installation", href: "/services/frp-installation" },
-      { name: "FRP Service", href: "/services/frp-service" },
-    ],
+    children: services,
   },
   { name: "Healthcare", href: "/healthcare" },
   { name: "Projects", href: "/projects" },
@@ -45,10 +35,10 @@ const navigation = [
     name: "Support",
     href: "/pre-construction",
     children: [
-      { name: "Pre-Construction", href: "/pre-construction" },
-      { name: "Healthcare Knowledge Centre", href: "/resources" },
+      { name: "Preconstruction Support", href: "/pre-construction" },
+      { name: "Knowledge Centre", href: "/resources" },
       { name: "FAQ", href: "/faq" },
-      { name: "Why FRP?", href: "/frp-benefits" },
+      { name: "Why Wall Protection?", href: "/why-wall-protection" },
       { name: "Service Areas", href: "/city" },
     ],
   },
@@ -214,22 +204,22 @@ export default function Header() {
             <div className="hidden items-center justify-between border-b border-slate-100 py-1.5 md:flex">
               <div className="flex items-center gap-6">
                 <a
-                  href="tel:604-715-9469"
+                  href={`tel:${site.phone}`}
                   className="flex items-center gap-2 text-xs tracking-[0.02em] text-slate-700 transition-colors hover:text-[#0f172a]"
                 >
                   <svg className="h-3.5 w-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
                   </svg>
-                  604-715-9469
+                  {site.phone}
                 </a>
                 <a
-                  href="mailto:info@frpinstallations.com"
+                  href={`mailto:${site.email}`}
                   className="flex items-center gap-2 text-xs tracking-[0.02em] text-slate-700 transition-colors hover:text-[#0f172a]"
                 >
                   <svg className="h-3.5 w-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
                   </svg>
-                  info@frpinstallations.com
+                  {site.email}
                 </a>
               </div>
               <div className="flex items-center gap-2 text-xs tracking-[0.02em] text-slate-700">
@@ -260,7 +250,7 @@ export default function Header() {
                   isScrolled ? "text-sm md:text-base" : "text-sm md:text-lg"
                 }`}
               >
-                FRP Installations Inc.
+                {site.legalName}
               </span>
               <span
                 className={`block font-semibold uppercase leading-tight tracking-[0.18em] text-[#64A70B] transition-all duration-300 ${
@@ -269,7 +259,7 @@ export default function Header() {
                     : "text-[0.52rem] sm:text-[0.62rem] md:text-[0.72rem]"
                 }`}
               >
-                Wall Protection Solutions
+                {site.brand}
               </span>
             </Link>
 
@@ -345,7 +335,7 @@ export default function Header() {
                 </svg>
               </button>
               <a
-                href="tel:604-715-9469"
+                href={`tel:${site.phone}`}
                 className="flex h-9 w-9 items-center justify-center rounded-full border border-slate-200 bg-slate-50 text-[#10233F] transition-colors hover:border-[#64A70B]/40 hover:text-[#64A70B]"
                 aria-label="Call us"
               >
@@ -354,7 +344,7 @@ export default function Header() {
                 </svg>
               </a>
               <a
-                href="mailto:info@frpinstallations.com"
+                href={`mailto:${site.email}`}
                 className="flex h-9 w-9 items-center justify-center rounded-full border border-slate-200 bg-slate-50 text-[#10233F] transition-colors hover:border-[#64A70B]/40 hover:text-[#64A70B]"
                 aria-label="Email us"
               >
@@ -440,10 +430,10 @@ export default function Header() {
             className="brand-wordmark flex min-w-0 shrink-0 flex-col leading-none"
           >
             <span className="text-base font-semibold leading-tight tracking-tight text-[#0f172a]">
-              FRP Installations Inc.
+              {site.legalName}
             </span>
             <span className="text-[0.62rem] font-semibold uppercase leading-tight tracking-[0.18em] text-[#64A70B]">
-              Wall Protection Solutions
+              {site.brand}
             </span>
           </Link>
           <button
@@ -569,7 +559,7 @@ export default function Header() {
             <p className="mb-4 text-xs font-medium uppercase tracking-wider text-slate-600">Contact Us</p>
             <div className="space-y-4">
               <a
-                href="tel:604-715-9469"
+                href={`tel:${site.phone}`}
                 className="flex items-center gap-3 text-[#0f172a] transition-colors hover:text-[#64A70B]"
               >
                 <div className="flex h-10 w-10 items-center justify-center rounded-full bg-white shadow-sm">
@@ -579,11 +569,11 @@ export default function Header() {
                 </div>
                 <div>
                   <div className="text-sm text-slate-600">Call us</div>
-                  <div className="font-medium">604-715-9469</div>
+                  <div className="font-medium">{site.phone}</div>
                 </div>
               </a>
               <a
-                href="mailto:info@frpinstallations.com"
+                href={`mailto:${site.email}`}
                 className="flex items-center gap-3 text-[#0f172a] transition-colors hover:text-[#64A70B]"
               >
                 <div className="flex h-10 w-10 items-center justify-center rounded-full bg-white shadow-sm">
@@ -593,7 +583,7 @@ export default function Header() {
                 </div>
                 <div>
                   <div className="text-sm text-slate-600">Email us</div>
-                  <div className="font-medium">info@frpinstallations.com</div>
+                  <div className="font-medium">{site.email}</div>
                 </div>
               </a>
             </div>

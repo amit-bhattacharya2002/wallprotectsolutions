@@ -1,63 +1,26 @@
+import { pageMetadata } from "@/app/lib/metadata";
+import type { Metadata } from "next";
+import { products } from "@/app/data/products";
 import Image from "next/image";
 import Link from "next/link";
 import { Footer, Header, PageHero, SitePhoto } from "@/app/components";
-import { manufacturers } from "@/app/data/manufacturers";
+import { manufacturerHref, manufacturers, proposedSuppliers } from "@/app/data/manufacturers";
 import { sitePhotos } from "@/app/data/site-photos";
 
-export const metadata = {
+// Copy: reviews/manufacturers.md (verbatim where supplied).
+const heroIntro =
+  "We work with leading manufacturers of architectural wall protection, hygienic cladding and specialty interior systems. Our experience across multiple product lines allows us to recommend, supply and install the appropriate systems for each project’s specifications, performance requirements and budget.";
+
+export const metadata: Metadata = pageMetadata("/manufacturers", {
   title: "Manufacturer Partners | FRP Installations Inc. | Wall Protection Solutions",
-  description: "Construction Specialties, Altro, Inpro, Panolam, Marlite, Valto, and more. Manufacturer partners for wall protection, hygienic cladding, FRP, FRL, and wet wall systems across BC.",
+  description: heroIntro,
+});
+
+/** Category notes where the index has no manufacturer records (manufacturers.md §4). */
+const categoryNotes: Partial<Record<string, string>> = {
+  stainless: "Custom local fabrication to specification, including stainless cladding, corner guards, end caps and bumpers.",
 };
 
-const categoryLabels: Record<string, string> = {
-  "wall-protection": "Wall Protection",
-  "hygienic-cladding": "Hygienic Cladding",
-  frp: "FRP",
-  "frl-decorative": "FRL / Decorative",
-  "pvc-liner": "PVC Liner",
-  "wet-wall": "Wet Wall",
-};
-
-const categoryDescriptions: Record<string, string> = {
-  "wall-protection": "Crash rails, handrails, guards, sheet goods, doors, frames, and specialty protection.",
-  "hygienic-cladding": "Welded or trim-finished wall cladding systems for clinical and cleanable environments.",
-  frp: "Traditional and decorative FRP panels for support spaces, kitchens, washdown rooms, and utility areas.",
-  "frl-decorative": "Finished wall panel systems where impact resistance and public-facing design both matter.",
-  "pvc-liner": "Direct-to-stud liner systems for washdown, agricultural, industrial, and food processing spaces.",
-  "wet-wall": "Solid surface wet wall systems for washrooms, showers, and healthcare wet areas.",
-};
-
-const systemHrefByCategory: Record<string, string> = {
-  "wall-protection": "/systems/wall-protection",
-  "hygienic-cladding": "/systems/hygienic-wall-cladding",
-  frp: "/systems/frp-wall-systems",
-  "frl-decorative": "/systems/frl-decorative",
-  "pvc-liner": "/systems/pvc-liner",
-  "wet-wall": "/systems/wet-wall",
-};
-
-const categories = ["wall-protection", "hygienic-cladding", "frp", "frl-decorative", "pvc-liner", "wet-wall"] as const;
-
-const detailHrefBySlug: Record<string, string> = {
-  "construction-specialties": "/wall-protection/manufacturers/construction-specialties",
-  inpro: "/wall-protection/manufacturers/inpro",
-  ricochet: "/wall-protection/manufacturers/ricochet",
-  altro: "/wall-protection/manufacturers/altro",
-  "true-north": "/wall-protection/manufacturers/true-north",
-  "am-clad": "/wall-protection/manufacturers/am-clad",
-  "stabilit-graham": "/wall-protection/manufacturers/graham",
-  valto: "/wall-protection/manufacturers/valto",
-  marlite: "/wall-protection/manufacturers/marlite",
-  nudo: "/wall-protection/manufacturers/nudo",
-  panolam: "/wall-protection/manufacturers/panolam",
-  formica: "/wall-protection/manufacturers/formica",
-  octaform: "/wall-protection/manufacturers/octaform",
-  "clean-16": "/wall-protection/manufacturers/clean-16",
-  "ez-liner": "/wall-protection/manufacturers/ez-liner",
-  "ag-tuf": "/wall-protection/manufacturers/ag-tuf",
-  delpro: "/wall-protection/manufacturers/delpro",
-  avonite: "/wall-protection/manufacturers/avonite",
-};
 
 const logoBySlug: Record<string, string> = {
   "construction-specialties": "/cs.png",
@@ -68,7 +31,7 @@ const logoBySlug: Record<string, string> = {
   valto: "/valto.png",
 };
 
-const featuredSlugs = ["construction-specialties", "inpro", "altro", "panolam"];
+const featuredSlugs = ["construction-specialties", "altro", "inpro", "panolam"];
 
 export default function ManufacturersPage() {
   const featuredManufacturers = featuredSlugs
@@ -82,28 +45,20 @@ export default function ManufacturersPage() {
         <PageHero
           visual="photo"
           backgroundPhoto={sitePhotos.manufacturers}
-          title="Manufacturer partners"
-          subtitle="A curated manufacturer network for healthcare, institutional, food service, and high-use interior protection. We select products by room condition, specification, budget, and long-term maintenance requirements."
+          title="Manufacturer Partners"
+          subtitle={heroIntro}
           breadcrumb="Manufacturer Partners"
           quickLinksTitle="Explore"
-          quickLinks={[
-            { label: "Wall Protection", href: "#wall-protection" },
-            { label: "Hygienic Cladding", href: "#hygienic-cladding" },
-            { label: "FRP Systems", href: "#frp" },
-            { label: "FRL / Decorative", href: "#frl-decorative" },
-            { label: "PVC Liner", href: "#pvc-liner" },
-            { label: "Wet Wall", href: "#wet-wall" },
-          ]}
+          quickLinks={products.map((p) => ({ label: p.shortName, href: `#${p.id}` }))}
           supportingContent={
             <div className="grid gap-4 border-y border-white/14 py-6 md:grid-cols-3">
               {[
-                ["20+", "Manufacturer lines"],
-                ["6", "System categories"],
-                ["Healthcare", "Primary project focus"],
-              ].map(([value, label]) => (
-                <div key={label} className="border-white/12 md:border-r md:pr-6 md:last:border-r-0">
-                  <div className="text-2xl font-semibold tracking-tight text-white md:text-3xl">{value}</div>
-                  <div className="mt-1 text-xs font-semibold uppercase tracking-[0.14em] text-white/62">{label}</div>
+                "Multiple Leading Manufacturers",
+                `${products.length} Product Categories`,
+                "Healthcare & Institutional Expertise",
+              ].map((value) => (
+                <div key={value} className="border-white/12 md:border-r md:pr-6 md:last:border-r-0">
+                  <div className="text-lg font-semibold tracking-tight text-white md:text-xl">{value}</div>
                 </div>
               ))}
             </div>
@@ -114,20 +69,20 @@ export default function ManufacturersPage() {
           <div className="mx-auto max-w-7xl px-6 lg:px-8">
             <div className="max-w-3xl">
               <p className="mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-[#64A70B]">
-                Product Neutral. Project Specific.
+                PRODUCT NEUTRAL. PROJECT SPECIFIC.
               </p>
               <h2 className="text-3xl font-semibold tracking-tight text-[#0f172a] md:text-4xl">
-                We lead with installed performance, not catalogue preference.
+                The right product for the right environment.
               </h2>
               <p className="mt-5 text-base font-medium leading-8 text-slate-600">
-                The right manufacturer changes by room type, substrate, infection-control expectation, budget, lead time, and closeout requirements. These are the partners we coordinate most often.
+                We help project teams select products based on room use, substrate, cleaning and maintenance practices, impact exposure, project specifications, budget and lead times. We coordinate product selection, supply and installation across multiple manufacturers.
               </p>
             </div>
 
             <div className="mt-12 grid gap-6 md:grid-cols-2 lg:gap-8">
               {featuredManufacturers.map((manufacturer) => {
                 if (!manufacturer) return null;
-                const detailHref = detailHrefBySlug[manufacturer.slug];
+                const detailHref = manufacturerHref(manufacturer.slug);
                 const logoSrc = logoBySlug[manufacturer.slug];
 
                 const content = (
@@ -142,8 +97,8 @@ export default function ManufacturersPage() {
                         </h3>
                       </div>
                       {logoSrc ? (
-                        <span className="flex h-14 w-24 shrink-0 items-center justify-center bg-white p-2">
-                          <Image src={logoSrc} alt={`${manufacturer.name} logo`} width={96} height={48} className="max-h-9 w-auto object-contain" />
+                        <span className="flex h-20 w-28 shrink-0 items-center justify-center overflow-hidden bg-white p-2 sm:h-24 sm:w-36">
+                          <Image src={logoSrc} alt={`${manufacturer.name} logo`} width={144} height={96} className={manufacturer.slug === "panolam" || manufacturer.slug === "construction-specialties" ? "h-full w-full object-cover" : "h-full w-full object-contain"} />
                         </span>
                       ) : null}
                     </div>
@@ -156,7 +111,7 @@ export default function ManufacturersPage() {
                     </ul>
                     {detailHref ? (
                       <span className="mt-auto inline-flex items-center gap-2 pt-6 text-sm font-semibold text-[#64A70B] transition-all group-hover:gap-3">
-                        View partner page
+                        View Partner Page
                         <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden>
                           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
                         </svg>
@@ -165,10 +120,10 @@ export default function ManufacturersPage() {
                   </>
                 );
 
-                const cardClassName = "flex h-full flex-col bg-[#f8fafc] p-7 lg:p-8";
+                const cardClassName = "flex h-full flex-col rounded-md border border-[#64A70B] bg-white p-5 sm:p-7 lg:p-8";
 
                 return detailHref ? (
-                  <Link key={manufacturer.slug} href={detailHref} className={`group ${cardClassName} transition-colors hover:bg-[#f1f5f9]`}>
+                  <Link key={manufacturer.slug} href={detailHref} className={`group ${cardClassName} transition-shadow hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4f8f16]`}>
                     {content}
                   </Link>
                 ) : (
@@ -189,18 +144,19 @@ export default function ManufacturersPage() {
                   Manufacturer Index
                 </p>
                 <h2 className="text-3xl font-semibold tracking-tight text-[#0f172a] md:text-4xl">
-                  Partners by system category
+                  Partners by product category
                 </h2>
               </div>
               <p className="max-w-3xl text-base font-medium leading-8 text-slate-600 lg:justify-self-end">
-                A quieter reference layout keeps the focus on how each manufacturer fits into the work. Use the system links for product selection context, or open the dedicated partner pages where available.
+                Explore manufacturers and product lines by category, or visit the corresponding product system page for application and installation information.
               </p>
             </div>
 
             <div className="space-y-8">
-              {categories.map((category) => {
-                const categoryManufacturers = manufacturers.filter((manufacturer) => manufacturer.category === category);
-                if (categoryManufacturers.length === 0) return null;
+              {products.map((p) => {
+                const category = p.id;
+                const categoryManufacturers = manufacturers.filter((manufacturer) => manufacturer.productIds.includes(category));
+                const suppliers = category === "washroom" ? proposedSuppliers : [];
 
                 return (
                   <section key={category} id={category} className="scroll-mt-32 border border-slate-200 bg-white">
@@ -208,16 +164,16 @@ export default function ManufacturersPage() {
                       <div className="bg-white p-6 lg:p-8">
                         <div className="mb-5 h-0.5 w-14 bg-linear-to-r from-[#0868C4] to-[#64A70B]" />
                         <h3 className="text-2xl font-semibold tracking-tight text-[#0f172a]">
-                          {categoryLabels[category]}
+                          {p.name}
                         </h3>
                         <p className="mt-4 text-sm font-medium leading-7 text-slate-600">
-                          {categoryDescriptions[category]}
+                          {p.description}
                         </p>
                         <Link
-                          href={systemHrefByCategory[category]}
+                          href={p.route}
                           className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-[#64A70B] transition-all hover:gap-3"
                         >
-                          View system
+                          View product page
                           <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden>
                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
                           </svg>
@@ -225,8 +181,17 @@ export default function ManufacturersPage() {
                       </div>
 
                       <div className="bg-white">
+                        {categoryNotes[category] && (
+                          <p className="p-5 text-sm font-medium leading-7 text-slate-600 md:p-6">{categoryNotes[category]}</p>
+                        )}
+                        {suppliers.map((s) => (
+                          <div key={s.name} className="border-b border-slate-200 p-5 md:p-6">
+                            <h4 className="font-semibold tracking-tight text-[#0f172a]">{s.name}</h4>
+                            <p className="mt-1 text-xs font-semibold uppercase tracking-[0.14em] text-slate-500">Prospective brand — pending confirmation</p>
+                          </div>
+                        ))}
                         {categoryManufacturers.map((manufacturer) => {
-                          const detailHref = detailHrefBySlug[manufacturer.slug];
+                          const detailHref = manufacturerHref(manufacturer.slug);
                           const logoSrc = logoBySlug[manufacturer.slug];
 
                           const row = (
@@ -285,17 +250,17 @@ export default function ManufacturersPage() {
                 Real project work
               </p>
               <h2 className="text-3xl font-semibold tracking-tight text-[#0f172a] md:text-4xl">
-                Manufacturer depth matters most when scopes overlap.
+                Coordinating multiple systems within one project
               </h2>
               <p className="mt-5 text-base font-medium leading-8 text-slate-600">
-                Healthcare and institutional projects rarely rely on a single product line. A typical package may combine wall guards, handrails, FRP, hygienic cladding, stainless protection, curtain tracks, and specialty accessories. Our role is to coordinate the right mix early enough that pricing, submittals, and installation stay clean.
+                Healthcare and institutional projects often combine wall protection, hygienic cladding, FRP, decorative panels, stainless protection and architectural specialties. We help coordinate the product selection, pricing, submittals and installation under one supply-and-install scope.
               </p>
               <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-                <Link href="/systems/wall-protection" className="inline-flex items-center justify-center bg-[#005EB8] px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#004A91]">
-                  View wall protection systems
+                <Link href="/systems" className="inline-flex items-center justify-center bg-[#005EB8] px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#004A91]">
+                  View All Products
                 </Link>
                 <Link href="/quote" className="inline-flex items-center justify-center border border-slate-300 px-6 py-3 text-sm font-semibold text-[#0f172a] transition-colors hover:border-[#64A70B] hover:text-[#64A70B]">
-                  Request product guidance
+                  Request Product Guidance
                 </Link>
               </div>
             </div>

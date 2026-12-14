@@ -1,22 +1,38 @@
 "use client";
 
-import { Header, Footer, PageHero, SitePhoto } from "@/app/components";
+// Copy and structure: reviews/faq.md (Dec 9, 2026).
+import Header from "@/app/components/Header";
+import Footer from "@/app/components/Footer";
+import PageHero from "@/app/components/PageHero";
+import SitePhoto from "@/app/components/SitePhoto";
 import Link from "next/link";
-import { useEffect, useId, useState } from "react";
-import { faqCategories } from "@/app/data/faq";
+import { useEffect, useMemo, useState } from "react";
+import { faqCategories, legacyFaqHashes, replacementSupportHref } from "@/app/data/faq";
 import { sitePhotos } from "@/app/data/site-photos";
 
-export default function FAQPage() {
-  const [openItem, setOpenItem] = useState<string | null>(null);
-  const [activeCategory, setActiveCategory] = useState<string>("all");
-  const baseId = useId();
+const intro =
+  "Find practical answers about wall protection products, project planning, installation, maintenance, repairs and replacement materials. Whether you are planning a new project or maintaining an existing facility, we can help.";
 
+function normalize(value: string) {
+  return value.toLowerCase().normalize("NFKD").replace(/[̀-ͯ]/g, "");
+}
+
+export default function FAQPage() {
+  const [openItems, setOpenItems] = useState<Set<string>>(new Set());
+  const [query, setQuery] = useState("");
+
+  // Deep links: /faq#<question-id> opens and scrolls to the question; /faq#<category> scrolls to the section.
   useEffect(() => {
     const applyHash = () => {
-      const hash = window.location.hash.replace("#", "");
-      if (hash && faqCategories.some((category) => category.slug === hash)) {
-        setActiveCategory(hash);
+      const raw = decodeURIComponent(window.location.hash.replace("#", ""));
+      if (!raw) return;
+      const hash = legacyFaqHashes[raw] ?? raw;
+      const isQuestion = faqCategories.some((category) => category.items.some((item) => item.id === hash));
+      if (isQuestion) {
+        setQuery("");
+        setOpenItems((current) => new Set(current).add(hash));
       }
+      requestAnimationFrame(() => document.getElementById(hash)?.scrollIntoView({ block: "start" }));
     };
 
     applyHash();
@@ -24,9 +40,40 @@ export default function FAQPage() {
     return () => window.removeEventListener("hashchange", applyHash);
   }, []);
 
-  const visibleCategories = activeCategory === "all"
-    ? faqCategories
-    : faqCategories.filter((c) => c.slug === activeCategory);
+  const filteredCategories = useMemo(() => {
+    const terms = normalize(query).split(/\s+/).filter(Boolean);
+    if (terms.length === 0) return faqCategories;
+    return faqCategories
+      .map((category) => ({
+        ...category,
+        items: category.items.filter((item) => {
+          const haystack = normalize(`${item.question} ${item.answer} ${category.title}`);
+          return terms.every((term) => haystack.includes(term));
+        }),
+      }))
+      .filter((category) => category.items.length > 0);
+  }, [query]);
+
+  const resultCount = filteredCategories.reduce((total, category) => total + category.items.length, 0);
+
+  const toggle = (id: string) => {
+    setOpenItems((current) => {
+      const next = new Set(current);
+      if (next.has(id)) {
+        next.delete(id);
+      } else {
+        next.add(id);
+        window.history.replaceState(null, "", `/faq#${id}`);
+      }
+      return next;
+    });
+  };
+
+  const goToCategory = (slug: string) => {
+    setQuery("");
+    window.history.replaceState(null, "", `/faq#${slug}`);
+    requestAnimationFrame(() => document.getElementById(slug)?.scrollIntoView({ behavior: "smooth", block: "start" }));
+  };
 
   return (
     <>
@@ -35,22 +82,15 @@ export default function FAQPage() {
         <PageHero
           visual="editorial"
           eyebrow="FAQ"
-          title="Frequently asked questions"
-          subtitle="Technical reference for GCs, project managers, estimators, and design teams. Answers to common questions about wall protection systems, hygienic cladding, pre-construction, and documentation."
+          title="Frequently Asked Questions"
+          subtitle={intro}
           quickLinksTitle="Categories"
-          quickLinks={[
-            { label: "General", href: "/faq#general" },
-            { label: "Pre-Construction", href: "/faq#pre-construction" },
-            { label: "Submittals", href: "/faq#submittals" },
-            { label: "Healthcare & Hygienic", href: "/faq#healthcare-hygienic" },
-            { label: "Wall Protection Systems", href: "/faq#wall-protection-systems" },
-          ]}
+          quickLinks={faqCategories.map((category) => ({ label: category.title, href: `/faq#${category.slug}` }))}
         />
 
-        {/* Category filter + FAQ */}
-        <section className="py-14 lg:py-20 bg-white">
-          <div className="max-w-7xl mx-auto px-6 lg:px-8">
-            <div className="grid lg:grid-cols-[300px_1fr] gap-10 lg:gap-14 items-start">
+        <section className="bg-white py-14 lg:py-20">
+          <div className="mx-auto max-w-7xl px-6 lg:px-8">
+            <div className="grid items-start gap-10 lg:grid-cols-[300px_1fr] lg:gap-14">
               <aside className="lg:sticky lg:top-28">
                 <SitePhoto
                   photo={sitePhotos.pages.faq}
@@ -58,117 +98,150 @@ export default function FAQPage() {
                   className="mb-5 shadow-[0_22px_60px_-36px_rgba(15,23,42,0.28)]"
                 />
                 <div className="border-l-2 border-[#64A70B] bg-[#f8fafc] px-5 py-4">
-                  <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#64A70B] mb-2">
-                    Field Notes
+                  <p className="mb-2 text-xs font-semibold uppercase tracking-[0.16em] text-[#64A70B]">
+                    Existing installations
                   </p>
                   <p className="text-sm leading-relaxed text-gray-600">
-                    Answers grounded in installed healthcare and pharmaceutical work, including CSN Pharma,
-                    Chilliwack UPCC, Breathe Medical Manufacturing, and 101-6470 201 Street.
+                    Need replacement materials or help with damaged wall protection? Send photos, measurements and any known product details.
                   </p>
+                  <Link href={replacementSupportHref} className="mt-4 inline-flex items-center justify-center bg-[#005EB8] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#004A91]">
+                    Request Material or Repair Support
+                  </Link>
                 </div>
               </aside>
 
               <div className="max-w-3xl">
-            {/* Category tabs */}
-            <div className="mb-8 border-b border-gray-200 pb-5">
-              <p className="mb-3 text-xs font-semibold uppercase tracking-[0.16em] text-gray-500">
-                Filter by topic
-              </p>
-              <div className="flex flex-wrap gap-x-5 gap-y-2 border-b border-slate-200">
-              <button
-                type="button"
-                onClick={() => {
-                  setActiveCategory("all");
-                  window.history.replaceState(null, "", "/faq");
-                }}
-                className={`border-b-2 pb-2 text-sm font-medium transition-colors ${activeCategory === "all" ? "border-[#005EB8] text-[#005EB8]" : "border-transparent text-gray-600 hover:text-[#0f172a]"}`}
-              >
-                All Questions
-              </button>
-              {faqCategories.map((cat) => (
-                <button
-                  key={cat.slug}
-                  type="button"
-                  onClick={() => {
-                    setActiveCategory(cat.slug);
-                    window.history.replaceState(null, "", `/faq#${cat.slug}`);
-                  }}
-                  className={`border-b-2 pb-2 text-sm font-medium transition-colors ${activeCategory === cat.slug ? "border-[#005EB8] text-[#005EB8]" : "border-transparent text-gray-600 hover:text-[#0f172a]"}`}
-                >
-                  {cat.title}
-                </button>
-              ))}
-              </div>
-            </div>
+                <div className="mb-8 border-b border-gray-200 pb-5">
+                  <label htmlFor="faq-search" className="mb-2 block text-xs font-semibold uppercase tracking-[0.16em] text-gray-500">
+                    Search questions
+                  </label>
+                  <input
+                    id="faq-search"
+                    type="search"
+                    value={query}
+                    onChange={(event) => setQuery(event.target.value)}
+                    placeholder="Search by product, room type or topic"
+                    className="w-full border border-slate-300 px-4 py-3 text-sm text-[#0f172a] outline-none focus:border-[#005EB8]"
+                  />
+                  <p className="mt-2 text-xs text-gray-500" aria-live="polite">
+                    {query ? `${resultCount} matching ${resultCount === 1 ? "question" : "questions"}` : " "}
+                  </p>
 
-            {/* FAQ items */}
-            <div className="space-y-8">
-              {visibleCategories.map((category) => (
-                <div key={category.slug} id={category.slug} className="scroll-mt-28">
-                  <h2 className="text-xl font-semibold text-[#0f172a] mb-4">
-                    {category.title}
-                  </h2>
-                  <div className="divide-y divide-gray-200 border-y border-gray-200">
-                    {category.items.map((item, itemIndex) => {
-                      const key = `${category.slug}-${item.question}`;
-                      const isOpen = openItem === key;
-                      const panelId = `${baseId}-${category.slug}-${itemIndex}-panel`;
-                      const buttonId = `${baseId}-${category.slug}-${itemIndex}-button`;
-                      return (
-                        <div key={key}>
-                          <button
-                            id={buttonId}
-                            type="button"
-                            aria-expanded={isOpen}
-                            aria-controls={panelId}
-                            onClick={() => setOpenItem(isOpen ? null : key)}
-                            className="w-full flex items-center justify-between px-0 py-5 text-left hover:text-[#64A70B] transition-colors"
-                          >
-                            <span className="font-medium text-[#0f172a] pr-4">{item.question}</span>
-                            <svg
-                              className={`w-5 h-5 text-gray-400 flex-shrink-0 transition-transform duration-200 ${isOpen ? "rotate-180" : ""}`}
-                              fill="none"
-                              stroke="currentColor"
-                              viewBox="0 0 24 24"
-                              aria-hidden="true"
-                            >
-                              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
-                            </svg>
-                          </button>
-                          <div
-                            id={panelId}
-                            role="region"
-                            aria-labelledby={buttonId}
-                            className={`grid transition-[grid-template-rows] duration-200 ease-out ${
-                              isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
-                            }`}
-                          >
-                            <div className="overflow-hidden">
-                              <p className="pb-6 pr-6 text-gray-600 leading-relaxed font-normal">{item.answer}</p>
-                            </div>
-                          </div>
-                        </div>
-                      );
-                    })}
+                  <p className="mb-3 mt-4 text-xs font-semibold uppercase tracking-[0.16em] text-gray-500">Categories</p>
+                  <div className="flex flex-wrap gap-2">
+                    {faqCategories.map((category) => (
+                      <button
+                        key={category.slug}
+                        type="button"
+                        onClick={() => goToCategory(category.slug)}
+                        className="border border-slate-200 px-3 py-1.5 text-sm font-medium text-gray-700 transition-colors hover:border-[#005EB8] hover:text-[#005EB8]"
+                      >
+                        {category.title}
+                      </button>
+                    ))}
                   </div>
                 </div>
-              ))}
-            </div>
+
+                {resultCount === 0 ? (
+                  <p className="text-gray-600">
+                    No questions match your search.{" "}
+                    <Link href="/contact" className="font-semibold text-[#005EB8] underline underline-offset-2">
+                      Contact us
+                    </Link>{" "}
+                    and we will help.
+                  </p>
+                ) : null}
+
+                <div className="space-y-10">
+                  {filteredCategories.map((category) => (
+                    <div key={category.slug} id={category.slug} className="scroll-mt-32">
+                      <h2 className="mb-4 text-xl font-semibold text-[#0f172a]">{category.title}</h2>
+                      <div className="divide-y divide-gray-200 border-y border-gray-200">
+                        {category.items.map((item) => {
+                          const isOpen = openItems.has(item.id) || query.trim().length > 0;
+                          const panelId = `${item.id}-panel`;
+                          const buttonId = `${item.id}-button`;
+                          return (
+                            <div key={item.id} id={item.id} className="scroll-mt-32">
+                              <h3>
+                                <button
+                                  id={buttonId}
+                                  type="button"
+                                  aria-expanded={isOpen}
+                                  aria-controls={panelId}
+                                  onClick={() => toggle(item.id)}
+                                  className="flex w-full items-center justify-between px-0 py-5 text-left transition-colors hover:text-[#64A70B]"
+                                >
+                                  <span className="pr-4 font-medium text-[#0f172a]">{item.question}</span>
+                                  <svg
+                                    className={`h-5 w-5 flex-shrink-0 text-gray-400 transition-transform duration-200 ${isOpen ? "rotate-180" : ""}`}
+                                    fill="none"
+                                    stroke="currentColor"
+                                    viewBox="0 0 24 24"
+                                    aria-hidden="true"
+                                  >
+                                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+                                  </svg>
+                                </button>
+                              </h3>
+                              <div
+                                id={panelId}
+                                role="region"
+                                aria-labelledby={buttonId}
+                                hidden={!isOpen}
+                                className="pb-6 pr-6"
+                              >
+                                <p className="font-normal leading-relaxed text-gray-600">{item.answer}</p>
+                                {item.links?.length ? (
+                                  <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2">
+                                    {item.links.map((link) => (
+                                      <Link key={link.href} href={link.href} className="text-sm font-semibold text-[#64A70B] hover:text-[#4E8A0A]">
+                                        {link.label} →
+                                      </Link>
+                                    ))}
+                                  </div>
+                                ) : null}
+                                {item.sources?.length ? (
+                                  <div className="mt-4">
+                                    <p className="text-xs font-semibold uppercase tracking-[0.14em] text-gray-500">Sources</p>
+                                    <ul className="mt-2 space-y-1.5">
+                                      {item.sources.map((source) => (
+                                        <li key={source.href} className="text-sm leading-6">
+                                          <a href={source.href} target="_blank" rel="noopener noreferrer" className="text-[#005EB8] underline underline-offset-2 hover:text-[#64A70B]">
+                                            {source.label}
+                                          </a>
+                                        </li>
+                                      ))}
+                                    </ul>
+                                  </div>
+                                ) : null}
+                              </div>
+                            </div>
+                          );
+                        })}
+                      </div>
+                      {category.slug === "maintenance" ? (
+                        <Link href={replacementSupportHref} className="mt-6 inline-flex items-center justify-center bg-[#005EB8] px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#004A91]">
+                          Request Material or Repair Support
+                        </Link>
+                      ) : null}
+                    </div>
+                  ))}
+                </div>
               </div>
             </div>
           </div>
         </section>
 
-        {/* CTA */}
-        <section className="py-14 lg:py-16 bg-[#f8fafc] border-t border-gray-100">
-          <div className="max-w-4xl mx-auto px-6 lg:px-8 text-center">
-            <h2 className="text-2xl md:text-3xl font-semibold text-[#0f172a] tracking-tight mb-4">Have a question that isn&apos;t answered here?</h2>
-            <p className="text-gray-600 max-w-xl mx-auto mb-8 font-normal">Get in touch — we are happy to discuss your project&apos;s specific requirements.</p>
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+        <section className="border-t border-gray-100 bg-[#f8fafc] py-14 lg:py-16">
+          <div className="mx-auto max-w-4xl px-6 text-center lg:px-8">
+            <h2 className="mb-4 text-2xl font-semibold tracking-tight text-[#0f172a] md:text-3xl">Have a question that isn&apos;t answered here?</h2>
+            <p className="mx-auto mb-8 max-w-xl font-normal text-gray-600">Contact us to discuss your project or existing installation.</p>
+            <div className="flex flex-col items-center justify-center gap-4 sm:flex-row">
               <Link href="/contact" className="btn-primary rounded-none">Contact Us</Link>
-              <Link href="/pre-construction" className="inline-flex items-center gap-2 text-[#64A70B] font-medium hover:gap-3 transition-all">
-                Pre-Construction Support
-                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <Link href="/pre-construction" className="inline-flex items-center gap-2 font-medium text-[#64A70B] transition-all hover:gap-3">
+                Preconstruction Support
+                <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
                 </svg>
               </Link>

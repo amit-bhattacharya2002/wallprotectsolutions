@@ -25,14 +25,6 @@ const roomRows = [
   ["Public / patient washroom", "Moisture-resistant wall finish and cleanable transitions"],
 ];
 
-const finishRows = [
-  ["Painted drywall", "Low", "Low", "Low", "Low", "Administrative / low-risk spaces"],
-  ["FRP", "Medium", "Medium", "High", "Medium", "Support and utility spaces"],
-  ["Acrovyn sheet", "Medium", "High", "Medium", "Medium", "Corridors and high-traffic areas"],
-  ["Altro Whiterock", "High", "Medium", "High", "High", "Higher-cleanability clinical spaces"],
-  ["FRL", "Medium", "Medium", "Medium", "Medium", "Public-facing healthcare interiors"],
-  ["Stainless steel", "High", "High", "High", "High", "Harsh washdown or custom protection"],
-];
 
 function SinkSplashZoneDiagram() {
   return (
@@ -101,38 +93,13 @@ function RoomMapDiagram() {
   );
 }
 
+// The Low/Medium/High rating table was removed (reviews/knowledge-articles.md §2 #04, §6):
+// it implied a universal performance ranking. Replacement columns (finish/product family,
+// typical use, key considerations, details/verification) await the technical reviewer.
 function FinishGuideDiagram() {
   return (
-    <div className="overflow-hidden border border-slate-200 bg-white shadow-[0_22px_60px_-42px_rgba(15,23,42,0.3)]">
-      <div className="border-b border-slate-200 bg-[#f8fafc] px-6 py-5">
-        <p className="mb-2 text-xs font-semibold uppercase tracking-[0.18em] text-[#64A70B]">Selection guide</p>
-        <h3 className="text-2xl font-semibold tracking-tight text-[#0f172a]">Healthcare wall finish comparison</h3>
-      </div>
-      <div className="overflow-x-auto">
-        <table className="min-w-[760px] w-full text-left text-sm">
-          <thead className="bg-white text-xs uppercase tracking-[0.12em] text-slate-500">
-            <tr>
-              {["System", "Cleanability", "Impact", "Moisture", "Chemical", "Common fit"].map((heading) => (
-                <th key={heading} className="border-b border-slate-200 px-4 py-3 font-semibold">{heading}</th>
-              ))}
-            </tr>
-          </thead>
-          <tbody>
-            {finishRows.map((row) => (
-              <tr key={row[0]} className="border-b border-slate-100 last:border-b-0">
-                {row.map((cell, index) => (
-                  <td key={`${row[0]}-${index}`} className={`px-4 py-3 ${index === 0 ? "font-semibold text-[#0f172a]" : "text-slate-600"}`}>
-                    {cell}
-                  </td>
-                ))}
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-      <p className="border-t border-slate-200 bg-[#f8fafc] px-6 py-4 text-xs leading-relaxed text-slate-500">
-        This is a high-level comparison for planning conversations, not a substitute for project specifications, health authority standards, or design-team review.
-      </p>
+    <div className="border border-dashed border-slate-300 bg-[#f8fafc] px-6 py-8 text-center">
+      <p className="text-sm font-semibold text-slate-600">Product comparison table under technical review</p>
     </div>
   );
 }

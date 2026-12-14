@@ -1,33 +1,26 @@
+// Copy: reviews/careers.md (Dec 10, 2026). Career paths are not vacancies; current postings come
+// from app/data/jobs.ts (published + confirmed only). No sales CTA, statistics or quote prompt here.
+import { pageMetadata } from "@/app/lib/metadata";
+import type { Metadata } from "next";
 import { Footer, Header, PageHero, SitePhoto } from "@/app/components";
+import CareersApplicationForm from "@/app/components/forms/CareersApplicationForm";
+import { careerPaths, installerScope } from "@/app/data/careers";
+import { jobs } from "@/app/data/jobs";
 import { sitePhotos } from "@/app/data/site-photos";
 
-export const metadata = {
+const heroIntro =
+  "We are a growing specialty construction company specializing in architectural wall protection, hygienic wall cladding and Division 10 architectural specialties. With projects across British Columbia and beyond, we are building a team of talented people who take pride in their work and want to grow alongside our business.";
+
+export const metadata: Metadata = pageMetadata("/careers", {
   title: "Careers | FRP Installations Inc. | Wall Protection Solutions",
-  description: "Join a specialist healthcare wall protection subcontractor in BC. We are looking for installers, project managers, and estimators who want to build a long-term career in a growing specialty trade.",
-};
+  description: heroIntro,
+});
 
-const roles = [
-  {
-    title: "Installers",
-    description: "Experienced wall protection and panel installers for healthcare and institutional project environments. You will work on hospital renovations, UPCC clinics, and institutional facilities across BC. Experience with FRP, wall protection systems, or related trades preferred — but we train the right people.",
-  },
-  {
-    title: "Project Managers",
-    description: "Project managers to coordinate wall protection scopes on healthcare and institutional construction projects. You will manage submittals, procurement, site coordination, and closeout documentation. GC or specialty subcontractor PM experience is the best fit.",
-  },
-  {
-    title: "Estimators",
-    description: "Estimators to price wall protection, hygienic cladding, and related architectural specialty scopes. Construction estimating experience required. Familiarity with healthcare or institutional tendering preferred.",
-  },
-];
-
-const whyUs = [
-  "700+ projects completed across British Columbia",
-  "16+ UPCC clinics — serious, repeat healthcare work",
-  "Major hospital work at VGH, Lions Gate, Surrey Memorial, and others",
-  "A growing business building for the long term",
-  "Strong manufacturer relationships with C/S, Altro, Inpro, and Panolam",
-  "A team that takes pride in doing the work properly",
+const growthPoints = [
+  "Opportunities to develop specialized skills and take on greater responsibility",
+  "Exposure to varied projects, manufacturers, products, installation methods and technologies",
+  "A growing, collaborative team",
+  "Opportunities to work across British Columbia and beyond",
 ];
 
 export default function CareersPage() {
@@ -35,93 +28,141 @@ export default function CareersPage() {
     <>
       <Header />
       <main>
+        {/* TODO(photo): replace Breathe Medical imagery with staff, installer, training or warehouse photos (Beau, with staff permission). */}
         <PageHero
           visual="photo"
           backgroundPhoto={sitePhotos.careers}
-          title="Build something with us"
-          subtitle="We are a specialist healthcare and institutional wall protection subcontractor in BC, and we are building for the long term. If you want to grow with a serious company doing serious work, we want to hear from you."
+          title="Build something with us."
+          subtitle={heroIntro}
           breadcrumb="Careers"
-          quickLinksTitle="Roles"
+          quickLinksTitle="Explore"
           quickLinks={[
+            { label: "Career Paths", href: "#career-paths" },
             { label: "Installers", href: "#installers" },
-            { label: "Project Managers", href: "#project-managers" },
-            { label: "Estimators", href: "#estimators" },
-            { label: "Send Your Resume", href: "mailto:info@frpinstallations.com?subject=Career Inquiry" },
+            { label: "Current Opportunities", href: "#current-opportunities" },
+            { label: "Apply Now", href: "#apply" },
           ]}
         />
 
-        {/* Who we are looking for */}
-        <section className="section-shell-lg bg-white">
-          <div className="max-w-7xl mx-auto px-6 lg:px-8">
-            <div className="max-w-2xl mb-14">
-              <span className="text-sm font-medium text-[#64A70B] tracking-wider uppercase mb-4 block">Roles</span>
-              <h2 className="text-3xl md:text-4xl font-semibold text-[#0f172a] tracking-tight mb-4">Who we are looking for</h2>
-              <p className="text-gray-600 leading-relaxed font-normal">We are always interested in hearing from experienced people in the wall protection, specialty interiors, and construction trade space — whether or not we have an active posting.</p>
+        <section id="career-paths" className="section-shell-lg bg-white">
+          <div className="mx-auto max-w-7xl px-6 lg:px-8">
+            <div className="mb-12 max-w-2xl">
+              <span className="mb-4 block text-sm font-medium uppercase tracking-wider text-[#64A70B]">Career paths</span>
+              <h2 className="mb-4 text-3xl font-semibold tracking-tight text-[#0f172a] md:text-4xl">Where you could fit</h2>
+              <p className="font-normal leading-relaxed text-gray-600">
+                These are the areas of our business where people build their careers. They are not necessarily open positions; see Current Opportunities below.
+              </p>
             </div>
-            <div className="grid md:grid-cols-3 gap-8">
-              {roles.map((role, index) => (
-                <div
-                  key={role.title}
-                  id={role.title.toLowerCase().replace(/\s+/g, "-")}
-                  className="surface-card scroll-mt-32 p-8 hover:border-[#64A70B] transition-colors"
-                >
-                  <div className="text-sm text-[#64A70B] font-medium mb-4">0{index + 1}</div>
-                  <h3 className="text-xl font-semibold text-[#0f172a] mb-4">{role.title}</h3>
-                  <p className="text-gray-600 font-normal leading-relaxed text-sm">{role.description}</p>
+            <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+              {careerPaths.map((path, index) => (
+                <div key={path.id} id={path.id} className="surface-card p-7 transition-colors hover:border-[#64A70B]">
+                  <div className="mb-4 text-sm font-medium text-[#64A70B]">{String(index + 1).padStart(2, "0")}</div>
+                  <h3 className="mb-3 text-xl font-semibold text-[#0f172a]">{path.title}</h3>
+                  <p className="text-sm font-normal leading-relaxed text-gray-600">{path.description}</p>
                 </div>
               ))}
             </div>
           </div>
         </section>
 
-        {/* Why work here */}
-        <section className="section-shell-lg bg-[#f8fafc]">
-          <div className="mx-auto max-w-7xl px-6 lg:px-8">
-            <div className="grid items-center gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
-              <div>
-                <span className="mb-4 block text-sm font-medium uppercase tracking-wider text-[#64A70B]">Why Join Us</span>
-                <h2 className="mb-6 text-3xl font-semibold tracking-tight text-[#0f172a] md:text-4xl">
-                  Serious work. Long-term growth.
-                </h2>
-                <p className="max-w-xl text-base font-normal leading-relaxed text-gray-600">
-                  We are not a generalist contractor that does some wall panels on the side. Wall protection and hygienic systems are all we do — and healthcare is the core of our business. That means the work is consistent, the projects are significant, and the people we hire have a real opportunity to grow with the business.
-                </p>
-              </div>
-              <SitePhoto photo={sitePhotos.careers} overlay="gradient" className="shadow-[0_22px_60px_-36px_rgba(15,23,42,0.28)]" />
+        <section id="installers" className="section-shell-lg bg-[#f8fafc]">
+          <div className="mx-auto grid max-w-7xl items-start gap-10 px-6 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16 lg:px-8">
+            <div>
+              <span className="mb-4 block text-sm font-medium uppercase tracking-wider text-[#64A70B]">Installers</span>
+              <h2 className="mb-6 text-3xl font-semibold tracking-tight text-[#0f172a] md:text-4xl">An expanding architectural product scope</h2>
+              <p className="text-base font-normal leading-relaxed text-gray-600">
+                We are particularly interested in versatile installers with experience across multiple product categories. We also welcome people with transferable construction skills and a willingness to learn. Our work spans healthcare, institutional, education, commercial and industrial projects across British Columbia and beyond.
+              </p>
+              <ul className="mt-8 space-y-4">
+                {installerScope.map((item) => (
+                  <li key={item} className="flex items-start gap-3">
+                    <svg className="mt-0.5 h-5 w-5 shrink-0 text-[#64A70B]" fill="currentColor" viewBox="0 0 20 20" aria-hidden>
+                      <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
+                    </svg>
+                    <span className="text-gray-600">{item}</span>
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-6 text-sm leading-relaxed text-gray-500">
+                This list includes products we install today and areas we are growing into. Installers are not expected to know every product.
+              </p>
             </div>
+            <SitePhoto photo={sitePhotos.careers} overlay="gradient" className="shadow-[0_22px_60px_-36px_rgba(15,23,42,0.28)]" />
+          </div>
+        </section>
 
-            <ul className="mt-12 grid gap-x-10 gap-y-5 sm:grid-cols-2">
-              {whyUs.map((point) => (
-                <li key={point} className="flex items-start gap-3">
-                  <svg className="mt-0.5 h-5 w-5 shrink-0 text-[#64A70B]" fill="currentColor" viewBox="0 0 20 20" aria-hidden>
-                    <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
-                  </svg>
-                  <span className="text-gray-600">{point}</span>
+        <section className="section-shell-lg bg-white">
+          <div className="mx-auto max-w-7xl px-6 lg:px-8">
+            <div className="max-w-3xl">
+              <span className="mb-4 block text-sm font-medium uppercase tracking-wider text-[#64A70B]">Growth</span>
+              <h2 className="mb-6 text-3xl font-semibold tracking-tight text-[#0f172a] md:text-4xl">Build your career with a growing company</h2>
+              <p className="text-base font-normal leading-relaxed text-gray-600">
+                As our business grows, we want our people to grow with it. We value teamwork, accountability, quality workmanship and professional development. We encourage people to build their skills, take on new responsibilities and pursue opportunities within our business.
+              </p>
+            </div>
+            <ul className="mt-10 grid gap-x-10 gap-y-5 sm:grid-cols-2">
+              {growthPoints.map((point) => (
+                <li key={point} className="border-l-2 border-[#64A70B] pl-4 text-gray-600">
+                  {point}
                 </li>
               ))}
             </ul>
+          </div>
+        </section>
 
-            <div className="mt-12 flex flex-col gap-6 bg-white px-8 py-8 sm:flex-row sm:items-center sm:justify-between lg:px-10 lg:py-9">
-              <div className="max-w-2xl">
-                <h3 className="text-xl font-semibold tracking-tight text-[#0f172a]">Get in touch</h3>
-                <p className="mt-2 text-sm leading-relaxed text-slate-600">
-                  Send us your resume and a brief note about your background. We respond to every application and are always open to conversations with the right people — whether or not we have an active posting that matches.
-                </p>
+        <section id="current-opportunities" className="section-shell bg-[#f8fafc]">
+          <div className="mx-auto max-w-7xl px-6 lg:px-8">
+            <h2 className="mb-6 text-2xl font-semibold tracking-tight text-[#0f172a] md:text-3xl">Current opportunities</h2>
+            {jobs.length === 0 ? (
+              <p className="max-w-2xl text-gray-600">
+                There are no posted openings at the moment. You are welcome to send an expression of interest using the form below.
+              </p>
+            ) : (
+              <div className="grid gap-6 md:grid-cols-2">
+                {jobs.map((job) => (
+                  <article key={job.slug} id={`job-${job.slug}`} className="surface-card p-7">
+                    <h3 className="text-xl font-semibold text-[#0f172a]">{job.title}</h3>
+                    <p className="mt-2 text-sm text-slate-500">
+                      {job.location} · {job.employmentType} · {job.compensationRange}
+                    </p>
+                    <h4 className="mt-5 text-sm font-semibold text-[#0f172a]">Duties</h4>
+                    <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-gray-600">
+                      {job.duties.map((duty) => <li key={duty}>{duty}</li>)}
+                    </ul>
+                    <h4 className="mt-4 text-sm font-semibold text-[#0f172a]">Qualifications</h4>
+                    <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-gray-600">
+                      {job.qualifications.map((item) => <li key={item}>{item}</li>)}
+                    </ul>
+                    {job.benefits?.length ? (
+                      <>
+                        <h4 className="mt-4 text-sm font-semibold text-[#0f172a]">Benefits</h4>
+                        <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-gray-600">
+                          {job.benefits.map((item) => <li key={item}>{item}</li>)}
+                        </ul>
+                      </>
+                    ) : null}
+                    <a href={`#apply`} className="mt-6 inline-flex items-center justify-center bg-[#005EB8] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#004A91]">
+                      Apply
+                    </a>
+                  </article>
+                ))}
               </div>
-              <a
-                href="mailto:info@frpinstallations.com?subject=Career Inquiry"
-                className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-[#005EB8] px-6 py-3 font-medium text-white transition-colors hover:bg-[#64A70B]"
-              >
-                Send Your Resume
-                <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden>
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
-                </svg>
-              </a>
-            </div>
+            )}
+          </div>
+        </section>
+
+        <section id="apply" className="section-shell-lg scroll-mt-32 bg-white">
+          <div className="mx-auto max-w-3xl px-6 lg:px-8">
+            <h2 className="mb-4 text-3xl font-semibold tracking-tight text-[#0f172a] md:text-4xl">Interested in joining our team?</h2>
+            <p className="mb-10 text-base font-normal leading-relaxed text-gray-600">
+              We are always interested in hearing from talented people who want to be part of a growing specialty construction business. Tell us about your experience and the type of work you are interested in.
+            </p>
+            <CareersApplicationForm positions={[...careerPaths.map((path) => path.title), ...jobs.map((job) => job.title)]} />
           </div>
         </section>
       </main>
-      <Footer />
+      {/* Careers opts out of the shared closing sales block (careers.md §5; audit row 904). */}
+      <Footer hideCTA />
     </>
   );
 }

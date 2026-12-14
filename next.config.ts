@@ -11,6 +11,10 @@ const nextConfig: NextConfig = {
   turbopack: {
     root: appDir,
   },
+  env: {
+    NEXT_PUBLIC_SHOW_UNCONFIRMED: process.env.NEXT_PUBLIC_SHOW_UNCONFIRMED ??
+      String(process.env.NODE_ENV === "development" || process.env.VERCEL_ENV === "preview"),
+  },
   images: {
     qualities: [75, 100],
     remotePatterns: [
@@ -57,9 +61,26 @@ const nextConfig: NextConfig = {
    */
   async redirects() {
     return [
+      // December 2026 route consolidation
+      { source: "/schedule-on-site-measurement", destination: "/contact", permanent: true },
+      { source: "/frp-benefits", destination: "/why-wall-protection", permanent: true },
+      { source: "/wall-protection/manufacturers", destination: "/manufacturers", permanent: true },
+      { source: "/wall-protection/manufacturers/crane-composites", destination: "/wall-protection/manufacturers/valto", permanent: true },
+      { source: "/wall-protection/manufacturers/graham", destination: "/wall-protection/manufacturers/stabilit-graham", permanent: true },
+      { source: "/wall-protection/manufacturers/am-clad", destination: "/systems/hygienic-wall-cladding", permanent: true },
+      { source: "/wall-protection/manufacturers/ricochet", destination: "/wall-protection/manufacturers/inpro#ricochet", permanent: true },
+      { source: "/frp-benefits/cost-effective", destination: "/why-wall-protection#lifecycle-value", permanent: true },
+      { source: "/frp-benefits/corrosion-resistance", destination: "/why-wall-protection#moisture-chemical-resistance", permanent: true },
+      { source: "/frp-benefits/impact-resistance", destination: "/why-wall-protection#impact-damage-prevention", permanent: true },
+      { source: "/frp-benefits/lightweight", destination: "/systems/frp-wall-systems", permanent: true },
+      { source: "/frp-benefits/high-strength", destination: "/systems/frp-wall-systems", permanent: true },
+      { source: "/frp-benefits/flexibility", destination: "/systems/frp-wall-systems", permanent: true },
+      { source: "/frp-benefits/thermal-properties", destination: "/systems/frp-wall-systems", permanent: true },
+      { source: "/frp-benefits/electrical-properties", destination: "/systems/frp-wall-systems", permanent: true },
+
       // ── Legacy top-level pages ──
       { source: "/contact-us", destination: "/contact", permanent: true },
-      { source: "/why-frp", destination: "/frp-benefits", permanent: true },
+      { source: "/why-frp", destination: "/why-wall-protection", permanent: true },
       { source: "/get-a-project-quote", destination: "/quote", permanent: true },
       { source: "/recent-frp-installations", destination: "/projects", permanent: true },
       { source: "/frp-service", destination: "/services/frp-service", permanent: true },
@@ -67,8 +88,8 @@ const nextConfig: NextConfig = {
       { source: "/frp-sales", destination: "/services/frp-sales", permanent: true },
 
       // ── Legacy manufacturer / product detail pages → new manufacturer pages ──
-      { source: "/wall-protection/frp-wall-protection/graham-frp-fiberglass-reinforced-plastic", destination: "/wall-protection/manufacturers/graham", permanent: true },
-      { source: "/wall-protection/frp-wall-protection/crane-composites-frp-fiberglass-reinforced-plastic", destination: "/wall-protection/manufacturers/crane-composites", permanent: true },
+      { source: "/wall-protection/frp-wall-protection/graham-frp-fiberglass-reinforced-plastic", destination: "/wall-protection/manufacturers/stabilit-graham", permanent: true },
+      { source: "/wall-protection/frp-wall-protection/crane-composites-frp-fiberglass-reinforced-plastic", destination: "/wall-protection/manufacturers/valto", permanent: true },
       { source: "/wall-protection/frp-wall-protection/marlite-frp-fiberglass-reinforced-plastic", destination: "/wall-protection/manufacturers/marlite", permanent: true },
       { source: "/wall-protection/frp-wall-protection/nudo-fiberlite-frp-fiberglass-reinforced-plastic", destination: "/wall-protection/manufacturers/nudo", permanent: true },
       { source: "/wall-protection/frp-wall-protection/panolam-frp-fiberglass-reinforced-plastic-surface-systems", destination: "/wall-protection/manufacturers/panolam", permanent: true },
@@ -92,10 +113,18 @@ const nextConfig: NextConfig = {
       { source: "/wall-protection/stainless-steel-paneling", destination: "/systems/stainless-protection", permanent: true },
 
       // ── Legacy FRP benefits (singular → plural; two renamed slugs first) ──
-      { source: "/frp-benefit/weight", destination: "/frp-benefits/lightweight", permanent: true },
-      { source: "/frp-benefit/strength", destination: "/frp-benefits/high-strength", permanent: true },
-      { source: "/frp-benefit/:slug", destination: "/frp-benefits/:slug", permanent: true },
-      { source: "/frp-benefit", destination: "/frp-benefits", permanent: true },
+      { source: "/frp-benefit/weight", destination: "/systems/frp-wall-systems", permanent: true },
+      { source: "/frp-benefit/strength", destination: "/systems/frp-wall-systems", permanent: true },
+      { source: "/frp-benefit/cost-effective", destination: "/why-wall-protection#lifecycle-value", permanent: true },
+      { source: "/frp-benefit/corrosion-resistance", destination: "/why-wall-protection#moisture-chemical-resistance", permanent: true },
+      { source: "/frp-benefit/impact-resistance", destination: "/why-wall-protection#impact-damage-prevention", permanent: true },
+      { source: "/frp-benefit/lightweight", destination: "/systems/frp-wall-systems", permanent: true },
+      { source: "/frp-benefit/high-strength", destination: "/systems/frp-wall-systems", permanent: true },
+      { source: "/frp-benefit/flexibility", destination: "/systems/frp-wall-systems", permanent: true },
+      { source: "/frp-benefit/thermal-properties", destination: "/systems/frp-wall-systems", permanent: true },
+      { source: "/frp-benefit/electrical-properties", destination: "/systems/frp-wall-systems", permanent: true },
+      { source: "/frp-benefit/:slug", destination: "/why-wall-protection", permanent: true },
+      { source: "/frp-benefit", destination: "/why-wall-protection", permanent: true },
 
       // ── Legacy projects ──
       // 34 of the 37 project slugs in the old Yoast sitemap exist verbatim under
@@ -106,6 +135,9 @@ const nextConfig: NextConfig = {
       { source: "/project/bc-hops-co", destination: "/projects/bc-hops-co-stainless-steel-paneling-kiln-room", permanent: true },
       { source: "/project/ross-place-retirement", destination: "/projects/ross-place-retirement-residence", permanent: true },
       { source: "/project/port-alberni-secondary-school", destination: "/projects/sd70-port-alberni-secondary-school", permanent: true },
+      // Duplicate project merged 15 Dec 2026 (Conair flight-simulator room): old URLs go straight to the merged record.
+      { source: "/projects/flight-simulator-room", destination: "/projects/abbotsford-airport", permanent: true },
+      { source: "/project/flight-simulator-room", destination: "/projects/abbotsford-airport", permanent: true },
       { source: "/project/:slug", destination: "/projects/:slug", permanent: true },
       // Bare /project and any multi-segment stragglers fall back to the index.
       { source: "/project/:slug*", destination: "/projects", permanent: true },

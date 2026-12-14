@@ -1,12 +1,12 @@
+import { pageMetadata } from "@/app/lib/metadata";
 import type { Metadata } from "next";
 import { faqCategories } from "@/app/data/faq";
 
-export const metadata: Metadata = {
-  title: "FAQ",
+export const metadata: Metadata = pageMetadata("/faq", {
+  title: "Frequently Asked Questions",
   description:
-    "Answers to common questions about wall protection, FRP, hygienic cladding, installation, submittals, and working with FRP Installations Inc. across British Columbia.",
-  alternates: { canonical: "/faq" },
-};
+    "Practical answers about wall protection products, project planning, installation, maintenance, repairs and replacement materials across British Columbia.",
+});
 
 // FAQPage structured data — eligible for FAQ rich results in Google.
 const faqJsonLd = {

@@ -1,15 +1,17 @@
 "use client";
+import { product } from "@/app/data/products";
 
 import Image from "next/image";
 import Link from "next/link";
 import SystemsShowcase from "./sections/SystemsShowcase";
 import { sitePhotos } from "@/app/data/site-photos";
 
-const ALSO_SUPPLY_SYSTEMS = [
-  { label: "PVC liner systems", href: "/systems/pvc-liner" },
-  { label: "Wet wall", href: "/systems/wet-wall" },
-  { label: "Stainless protection", href: "/systems/stainless-protection" },
-  { label: "Architectural specialties", href: "/systems/architectural-specialties" },
+const FEATURED_PRODUCTS = [
+  { label: "Altro Whiterock®", href: "/wall-protection/manufacturers/altro" },
+  { label: "Acrovyn®", href: "/wall-protection/manufacturers/construction-specialties" },
+  { label: "Inpro®", href: "/wall-protection/manufacturers/inpro" },
+  { label: product("stainless").shortName, href: product("stainless").route },
+  { label: product("frl-decorative").shortName, href: product("frl-decorative").route },
 ] as const;
 
 export default function Services() {
@@ -22,13 +24,12 @@ export default function Services() {
     >
       <div className="mx-auto max-w-7xl px-6 lg:px-8">
         <div className="section-header reveal mx-auto mb-4 max-w-3xl text-center md:mb-5">
-          <span className="eyebrow">Core Systems</span>
+          <span className="eyebrow">Featured products</span>
           <h2 id="services-heading" className="section-title mb-4">
-            Supply &amp; install wall protection systems
+            Wall protection solutions for healthcare and institutional interiors
           </h2>
           <p className="section-lead mx-auto">
-            We are not labour-only. We supply and install complete wall protection and hygienic systems, taking
-            responsibility for product selection, quality, coordination, and warranty alignment on every project.
+            We specialize in industry-leading wall protection, hygienic wall cladding and architectural specialty products for demanding healthcare and institutional environments.
           </p>
         </div>
       </div>
@@ -55,15 +56,14 @@ export default function Services() {
 
             <div className="flex flex-col justify-center px-5 py-7 md:px-8 md:py-9 lg:px-10">
               <p className="mb-2 text-xs font-semibold uppercase tracking-[0.18em] text-[#4f8f16]">
-                Also supply &amp; install
+                Specialized products we supply &amp; install
               </p>
               <p className="mb-5 max-w-2xl text-sm leading-relaxed text-slate-500 md:text-[0.9375rem]">
-                Beyond our core wall protection, hygienic cladding, and FRP systems, we supply and install the
-                full range of specialty interior protection products.
+                Explore product options for high-traffic corridors, clinical spaces and other demanding interiors.
               </p>
 
               <div className="flex flex-wrap gap-2.5">
-                {ALSO_SUPPLY_SYSTEMS.map((item) => (
+                {FEATURED_PRODUCTS.map((item) => (
                   <Link
                     key={item.href}
                     href={item.href}
@@ -88,7 +88,7 @@ export default function Services() {
                   href="/systems"
                   className="inline-flex items-center gap-2 text-sm font-semibold text-[#64A70B] transition-colors hover:text-[#4f8f16] md:text-base"
                 >
-                  View all systems
+                  View All Products
                   <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden>
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
                   </svg>

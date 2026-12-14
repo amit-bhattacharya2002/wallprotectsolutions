@@ -5,7 +5,6 @@ export { default as Services } from './Services';
 export { default as WhyFRP } from './WhyFRP';
 export { default as Projects } from './Projects';
 export { default as Testimonials } from './Testimonials';
-export { default as ContractorConfidence } from './ContractorConfidence';
 export { default as Contact } from './Contact';
 export { default as Footer } from './Footer';
 export { default as PageHero } from './PageHero';

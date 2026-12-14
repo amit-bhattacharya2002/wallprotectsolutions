@@ -1,11 +1,13 @@
+import { pageMetadata } from "@/app/lib/metadata";
 import type { Metadata } from "next";
 import { Footer, Header } from "@/app/components";
 import SearchPageClient from "./SearchPageClient";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata("/search", {
   title: "Search",
-  description: "Search products, services, systems, manufacturer partners, and project examples across FRP Installations Inc.",
-};
+  description: "Search our architectural products, manufacturers, services, completed projects and technical resources.",
+  robots: { index: false, follow: true },
+});
 
 export default async function SearchPage({
   searchParams,

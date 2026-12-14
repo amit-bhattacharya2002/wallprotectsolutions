@@ -42,11 +42,16 @@ export const sitePhotos = {
       "CSN Pharma",
     ),
   },
+  projectsHero: photo(
+    projectPhoto(S.csn, "009"),
+    "Production equipment and white wall panels inside CSN Pharma",
+    "CSN Pharma",
+  ),
   healthcare: {
     featured: photo(
       projectPhoto(S.dtes, "028"),
       "Interior wall protection at Lily's Community Health Centre, DTES Vancouver",
-      "Lily's DTES Health Centre",
+      "Lily's Community Health Centre",
     ),
     upcc: photo(
       projectPhoto(S.breathe, "009"),
@@ -55,7 +60,7 @@ export const sitePhotos = {
     ),
     hospital: photo(
       projectPhoto(S.breathe, "012"),
-      "Healthcare-grade wall protection at Breathe Medical Manufacturing",
+      "wall protection at Breathe Medical Manufacturing",
       "Breathe Medical Manufacturing",
     ),
     trust: photo(
@@ -99,8 +104,8 @@ export const sitePhotos = {
   systems: {
     wallProtection: photo(
       projectPhoto(S.csn, "006"),
-      "Wall protection systems and hygienic cladding at CSN Pharma",
-      "CSN Pharma — Wall Protection Systems",
+      "Wall Protection Products and hygienic cladding at CSN Pharma",
+      "CSN Pharma — Wall Protection Products",
     ),
     wallProtectionProducts: photo(
       projectPhoto(S.csn, "007"),
@@ -114,7 +119,7 @@ export const sitePhotos = {
     ),
     frp: photo(
       projectPhoto(S.breathe, "017"),
-      "Medical-grade FRP wall panel installation at Breathe Medical Manufacturing",
+      "FRP wall panel installation at Breathe Medical Manufacturing",
       "Breathe Medical Manufacturing",
     ),
     frl: photo(
@@ -203,7 +208,7 @@ export const sitePhotos = {
     ),
     frpBenefits: photo(
       projectPhoto(S.breathe, "022"),
-      "Medical-grade FRP panels at Breathe Medical Manufacturing",
+      "FRP panels at Breathe Medical Manufacturing",
       "Breathe Medical Manufacturing",
     ),
     frpBenefitsCta: photo(

@@ -1,3 +1,6 @@
+import { pageMetadata } from "@/app/lib/metadata";
+import type { Metadata } from "next";
+import { product } from "@/app/data/products";
 import { Header, Footer, PageHero, SystemOverview, SystemProjectsList } from "@/app/components";
 import Link from "next/link";
 import { sitePhotos } from "@/app/data/site-photos";
@@ -6,31 +9,51 @@ import { systemProjects } from "@/app/data/system-projects";
 
 const stainlessProjects = systemProjects["stainless-protection"];
 
-export const metadata = {
-  title: "Stainless Protection | FRP Installations Inc. | Wall Protection Solutions",
-  description: "Custom-fabricated stainless steel corner protection, wall end caps, and wall cladding for food processing, commercial kitchens, and industrial environments across BC.",
-};
+// Copy: reviews/products.md §13 (verbatim).
+const heroIntro =
+  "Custom-fabricated stainless steel wall cladding, corner guards, wall end caps and specialty protection products for healthcare, commercial kitchens, food processing and industrial environments.";
 
-const products = ["Stainless steel corner protection", "Stainless wall end caps", "Stainless wall cladding panels", "Custom stainless fabrication to specification"];
-const applications = ["Industrial food processing facilities", "Commercial kitchens with harsh chemical washdown", "Environments requiring premium metal aesthetic", "Spaces where plastic wall protection systems are not appropriate", "Agricultural processing facilities"];
+export const metadata: Metadata = pageMetadata("/systems/stainless-protection", {
+  title: "Stainless Steel Wall Protection | FRP Installations Inc. | Wall Protection Solutions",
+  description: heroIntro,
+});
+
+const products = [
+  "Stainless steel corner guards and wall end caps",
+  "Full-height and partial-height cladding",
+  "Custom trims and transitions",
+  "Stainless steel crash rails and wall bumpers",
+  "Custom-fabricated impact and equipment protection",
+  "Custom fabrication to specification",
+];
+const applications = [
+  "Hospitals and healthcare facilities",
+  "Sterile processing departments",
+  "Commercial and hospital kitchens",
+  "Pharmaceutical manufacturing",
+  "Food processing",
+  "Industrial and washdown environments",
+  "Commercial architectural interiors",
+];
 
 export default function StainlessProtectionPage() {
   return (
     <>
       <Header />
       <main>
+        {/* TODO(photo): Prioritize Mission Hospital kitchen and CapU installation photographs (stainless cladding, wall bumpers, fabrication details). Verify other project photographs and captions. Mission Hospital Kitchen and CapU records do not exist yet (Phase 5 deferred records). */}
         <PageHero
           visual="photo"
           backgroundPhoto={sitePhotos.systems.stainless}
-          eyebrow="Stainless Protection"
+          eyebrow="STAINLESS STEEL WALL PROTECTION"
           title="Custom stainless steel wall protection"
-          subtitle="Custom-fabricated stainless corner protection, wall end caps, and wall cladding for food processing, commercial kitchens, and environments where plastic wall protection systems are not appropriate."
-          quickLinksTitle="Related systems"
+          subtitle={heroIntro}
+          quickLinksTitle="Related Products"
           quickLinks={[
-            { label: "Wall Protection Systems", href: "/systems/wall-protection" },
-            { label: "FRP Wall Systems", href: "/systems/frp-wall-systems" },
-            { label: "All Systems", href: "/systems" },
-            { label: "Get a Quote", href: "/quote" },
+            { label: product("wall-protection").shortName, href: product("wall-protection").route },
+            { label: product("frp").shortName, href: product("frp").route },
+            { label: "Explore All Products", href: "/systems" },
+            { label: "Request a Quote", href: "/quote" },
           ]}
         />
 
@@ -42,7 +65,6 @@ export default function StainlessProtectionPage() {
               <div>
                 <span className="text-sm font-medium text-[#64A70B] tracking-wider uppercase mb-4 block">Products</span>
                 <h2 className="text-3xl font-semibold text-[#0f172a] tracking-tight mb-6">Custom local fabrication</h2>
-                <p className="text-gray-600 leading-relaxed font-normal mb-8">Stainless steel wall protection is fabricated locally to specification. Smaller volume than our plastic wall protection and hygienic cladding work, but an important capability signal — and often part of a larger wall protection scope.</p>
                 <div className="space-y-3 mb-0">
                   {products.map((p) => (
                     <div key={p} className="flex items-start gap-3">
@@ -54,6 +76,7 @@ export default function StainlessProtectionPage() {
                   ))}
                 </div>
                 <SystemProjectsList
+                  productId="stainless"
                   systemName={stainlessProjects.name}
                   projectSlugs={stainlessProjects.slugs}
                   className="mt-8"
@@ -61,7 +84,7 @@ export default function StainlessProtectionPage() {
               </div>
               <div>
                 <span className="text-sm font-medium text-[#64A70B] tracking-wider uppercase mb-4 block">Applications</span>
-                <h2 className="text-3xl font-semibold text-[#0f172a] tracking-tight mb-6">When stainless is the right choice</h2>
+                <h2 className="text-3xl font-semibold text-[#0f172a] tracking-tight mb-6">Applications</h2>
                 <div className="space-y-3">
                   {applications.map((app) => (
                     <div key={app} className="flex items-start gap-3 bg-[#f8fafc] border border-gray-100 rounded-xl px-5 py-3">
@@ -80,18 +103,18 @@ export default function StainlessProtectionPage() {
             <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
               <div className="max-w-2xl">
                 <h2 className="text-2xl font-semibold tracking-tight text-[#0f172a] md:text-3xl">
-                  Need stainless as part of a larger wall protection package?
+                  Planning a stainless steel protection package?
                 </h2>
                 <p className="mt-3 text-gray-600 leading-relaxed">
-                  We often coordinate stainless corner guards and cladding with FRP, hygienic cladding, and Division 10 specialties under one accountable supply-and-install scope.
+                  We coordinate custom fabrication, product procurement and professional installation alongside architectural wall protection, hygienic cladding and other specialty products.
                 </p>
               </div>
               <div className="flex flex-col gap-3 sm:flex-row shrink-0">
                 <Link href="/quote" className="btn-primary">
-                  Get a Quote
+                  Request a Quote
                 </Link>
                 <Link href="/systems" className="btn-secondary">
-                  Browse All Systems
+                  Browse All Products
                 </Link>
               </div>
             </div>

@@ -1,8 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { useDeferredValue, useEffect, useId, useRef, useState } from "react";
-import { getFeaturedSearchEntries, searchSite } from "@/app/data/search-index";
+import { useDeferredValue, useEffect, useEffectEvent, useId, useMemo, useRef, useState } from "react";
+import { popularDocs, searchIndex } from "@/app/lib/search/engine";
+import { searchRotationSeed, useSearchIndex } from "@/app/lib/search/useSearchIndex";
 import SearchResultsList from "./SearchResultsList";
 
 interface SiteSearchProps {
@@ -14,7 +15,12 @@ export default function SiteSearch({ isOpen, onClose }: SiteSearchProps) {
   const [query, setQuery] = useState("");
   const deferredQuery = useDeferredValue(query);
   const trimmedQuery = deferredQuery.trim();
-  const results = trimmedQuery ? searchSite(trimmedQuery, 10) : getFeaturedSearchEntries(8);
+  const { index, error } = useSearchIndex(isOpen);
+  const hits = useMemo(() => (index && trimmedQuery ? searchIndex(index, trimmedQuery) : []), [index, trimmedQuery]);
+  const results = useMemo(() => {
+    if (!index) return [];
+    return trimmedQuery ? hits.slice(0, 10).map((hit) => hit.doc) : popularDocs(index, searchRotationSeed);
+  }, [hits, index, trimmedQuery]);
   const titleId = useId();
   const inputRef = useRef<HTMLInputElement | null>(null);
   const previouslyFocused = useRef<HTMLElement | null>(null);
@@ -24,6 +30,8 @@ export default function SiteSearch({ isOpen, onClose }: SiteSearchProps) {
     setQuery("");
     onClose();
   }
+
+  const onEscape = useEffectEvent(handleClose);
 
   useEffect(() => {
     if (!isOpen) {
@@ -53,7 +61,7 @@ export default function SiteSearch({ isOpen, onClose }: SiteSearchProps) {
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
         event.preventDefault();
-        handleClose();
+        onEscape();
         return;
       }
 
@@ -111,10 +119,10 @@ export default function SiteSearch({ isOpen, onClose }: SiteSearchProps) {
                   Search
                 </p>
                 <h2 id={titleId} className="mt-2 text-xl font-semibold tracking-tight text-white sm:text-3xl">
-                  Find systems, products, services, and brands
+                  Find the products, expertise and information you need.
                 </h2>
                 <p className="mt-2 max-w-2xl text-sm leading-relaxed text-white/68 sm:text-[0.95rem]">
-                  Search for terms like Acrovyn, Altro Whiterock, FRP panels, crash rails, hygienic wall cladding, or project pricing.
+                  Search our architectural products, manufacturers, services, completed projects and technical resources.
                 </p>
               </div>
               <button
@@ -144,7 +152,7 @@ export default function SiteSearch({ isOpen, onClose }: SiteSearchProps) {
                   type="text"
                   value={query}
                   onChange={(event) => setQuery(event.target.value)}
-                  placeholder="Search products, systems, manufacturers, or services"
+                  placeholder="Search products, manufacturers, services, projects or resources"
                   className="w-full bg-transparent text-base text-[#0f172a] placeholder:text-slate-400 focus:outline-none sm:text-lg"
                 />
                 </div>
@@ -160,16 +168,44 @@ export default function SiteSearch({ isOpen, onClose }: SiteSearchProps) {
           </div>
 
           <div className="min-h-0 flex-1 overflow-y-auto bg-[#f8fafc] px-5 py-5 sm:px-7 sm:py-6">
-            {results.length > 0 ? (
-              <SearchResultsList results={results} compact onResultClick={handleClose} />
+            {!index ? (
+              <p className="text-sm text-slate-600" role="status">
+                {error ? (
+                  <>
+                    Search is unavailable right now.{" "}
+                    <Link href="/contact" onClick={handleClose} className="font-semibold text-[#005EB8] hover:text-[#64A70B]">
+                      Contact our team
+                    </Link>
+                    .
+                  </>
+                ) : (
+                  "Loading search…"
+                )}
+              </p>
+            ) : results.length > 0 ? (
+              <>
+                <p className="mb-4 text-[11px] font-semibold uppercase tracking-[0.2em] text-slate-500" role="status">
+                  {trimmedQuery
+                    ? `${hits.length} ${hits.length === 1 ? "result" : "results"}${hits.length > results.length ? ` · showing top ${results.length}` : ""}`
+                    : "Popular Products & Services"}
+                </p>
+                <SearchResultsList results={results} compact onResultClick={handleClose} />
+              </>
             ) : (
-              <div className="rounded-3xl border border-slate-200 bg-white p-8 text-center">
+              <div className="rounded-3xl border border-slate-200 bg-white p-8 text-center" role="status">
                 <p className="text-lg font-semibold tracking-tight text-[#0f172a]">
-                  No close matches found
+                  No results for &ldquo;{trimmedQuery}&rdquo;
                 </p>
                 <p className="mt-2 text-sm leading-relaxed text-slate-600">
-                  Try broader terms like FRP, wall protection, hygienic cladding, Altro, or quotation.
+                  Try a product, manufacturer, project or city name, or contact our team for help.
                 </p>
+                <Link
+                  href="/contact"
+                  onClick={handleClose}
+                  className="mt-5 inline-flex items-center justify-center rounded-full bg-[#005EB8] px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-[#2B7DCE]"
+                >
+                  Contact Us
+                </Link>
               </div>
             )}
           </div>

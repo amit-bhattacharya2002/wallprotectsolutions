@@ -1,3 +1,6 @@
+import { pageMetadata } from "@/app/lib/metadata";
+import type { Metadata } from "next";
+import { product } from "@/app/data/products";
 import Link from "next/link";
 import { Header, Footer, PageHero, SitePhoto, SystemOverview, SystemProjectsList } from "@/app/components";
 import { sitePhotos } from "@/app/data/site-photos";
@@ -6,38 +9,50 @@ import { systemProjects } from "@/app/data/system-projects";
 
 const pvcProjects = systemProjects["pvc-liner"];
 
-export const metadata = {
+// Copy: reviews/products.md §12 (verbatim).
+const heroIntro =
+  "Interlocking PVC liner panels designed for industrial, agricultural, food processing and washdown environments requiring durable, moisture-resistant and easily maintained surfaces.";
+
+export const metadata: Metadata = pageMetadata("/systems/pvc-liner", {
   title: "PVC Liner Systems | FRP Installations Inc. | Wall Protection Solutions",
-  description: "Supply and installation of direct-to-stud PVC liner panel systems from Octaform, Clean 16, EZ Liner, AG-Tuf, and DelPro for industrial, agricultural, and washdown environments across BC.",
-};
+  description: heroIntro,
+});
 
 const manufacturers = [
-  { label: "Octaform — direct-to-stud PVC liner systems", href: "/wall-protection/manufacturers/octaform" },
-  { label: "Clean 16 — PVC liner panel systems", href: "/wall-protection/manufacturers/clean-16" },
-  { label: "EZ Liner — PVC liner panel systems", href: "/wall-protection/manufacturers/ez-liner" },
-  { label: "AG-Tuf — PVC liner panel systems", href: "/wall-protection/manufacturers/ag-tuf" },
-  { label: "DelPro — PVC liner panel systems", href: "/wall-protection/manufacturers/delpro" },
+  { label: "Octaform", href: "/wall-protection/manufacturers/octaform" },
+  { label: "Clean 16", href: "/wall-protection/manufacturers/clean-16" },
+  { label: "EZ Liner", href: "/wall-protection/manufacturers/ez-liner" },
+  { label: "AG-Tuf", href: "/wall-protection/manufacturers/ag-tuf" },
+  { label: "DelPro", href: "/wall-protection/manufacturers/delpro" },
 ];
 
-const applications = ["Agricultural barns and livestock facilities", "Food processing plants and packing facilities", "Commercial car washes", "Industrial utility and maintenance spaces", "Brewery and winery production areas", "Washdown and sanitation-intensive environments"];
+const applications = [
+  "Agricultural and livestock buildings",
+  "Food processing and packing",
+  "Commercial car washes",
+  "Industrial utility and maintenance spaces",
+  "Breweries and wineries",
+  "Frequent washdown environments",
+];
 
 export default function PVCLinerPage() {
   return (
     <>
       <Header />
       <main>
+        {/* TODO(photo): Prioritize Optimi and Castlerock photos; replace hero and 101–6470 201 Street photo with verified PVC liner installations. */}
         <PageHero
           visual="photo"
           backgroundPhoto={sitePhotos.systems.pvcLiner}
-          eyebrow="PVC Liner Systems"
-          title="PVC structural liner systems for industrial and agricultural environments"
-          subtitle="Direct-to-stud PVC liner panels for washdown, industrial, and food processing environments where a seamless, durable, cleanable wall surface is required."
-          quickLinksTitle="Related systems"
+          eyebrow="PVC LINER SYSTEMS"
+          title="Durable PVC wall and ceiling liner systems"
+          subtitle={heroIntro}
+          quickLinksTitle="Related Products"
           quickLinks={[
-            { label: "FRP Wall Systems", href: "/systems/frp-wall-systems" },
-            { label: "Wet Wall Systems", href: "/systems/wet-wall" },
-            { label: "Stainless Protection", href: "/systems/stainless-protection" },
-            { label: "All Systems", href: "/systems" },
+            { label: product("frp").shortName, href: product("frp").route },
+            { label: product("stainless").shortName, href: product("stainless").route },
+            { label: product("hygienic-cladding").shortName, href: product("hygienic-cladding").route },
+            { label: "Explore All Products", href: "/systems" },
           ]}
         />
 
@@ -48,7 +63,7 @@ export default function PVCLinerPage() {
             <div className="grid lg:grid-cols-2 gap-16 items-start">
               <div>
                 <span className="text-sm font-medium text-[#64A70B] tracking-wider uppercase mb-4 block">Manufacturers</span>
-                <h2 className="text-3xl font-semibold text-[#0f172a] tracking-tight mb-8">PVC liner manufacturers we work with</h2>
+                <h2 className="text-3xl font-semibold text-[#0f172a] tracking-tight mb-8">Manufacturers / product lines</h2>
                 <div className="space-y-3">
                   {manufacturers.map((m) => (
                     <Link key={m.href} href={m.href} className="flex items-start gap-3 bg-[#f8fafc] border border-gray-100 rounded-xl px-5 py-3 transition-colors hover:border-[#64A70B]">
@@ -58,6 +73,7 @@ export default function PVCLinerPage() {
                   ))}
                 </div>
                 <SystemProjectsList
+                  productId="pvc-liner"
                   systemName={pvcProjects.name}
                   projectSlugs={pvcProjects.slugs}
                   className="mt-8"

@@ -1,12 +1,17 @@
-/** Curated projects per system page — used in "See projects that used …" blocks. */
+/**
+ * Curated projects per product page (reviews/products.md §8–15). Existing records only;
+ * product scope on each is still to be verified by the owner.
+ */
 export const systemProjects = {
   "wall-protection": {
-    name: "Wall Protection Systems",
+    name: "Wall Protection Products",
     slugs: [
+      "dtes",
+      "lions-gate-hospital-angiography-upgrade",
+      "peace-arch",
       "port-moody-urgent-and-primary-care-center",
       "chilliwack-urgent-and-primary-care-center",
       "langley-urgent-and-primary-care-center",
-      "lions-gate-hospital-angiography-upgrade",
       "bc-cancer-agency-x-ray-room",
     ],
   },
@@ -21,16 +26,16 @@ export const systemProjects = {
     ],
   },
   "frp-wall-systems": {
-    name: "FRP Wall Systems",
+    name: "FRP Wall & Ceiling Panels",
     slugs: [
       "katsuya",
       "breathe-medical-manufacturing",
+      "dtes",
       "csn-pharma",
-      "101-6470-201-street",
     ],
   },
   "frl-decorative": {
-    name: "FRL / Decorative Wall Systems",
+    name: "FRL & Decorative Wall Panels",
     slugs: [
       "sd70-port-alberni-secondary-school",
       "langley-urgent-and-primary-care-center",
@@ -48,7 +53,7 @@ export const systemProjects = {
     ],
   },
   "wet-wall": {
-    name: "Wet Wall Systems",
+    name: "Solid Surface Wet Wall Systems",
     slugs: [
       "chilliwack-urgent-and-primary-care-center",
       "port-moody-urgent-and-primary-care-center",
@@ -67,7 +72,7 @@ export const systemProjects = {
     ],
   },
   "stainless-protection": {
-    name: "Stainless Protection",
+    name: "Stainless Steel Wall Protection",
     slugs: [
       "bc-hops-co-stainless-steel-paneling-kiln-room",
       "csn-pharma",

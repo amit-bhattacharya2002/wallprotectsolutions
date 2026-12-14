@@ -1,41 +1,39 @@
-import type { Project } from "@/app/data/projects";
+import type { PublicProject as Project } from "@/app/lib/project-display";
 import { getProjectGallery } from "@/app/data/galleries";
-import type { ProjectGalleryData, ProjectGalleryImage } from "@/app/data/galleries/types";
+import type { ProjectGalleryData } from "@/app/data/galleries/types";
+
+/** Descriptive alt text from the project record (gallery JSON alts are raw filenames). */
+export function projectPhotoAlt(project: Project, index: number, total: number) {
+  return `${project.title} — ${project.facilityType.toLowerCase()}, installation photo ${index + 1} of ${total}`;
+}
 
 export function projectHasMedia(project: Project): boolean {
-  if (project.image) return true;
+  if (project.photos.cover) return true;
   if (getProjectGallery(project.slug)) return true;
-  return Boolean(project.gallery && project.gallery.length > 0);
+  return project.photos.gallery.length > 0;
 }
 
 export function resolveProjectGallery(project: Project): ProjectGalleryData {
   const blobGallery = getProjectGallery(project.slug);
-  if (blobGallery) return blobGallery;
-
-  if (!projectHasMedia(project)) {
-    return {
-      cover: "",
-      images: [],
-    };
-  }
-
-  const images: ProjectGalleryImage[] =
-    project.gallery && project.gallery.length > 0
-      ? project.gallery.map((src, index) => ({
-          src,
-          alt: `${project.title} — Image ${index + 1}`,
-        }))
-      : [{ src: project.image, alt: project.title }];
+  const sources = blobGallery
+    ? blobGallery.images.map((image) => image.src)
+    : project.photos.gallery.length > 0
+      ? project.photos.gallery
+      : project.photos.cover
+        ? [project.photos.cover]
+        : [];
 
   return {
-    cover: project.image,
-    images,
+    cover: blobGallery?.cover ?? project.photos.cover,
+    images: sources.map((src, index) => ({ src, alt: projectPhotoAlt(project, index, sources.length) })),
   };
 }
 
+/** Alt text for a project's lead/cover image: the gallery's coverAlt when set, else title and facility type. */
+export function projectCoverAlt(project: Project): string {
+  return getProjectGallery(project.slug)?.coverAlt ?? `${project.title} — ${project.facilityType.toLowerCase()}`;
+}
+
 export function getProjectCoverImage(project: Project): string {
-  const galleryCover = getProjectGallery(project.slug)?.cover;
-  if (galleryCover) return galleryCover;
-  if (project.image) return project.image;
-  return "";
+  return getProjectGallery(project.slug)?.cover ?? project.photos.cover ?? "";
 }
