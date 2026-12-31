@@ -1,3 +1,4 @@
+import PreviewBadge from "@/app/components/PreviewBadge";
 import { pageMetadata } from "@/app/lib/metadata";
 import type { Metadata } from "next";
 import { products } from "@/app/data/products";
@@ -105,7 +106,7 @@ export default function ManufacturersPage() {
                     <ul className="mt-6 space-y-2.5">
                       {manufacturer.products.slice(0, 3).map((product) => (
                         <li key={product} className="text-sm leading-relaxed text-slate-600">
-                          {product}
+                          {product} {manufacturer.unconfirmedProducts?.includes(product) && <PreviewBadge />}
                         </li>
                       ))}
                     </ul>
@@ -187,7 +188,7 @@ export default function ManufacturersPage() {
                         {suppliers.map((s) => (
                           <div key={s.name} className="border-b border-slate-200 p-5 md:p-6">
                             <h4 className="font-semibold tracking-tight text-[#0f172a]">{s.name}</h4>
-                            <p className="mt-1 text-xs font-semibold uppercase tracking-[0.14em] text-slate-500">Prospective brand — pending confirmation</p>
+                            <PreviewBadge />
                           </div>
                         ))}
                         {categoryManufacturers.map((manufacturer) => {
@@ -211,7 +212,7 @@ export default function ManufacturersPage() {
                               </div>
                               <div>
                                 <p className="text-sm font-medium leading-7 text-slate-600">
-                                  {manufacturer.products.slice(0, 3).join("; ")}
+                                  {manufacturer.products.slice(0, 3).join("; ")} {manufacturer.products.slice(0, 3).some(name => manufacturer.unconfirmedProducts?.includes(name)) && <PreviewBadge />}
                                 </p>
                                 {detailHref ? (
                                   <span className="mt-3 inline-flex items-center gap-2 text-xs font-semibold text-[#64A70B] transition-all group-hover:gap-3">

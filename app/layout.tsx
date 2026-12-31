@@ -1,3 +1,5 @@
+import { FormAvailability } from "@/app/components/forms/FormAvailability";
+import { deliveryMode } from "@/app/lib/forms/server";
 import { site, address, SITE_URL } from "@/app/data/site";
 import type { Metadata } from "next";
 import { Red_Hat_Display } from "next/font/google";
@@ -184,7 +186,7 @@ export default function RootLayout({
         </a>
         <PageBreadcrumb />
         <div id="main-content">
-          {children}
+          <FormAvailability value={deliveryMode() !== "off"}>{children}</FormAvailability>
         </div>
         <BackToTopButton />
         <StickyContactBar />

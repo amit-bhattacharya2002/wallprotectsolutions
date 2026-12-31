@@ -2,7 +2,7 @@ import type { PublicProject as Project } from "@/app/lib/project-display";
 import { getProjectGallery } from "@/app/data/galleries";
 import type { ProjectGalleryData } from "@/app/data/galleries/types";
 
-/** Descriptive alt text from the project record (gallery JSON alts are raw filenames). */
+/** Fallback description for project photos without a gallery entry. */
 export function projectPhotoAlt(project: Project, index: number, total: number) {
   return `${project.title} — ${project.facilityType.toLowerCase()}, installation photo ${index + 1} of ${total}`;
 }
@@ -25,7 +25,7 @@ export function resolveProjectGallery(project: Project): ProjectGalleryData {
 
   return {
     cover: blobGallery?.cover ?? project.photos.cover,
-    images: sources.map((src, index) => ({ src, alt: projectPhotoAlt(project, index, sources.length) })),
+    images: blobGallery?.images ?? sources.map((src, index) => ({ src, alt: projectPhotoAlt(project, index, sources.length) })),
   };
 }
 

@@ -1,3 +1,4 @@
+import PreviewBadge from "@/app/components/PreviewBadge";
 import { pageMetadata } from "@/app/lib/metadata";
 import type { Metadata } from "next";
 import { product } from "@/app/data/products";
@@ -65,6 +66,7 @@ export default function FRLDecorativePage() {
       <main>
         {/* TODO(photo): Owner action — choose confirmed FRL installations and relevant decorative finishes (manufacturer-approved images where needed); verify project names and captions. */}
         <PageHero
+          awaitingConfirmation={isVisible(proposal)}
           visual="photo"
           backgroundPhoto={sitePhotos.systems.frl}
           eyebrow="FRL & DECORATIVE WALL PANELS"
@@ -93,7 +95,7 @@ export default function FRLDecorativePage() {
                     <div className="flex flex-wrap items-center gap-3 mb-4">
                       <h3 className="text-xl font-semibold text-[#0f172a]">
                         <Link href={system.href} className="transition-colors hover:text-[#64A70B]">
-                          {system.name}
+                          {system.name} {!system.confirmed && <PreviewBadge />}
                         </Link>
                       </h3>
                       <span className="px-3 py-1 bg-[#005EB8]/10 text-[#64A70B] text-xs font-medium rounded-full">{system.relationship}</span>

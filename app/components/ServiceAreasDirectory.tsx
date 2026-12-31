@@ -1,8 +1,9 @@
 "use client";
 
+import PreviewBadge from "@/app/components/PreviewBadge";
 import Link from "next/link";
 import { useMemo, useState } from "react";
-import { cities, getCitiesByRegion, type City } from "@/app/data/cities";
+import type { City } from "@/app/data/cities";
 import { regions as regionOrder } from "@/app/data/regions";
 
 function matchesQuery(city: City, query: string) {
@@ -15,11 +16,11 @@ function matchesQuery(city: City, query: string) {
     .every((term) => haystack.includes(term));
 }
 
-export default function ServiceAreasDirectory() {
+export default function ServiceAreasDirectory({ citiesByRegion }: { citiesByRegion: Record<string, City[]> }) {
   const [query, setQuery] = useState("");
   const [region, setRegion] = useState("all");
 
-  const citiesByRegion = useMemo(() => getCitiesByRegion(), []);
+  const cityCount = Object.values(citiesByRegion).reduce((sum, group) => sum + group.length, 0);
   // Regions follow the editable order in app/data/regions.ts; any unlisted region is appended.
   const regions = useMemo(() => {
     const ordered: string[] = regionOrder.filter((name) => citiesByRegion[name]?.length);
@@ -120,7 +121,7 @@ export default function ServiceAreasDirectory() {
               Clear filters
             </button>
           ) : (
-            <span>{cities.length} locations across {regions.length} regions</span>
+            <span>{cityCount} locations across {regions.length} regions</span>
           )}
         </div>
       </div>
@@ -166,7 +167,7 @@ export default function ServiceAreasDirectory() {
                     href={`/city/${city.slug}`}
                     className="group py-2 text-sm font-medium text-[#0f172a] transition-colors hover:text-[#64A70B] sm:px-4"
                   >
-                    {city.name}
+                    {city.name} {city.confirmed === false && <PreviewBadge />}
                   </Link>
                 ))}
               </div>

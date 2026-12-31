@@ -1,0 +1,71 @@
+# December 22 fixes for Amit’s review
+
+The changes are local and uncommitted. The default build excludes the unconfirmed content checked below. The preview build keeps it available for Beau. No Vercel settings were changed.
+
+## Changes by audit item
+
+| Beau # / audit item | What changed | Files within the repository | Status |
+|---|---|---|---|
+| 01 · Healthcare | The GC cell is empty for the unknown contractor. The packages and review badge remain visible in preview. Williams Lake is labelled separately. Lily’s five unchanged building metrics are gated on both pages. The public summaries no longer repeat the unconfirmed figures. | `app/data/{facilities,project-audit,projects}.ts`, `app/healthcare/page.tsx`, `app/projects/[slug]/page.tsx` | Partly done — clinical photos and facts need Beau |
+| 02 · Value engineering | Changed the shared title to “Value engineering without compromising design intent”. Metadata, cards and search consume that record. Draft covers alternatives, utilization, labour, accessories, procurement and lifecycle. | `app/data/resources.ts`, `docs/website-review/article-drafts/value-engineering-wall-protection-scopes.md` | Done — title and draft |
+| 03 · Corridor protection | Draft includes the four-column selection table, all requested product types, contact height, backing, and questions for photos and technical examples. | `docs/website-review/article-drafts/crash-rails-corner-guards-corridor-protection.md` | Done — draft for review |
+| 04 · Transitions | Draft covers floors, openings, casework, corners, ceilings, partial height, movement, trim, sealant, thickness and adjacent trades. Illustration requests identify the details needed. | `docs/website-review/article-drafts/wall-protection-transitions-adjacent-finishes.md` | Done — draft for review |
+| 05 · Legacy FRP page | Exact-path 308 and a minimal route-level redirect. Removed sitemap entry. Search already omitted this route. No other application links to the bare page needed changing. | `next.config.ts`, `app/wall-protection/page.tsx`, `app/sitemap.ts` | Done |
+| 06 · Public drafting text | Replaced the Tegulis and True North instructions with buyer-facing descriptions and project qualifiers. Added a shared “Preview — awaiting confirmation” badge across affected pages, directories, stats and project details. | `app/systems/hygienic-wall-cladding/page.tsx`, `app/components/PreviewBadge.tsx`, healthcare, manufacturer, city, FAQ, contact, about and system components | Done |
+| 07 · AG-TUF | Uses the requested Palram product URL. | `app/data/manufacturers.ts` | Done |
+| 08 · Ricochet | Removed the unverified technical-data link and retained the product description. | `app/wall-protection/manufacturers/inpro/page.tsx` | Partly done — replacement PDF needed |
+| 09 · Washroom suppliers | Preview shows ASI and Frost with the common badge. The default excludes the names from supplier displays and removes the redundant associations from shared client product data. | `app/data/{manufacturers,products}.ts`, `app/manufacturers/page.tsx`, `app/systems/washroom-accessories-partitions/page.tsx` | Done — relationships await approval |
+| 10 · Gallery descriptions | Replaced 897 filename-style alt values across 49 gallery JSON files with numbered project-photo descriptions. Kept the one descriptive gallery caption and the existing cover descriptions. Gallery rendering uses the stored descriptions. Breathe remains at 53 images and CSN at 36, both Industrial & Agricultural. | `app/data/galleries/*.json`, `app/lib/project-gallery.ts` | Done |
+| 11 · Manufacturer scope | The Altro page now explicitly says Puraguard is trim-finished PVC and “It is not weldable.” C/S and Inpro combination-rail claims await confirmation. | `app/data/manufacturers.ts` | Partly done |
+| 12 · Search and browser data | Server components supply visible FAQ and city records. Contact/branding constants used in client components are separate from approval-controlled site records. Footer and office information render on the server. Default Marlite search output contains only its approved line. | `app/faq/{page,FaqContent}.tsx`, `app/city/page.tsx`, `app/components/{ServiceAreasDirectory,Footer,Header,StickyContactBar}.tsx`, `app/data/{site,site-public,manufacturers}.ts` | Done |
+| 13 · Project status | Kept the internal completion fallback for city matching and filters. Detail pages show a year when present. When year is absent, a defaulted status appears only in preview with a badge. | `app/data/projects.ts`, `app/projects/[slug]/page.tsx` | Partly done — source facts need Beau |
+| 14 · Service areas | Preview retains all 68 city routes. The default includes 53. Unconfirmed city pages and directory entries carry a badge. Local project links still derive from completed projects with a matching city. | `app/city/{page,[slug]/page}.tsx`, `app/components/{ServiceAreasDirectory,PageHero}.tsx` | Partly done — 15 locations and local references need Beau |
+| 15 · Forms and privacy | Added Resend with routed recipients, submitter reply-to, reference, readable text, escaped HTML and actual attachments. Off is the default. The initial notice gives phone and email. Mock saves, ignored submissions, provider acceptance and errors have distinct UI responses. Privacy copy addresses applications, résumés, files and email delivery. Removed unsupported analytics and retention statements. | `app/lib/forms/server.ts`, `app/api/forms/[form]/route.ts`, `app/components/forms/{SmartForm,FormAvailability}.tsx`, `app/layout.tsx`, `app/privacy-policy/page.tsx`, `.env.example`, `.gitignore`, package manifest and lockfile | Done locally — live receipt requires configuration |
+| 16 · Launch settings | Verified both visibility modes. The exact staging-host noindex rule and production canonical domain remain in place. | `next.config.ts`, `app/lib/visibility.ts`, `app/data/site-public.ts` | Done locally |
+| 17 · Division 10 wordmark | Added “+ Division 10 Specialties” to the responsive header, mobile menu and footer. A single `site.divisionLine` controls all three. At narrow widths the header uses smaller gaps and side padding. | `app/data/site-public.ts`, `app/components/{Header,Footer}.tsx` | Done |
+
+## Decisions
+
+- Chose `/systems/frp-wall-systems` because the retired page described FRP panels, availability, cleaning and installation. Kept the original route file as a redirect so its old claims cannot appear in generated HTML. The manufacturer subtree retains its own routes.
+- Kept all three live article bodies intact. The new technical material is confined to review Markdown. Questions in brackets identify evidence or owner input still required.
+- Kept stats in preview and removed duplicate metrics from general-purpose prose that also feeds public cards and search. Retained all project and gallery URLs and image order. No photos, supplier approvals or combination-rail claims were added.
+- Used provider acceptance as the email success condition. It is distinct from mailbox receipt. Mock stores fields and attachment metadata locally. Tests used synthetic addresses and a stubbed transport. Credentials and a real mailbox were unavailable.
+- The indexed official Inpro specification URL redirected to a general HTML downloads page. The PDF button on Inpro’s current Ricochet Passage page returned a Salesforce HTML handoff. Neither HEAD check established a direct PDF response, so the link was removed under the requested fallback. [Inpro’s product page](https://www.inprocorp.com/products/ipc-ricochet-passage)
+- Installing Resend caused npm to replace the workspace’s ignored dependency symlink. Restored the original symlink path to the updated dependency tree and preserved the prior tree locally at `.local-deps.nosync/node_modules-before-resend`. npm reported 20 dependency audit findings for the installed tree. No dependency-wide remediation was attempted.
+
+### Projects affected by status display
+
+All 47 records currently rely on the internal default. The 34 with a year continue to show that year. These 13 previously displayed a defaulted “Status Complete” in place of a year. Their public status row is now omitted, and their preview status row is labelled.
+
+`101-6470-201-street`, `breathe-medical-manufacturing`, `chilliwack-urgent-and-primary-care-center`, `csn-pharma`, `dtes`, `katsuya`, `langley-urgent-and-primary-care-center`, `lions-gate-hospital-angiography-upgrade`, `port-moody-urgent-and-primary-care-center`, `sd70-port-alberni-secondary-school`, `surrey-newton-urgent-and-primary-care-centre`, `vgh-endoscopy`, `peace-arch`.
+
+## Verification
+
+| Check | Result |
+|---|---|
+| `NEXT_PUBLIC_SHOW_UNCONFIRMED=false npm run build` | Passed TypeScript and generated 170/170 static outputs. A case-insensitive scan of all 164 generated HTML files found zero hits for the eight requested strings. Lily’s area and internal confirmation-note field were also absent. |
+| `grep -rl 'confirmed:!1\|needsConfirmation' .next/static` and binary-safe static asset scan | Zero matches in the default build. Also checked for Induro, Symmetrix, Artizan, BCWCA and the unconfirmed office address. Default search JSON excluded all three Marlite product lines and confirmation markers. |
+| `NEXT_PUBLIC_SHOW_UNCONFIRMED=true npm run build` | Passed TypeScript and generated 185/185 static outputs. Scanned 179 generated HTML files for the seven prohibited editing/legacy strings with zero hits. Found rendered badges on healthcare, manufacturers, washroom, Lily’s project, cities and FAQ. Confirmed the empty GC cell, badge in its packages cell, both suppliers, the Lily’s area and the preview-only Status row. |
+| Parsed `.next/server/app/{sitemap.xml,search-index.json}.body` | Bare route absent in both modes. Default sitemap contains 162 paths including 53 cities. Preview contains 177 including 68 cities. Both search outputs have 203 documents. Preview retains Marlite’s unapproved lines. |
+| HTTP requests to `next start` on loopback | `/wall-protection` returned 308 with `Location: /systems/frp-wall-systems`. Target and `/wall-protection/manufacturers/inpro` returned 200. Homepage host-header checks returned noindex for staging and no page-wide noindex for the production hostname. |
+| Headless Chrome on the local contact page | An initial hydration check caught a React context error. Corrected the provider and retested. Verified all three wordmark strings, opened the mobile menu at 375 px, and measured the final header row at approximately 72 px at 320, 62 px at 375 and 68 px at 1280. No brand overflow or overlap with the menu button. The off-mode notice appeared before the fields. |
+| `node --require tsx/cjs` delivery and route checks using synthetic FormData | Off returned 503. Mock saved metadata without attachment bytes. Stubbed Resend received the intended recipient, reply-to, intake reference, escaped HTML and correctly encoded attachment bytes. Accepted submissions returned success, repeated requests returned the same reference, provider rejection returned 502 and honeypot requests received an ignored receipt. No email was sent externally. |
+| `node scripts/content-guard.mjs` | Passed in both builds with “0 content errors”. Advisory matches remained for seamless, waterproof, structural, healthcare knowledge centre and supply-and-install contractor. |
+| `git diff --check`, gallery diff and resource title inspection | Whitespace check passed. All 897 gallery replacements changed only alt fields. Confirmed the new title in the generated article, resource directory and search JSON. The only published resource-data diff is the title. |
+| `curl -sSIL` on official Inpro destinations | Indexed PDF path redirected to `/specs-downloads/` (200 HTML). Inpro’s current specification button returned 200 HTML. No direct PDF was verified. |
+
+## Needs Beau
+
+1. Which approved installation photos should illustrate UPCC and Hospital Experience? Provide project names, captions and publication permission. Who contracted Chilliwack phase 2 and Seymour Clinic, and what is the contract status of Williams Lake PCN?
+2. Can we publish Lily’s five building figures, installed scope and completion status? Which source verifies each of the 20+, 15+ and 90%+ healthcare figures?
+3. Which ASI, Frost and Marlite offerings can be named? Which C/S and Inpro combination rails belong in the manufacturer lists? Which preview-only staff, address, membership, facilities, FAQ answers and product descriptions can be approved?
+4. For the projects listed above, what verified year or status should appear? Review the prior audit’s three missing municipalities and 38 field-confirmation records. Which of the 15 preview-only cities can be published, and which cleared local projects can the template-only pages reference?
+5. Review the three article drafts. Supply a usable value-engineering example, approved corridor selection and backing guidance, photos, and approved transition details/illustrations. Identify anything specific to one product or project.
+6. Who receives estimating, sales, support, careers and fallback messages? What are the retention/deletion practices for email, attachments and applications? Who handles privacy requests?
+
+## Needs Amit
+
+1. Review the local changes and the three drafts before committing. Keep `NEXT_PUBLIC_SHOW_UNCONFIRMED=true` in staging. Set it to `false` or omit it for launch and rebuild. Match the built form availability to the server’s configured delivery mode.
+2. Leave `FORM_DELIVERY=off` until the inboxes are approved. For real delivery, verify the sending domain with Resend and configure `FORM_DELIVERY=resend`, `RESEND_API_KEY`, `FORM_FROM`, and `FORM_TO_DEFAULT` or all required group routes. Optional overrides are `FORM_TO_ESTIMATING`, `FORM_TO_SALES`, `FORM_TO_SUPPORT` and `FORM_TO_CAREERS`. `FORM_MOCK_DIR` applies only to mock. Use an authorized test submission to verify inbox receipt, reply-to and attachments before launch.
+3. Obtain a stable official Ricochet specification download and verify a final HTTP 200 PDF before reinstating the link.
+4. Review the npm audit findings already surfaced by the installation and the existing deployment-to-commit mapping from the December 30 audit as separate launch checks.

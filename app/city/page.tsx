@@ -1,3 +1,4 @@
+import { getCitiesByRegion } from "@/app/data/cities";
 import { pageMetadata } from "@/app/lib/metadata";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -90,7 +91,7 @@ export default function ServiceAreasPage() {
                 className="shadow-[0_22px_60px_-36px_rgba(15,23,42,0.28)]"
               />
             </div>
-            <ServiceAreasDirectory />
+            <ServiceAreasDirectory citiesByRegion={getCitiesByRegion()} />
           </div>
         </section>
 

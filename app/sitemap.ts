@@ -11,7 +11,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const paths = [
     "/", "/about", "/careers", "/city", "/contact", "/faq", "/healthcare", "/industries",
     "/manufacturers", "/pre-construction", "/privacy-policy", "/projects", "/quote",
-    "/resources", "/services", "/systems", "/wall-protection", "/why-wall-protection",
+    "/resources", "/services", "/systems", "/why-wall-protection",
     ...services.map(s => s.href),
     ...products.map(p => p.route),
     ...manufacturersWithPages.map(m => `/wall-protection/manufacturers/${m.slug}`),

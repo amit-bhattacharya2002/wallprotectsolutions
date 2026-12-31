@@ -231,6 +231,7 @@ export interface Project {
   /** One of app/data/regions.ts, or empty when unknown. */
   region: string;
   status: ProjectStatus;
+  statusExplicit: boolean;
   year?: string;
   gc?: string;
   productCategories: ProductId[];
@@ -285,13 +286,14 @@ function toProject(source: SourceProject): Project {
     city,
     region,
     status: audit.status ?? "complete",
+    statusExplicit: audit.status !== undefined,
     year: audit.hideYear ? undefined : source.details.year,
     gc: audit.gc,
     productCategories: audit.products,
     manufacturerDetails: audit.manufacturerDetails,
     finish,
     areas: audit.areas ?? source.details.rooms?.map(titleCase),
-    metrics: audit.metrics,
+    metrics: audit.metrics && isVisible(audit.metrics) ? audit.metrics.items : undefined,
     featured: (featuredProjectSlugs as readonly string[]).includes(source.slug),
     signature: source.signature,
     photos: { cover: source.image, gallery: source.gallery ?? [] },

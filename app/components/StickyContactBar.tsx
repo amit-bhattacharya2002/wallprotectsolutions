@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { site } from "@/app/data/site";
+import { site } from "@/app/data/site-public";
 
 /** Page-specific primary action (careers.md §5: Apply Now replaces Get a Quote on /careers). */
 const primaryAction = (pathname: string) =>

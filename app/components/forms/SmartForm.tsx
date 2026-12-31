@@ -16,9 +16,10 @@ import {
   type FormId,
   type Values,
 } from "@/app/lib/forms/definitions";
-import { site } from "@/app/data/site";
+import { useFormAvailability } from "./FormAvailability";
+import { site } from "@/app/data/site-public";
 
-type Status = "idle" | "submitting" | "success" | "inactive" | "error";
+type Status = "idle" | "submitting" | "success" | "mock" | "ignored" | "inactive" | "error";
 
 export interface SmartFormProps {
   formId: FormId;
@@ -50,6 +51,7 @@ export default function SmartForm({ formId, positionTitles = [], prefill, slot, 
   const [values, setValues] = useState<Values>({});
   const [files, setFiles] = useState<Record<string, File[]>>({});
   const [errors, setErrors] = useState<Record<string, string>>({});
+  const active = useFormAvailability();
   const [status, setStatus] = useState<Status>("idle");
   const [message, setMessage] = useState("");
   const [intakeId, setIntakeId] = useState("");
@@ -115,7 +117,7 @@ export default function SmartForm({ formId, positionTitles = [], prefill, slot, 
       if (Array.isArray(v)) v.forEach((item) => body.append(field.name, item));
       else if (v) body.append(field.name, v);
     }
-    body.append("website", "");
+    body.append("website", String(new FormData(event.currentTarget).get("website") ?? ""));
     body.append("_startedAt", String(startedAt.current));
     body.append("_submissionKey", submissionKey.current);
 
@@ -124,6 +126,7 @@ export default function SmartForm({ formId, positionTitles = [], prefill, slot, 
     try {
       const response = await fetch(`/api/forms/${formId}`, { method: "POST", body });
       const result = (await response.json().catch(() => ({}))) as {
+        receipt?: "resend" | "mock" | "ignored";
         ok?: boolean;
         intakeId?: string;
         error?: string;
@@ -132,7 +135,7 @@ export default function SmartForm({ formId, positionTitles = [], prefill, slot, 
       };
       if (response.ok && result.ok) {
         setIntakeId(result.intakeId ?? "");
-        setStatus("success");
+        setStatus(result.receipt === "resend" ? "success" : result.receipt === "mock" ? "mock" : "ignored");
       } else if (result.code === "delivery-inactive") {
         setStatus("inactive");
       } else {
@@ -147,10 +150,16 @@ export default function SmartForm({ formId, positionTitles = [], prefill, slot, 
     requestAnimationFrame(() => resultRef.current?.focus());
   };
 
+  if (status === "mock" || status === "ignored") {
+    return <div ref={resultRef} tabIndex={-1} role="status">
+      {status === "mock" ? `Test submission saved locally. Reference: ${intakeId}. No email was sent.` : "Submission could not be processed. Please contact us directly."}
+    </div>;
+  }
+
   if (status === "success") {
     return (
       <div ref={resultRef} tabIndex={-1} role="status" className="border-l-4 border-[#64A70B] bg-[#f4f9ec] p-6 outline-none">
-        <h3 className="text-lg font-semibold text-[#0f172a]">Thank you. We have received your submission.</h3>
+        <h3 className="text-lg font-semibold text-[#0f172a]">Thank you. Your submission was sent to our team.</h3>
         {intakeId ? (
           <p className="mt-2 text-sm text-slate-700">
             Your reference number is <strong>{intakeId}</strong>.
@@ -330,6 +339,16 @@ export default function SmartForm({ formId, positionTitles = [], prefill, slot, 
 
   return (
     <form noValidate onSubmit={onSubmit} aria-describedby={`${idPrefix}-required-note`}>
+      {!active || status === "inactive" ? (
+        <div ref={resultRef} tabIndex={-1} role="status" className="mt-6 border-l-4 border-[#005EB8] bg-[#eef5fc] p-4 text-sm text-slate-700 outline-none">
+          <p className="font-semibold text-[#0f172a]">Online submissions aren’t active yet.</p>
+          <p className="mt-1">
+            Please call{" "}
+            <a href={`tel:${site.phone}`} className="font-semibold text-[#005EB8] underline underline-offset-2">{site.phone}</a> or email{" "}
+            <a href={`mailto:${site.email}`} className="font-semibold text-[#005EB8] underline underline-offset-2">{site.email}</a>.
+          </p>
+        </div>
+      ) : null}
       <p id={`${idPrefix}-required-note`} className="mb-5 text-xs text-slate-500">Fields marked * are required.</p>
 
       {status === "error" && message ? (
@@ -355,21 +374,12 @@ export default function SmartForm({ formId, positionTitles = [], prefill, slot, 
 
       <div className="grid gap-5 md:grid-cols-2">{definition.fields.map(renderField)}</div>
 
-      {status === "inactive" ? (
-        <div ref={resultRef} tabIndex={-1} role="status" className="mt-6 border-l-4 border-[#005EB8] bg-[#eef5fc] p-4 text-sm text-slate-700 outline-none">
-          <p className="font-semibold text-[#0f172a]">Online submissions are not active yet.</p>
-          <p className="mt-1">
-            Your entries are still on this page. Please call{" "}
-            <a href={`tel:${site.phone}`} className="font-semibold text-[#005EB8] underline underline-offset-2">{site.phone}</a> or email{" "}
-            <a href={`mailto:${site.email}`} className="font-semibold text-[#005EB8] underline underline-offset-2">{site.email}</a>.
-          </p>
-        </div>
-      ) : null}
+
 
       <div className="mt-6 flex flex-col gap-4 border-t border-slate-200 pt-6 sm:flex-row sm:items-center sm:justify-end">
         <button
           type="submit"
-          disabled={status === "submitting"}
+          disabled={!active || status === "inactive" || status === "submitting"}
           className="inline-flex items-center justify-center gap-3 bg-[#005EB8] px-8 py-4 font-semibold text-white transition-colors hover:bg-[#004A91] disabled:cursor-wait disabled:opacity-70"
         >
           {status === "submitting" ? "Sending…" : definition.submitLabel}

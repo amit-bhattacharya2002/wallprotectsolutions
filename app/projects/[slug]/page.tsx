@@ -1,3 +1,5 @@
+import { SHOW_UNCONFIRMED } from "@/app/lib/visibility";
+import PreviewBadge from "@/app/components/PreviewBadge";
 import { pageMetadata } from "@/app/lib/metadata";
 import { notFound } from "next/navigation";
 import Link from "next/link";
@@ -73,7 +75,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
   const statusLabel = { complete: "Complete", "in-progress": "In progress", awarded: "Awarded" }[project.status];
   const details: { label: string; value: string }[] = [
     { label: "Location", value: projectLocation(project) },
-    { label: project.year ? "Year" : "Status", value: project.year ?? statusLabel },
+    ...(project.year ? [{ label: "Year", value: project.year }] : project.statusExplicit || SHOW_UNCONFIRMED ? [{ label: "Status", value: statusLabel }] : []),
     { label: project.industries.length > 1 ? "Industries" : "Industry", value: project.industries.map((id) => getIndustry(id).name).join(" · ") },
     { label: "Facility type", value: project.facilityType },
     ...(project.gc ? [{ label: "General contractor", value: project.gc }] : []),
@@ -130,7 +132,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
                   </p>
                   {project.metrics?.length ? (
                     <div className="mb-8">
-                      <h3 className="mb-4 text-xs font-semibold uppercase tracking-[0.18em] text-[#64A70B]">Project metrics</h3>
+                      <h3 className="mb-4 text-xs font-semibold uppercase tracking-[0.18em] text-[#64A70B]">Project metrics <PreviewBadge /></h3>
                       <dl className="flex flex-wrap gap-px overflow-hidden border border-slate-200 bg-slate-200">
                         {project.metrics.map((metric) => (
                           <div key={metric.label} className="min-w-0 grow basis-full bg-white p-4 sm:basis-[calc(50%_-_1px)] lg:basis-[calc(33.333%_-_1px)]">
@@ -154,7 +156,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
                     {details.map((detail) => (
                       <div key={detail.label}>
                         <dt className="mb-1 text-xs uppercase tracking-wider text-gray-600">{detail.label}</dt>
-                        <dd className="font-medium text-[#0f172a]">{detail.value}</dd>
+                        <dd className="font-medium text-[#0f172a]">{detail.value} {detail.label === "Status" && !project.statusExplicit && <PreviewBadge />}</dd>
                       </div>
                     ))}
                     <div>

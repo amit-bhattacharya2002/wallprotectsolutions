@@ -1,5 +1,6 @@
 "use client";
 
+import PreviewBadge from "@/app/components/PreviewBadge";
 import Image from "next/image";
 import Link from "next/link";
 import ProjectsBackLink from "./ProjectsBackLink";
@@ -24,6 +25,7 @@ interface BackLink {
 interface PageHeroProps {
   title: string;
   subtitle?: string;
+  awaitingConfirmation?: boolean;
   /**
    * Small accent label rendered above the title, e.g. "Healthcare" or
    * "Hygienic Cladding". Shows in mint (`#9BCB4A`) caps.
@@ -82,6 +84,7 @@ function resolveBackgroundPhoto(photo?: SitePhotoMeta | string) {
 export default function PageHero({
   title,
   subtitle,
+  awaitingConfirmation,
   eyebrow,
   badge,
   backLink,
@@ -243,7 +246,7 @@ export default function PageHero({
                   subtitleClassName ?? "text-lg"
                 }`}
               >
-                {subtitle}
+                {subtitle} {awaitingConfirmation && <PreviewBadge />}
               </p>
             )}
 

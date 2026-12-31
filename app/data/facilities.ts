@@ -105,7 +105,7 @@ const primaryCareRecords: PrimaryCareRow[] = [
   { gc: "Chandos", confirmed: true, packages: [{ name: "Cranbrook" }, { name: "Vancouver Southeast UPCCs" }] },
   { gc: "True", confirmed: true, packages: [{ name: "Kamloops UPCC" }] },
   { gc: "SAWW", confirmed: true, needsConfirmation: "Confirm contract status and GC for Williams Lake PCN.", packages: [{ name: "Vernon UPCC" }, { name: "Williams Lake PCN", confirmed: false }] },
-  { gc: "Confirm contractor", confirmed: false, needsConfirmation: "GC not yet confirmed.", packages: [{ name: "Chilliwack UPCC phase 2" }, { name: "Seymour Clinic" }] },
+  { gc: "", confirmed: false, needsConfirmation: "GC not yet confirmed.", packages: [{ name: "Chilliwack UPCC phase 2" }, { name: "Seymour Clinic" }] },
 ];
 
 export const primaryCarePortfolio = primaryCareRecords

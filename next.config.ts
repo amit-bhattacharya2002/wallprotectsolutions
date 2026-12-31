@@ -61,6 +61,7 @@ const nextConfig: NextConfig = {
    */
   async redirects() {
     return [
+      { source: "/wall-protection", destination: "/systems/frp-wall-systems", permanent: true },
       // December 2026 route consolidation
       { source: "/schedule-on-site-measurement", destination: "/contact", permanent: true },
       { source: "/frp-benefits", destination: "/why-wall-protection", permanent: true },

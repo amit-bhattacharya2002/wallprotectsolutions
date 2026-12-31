@@ -1,3 +1,4 @@
+import PreviewBadge from "@/app/components/PreviewBadge";
 import { pageMetadata } from "@/app/lib/metadata";
 import type { Metadata } from "next";
 import { product, type ProductId } from "@/app/data/products";
@@ -34,13 +35,13 @@ const lilysDetails = [
   { label: "Scope", value: "Comprehensive architectural wall protection" },
 ];
 
-const lilysBuilding = [
+const lilysBuilding = { confirmed: false, metrics: [
   { label: "Floors", value: "2" },
   { label: "Facility area (not installed area)", value: "Approximately 50,000 sq. ft." },
   { label: "Rooms", value: "100+" },
   { label: "Washrooms", value: "Approximately 20–30" },
   { label: "Corridors", value: "Approximately 1,000–1,500 linear ft." },
-];
+] };
 
 const healthcareProducts: { id: ProductId; name: string; detail: string; confirmed: boolean }[] = [
   { id: "wall-protection", name: "Wall Protection Products", detail: "Acrovyn, Inpro and Ricochet. Decorative wall protection, crash rails, handrails, corner guards and door protection.", confirmed: true },
@@ -122,10 +123,10 @@ export default function HealthcarePage() {
                   Lily’s Community Health Centre / VCH DTES — Vancouver
                 </h2>
                 <p className="text-lg text-gray-600 leading-relaxed font-normal mb-6">
-                  Lily’s Community Health Centre is a two-storey, approximately 50,000 sq. ft. healthcare facility serving Vancouver’s Downtown Eastside community. Our comprehensive architectural wall protection package extended throughout the facility, encompassing more than 100 rooms of varying functions, numerous washrooms and extensive corridor protection. The installation combined decorative finishes, impact protection and hygienic wall cladding.
+                  Lily’s Community Health Centre serves Vancouver’s Downtown Eastside community. Our architectural wall protection package extended throughout the facility. The installation combined decorative finishes, impact protection and hygienic wall cladding.
                 </p>
                 {isVisible(lilysScope) && (
-                  <p className="text-gray-600 leading-relaxed font-normal mb-8">{lilysScope.text}</p>
+                  <p className="text-gray-600 leading-relaxed font-normal mb-8">{lilysScope.text} <PreviewBadge /></p>
                 )}
                 <div className="flex flex-col sm:flex-row gap-4">
                   <Link
@@ -154,15 +155,17 @@ export default function HealthcarePage() {
                     </div>
                   ))}
                 </dl>
-                <div className="mt-8 text-xs text-gray-500 uppercase tracking-widest mb-4">Building Statistics</div>
+                {isVisible(lilysBuilding) && <>
+                <div className="mt-8 text-xs text-gray-500 uppercase tracking-widest mb-4">Building Statistics <PreviewBadge /></div>
                 <dl className="grid gap-4 sm:grid-cols-2">
-                  {lilysBuilding.map((item) => (
+                  {lilysBuilding.metrics.map((item) => (
                     <div key={item.label}>
                       <dt className="text-xs text-gray-500">{item.label}</dt>
                       <dd className="text-[#0f172a] font-semibold text-sm">{item.value}</dd>
                     </div>
                   ))}
                 </dl>
+                </>}
               </div>
             </div>
           </div>
@@ -177,7 +180,7 @@ export default function HealthcarePage() {
                   URGENT &amp; PRIMARY CARE PORTFOLIO
                 </span>
                 <h2 className="text-3xl md:text-4xl font-semibold text-[#0f172a] tracking-tight mb-6">
-                  {primaryCare ? `${primaryCare.display} ` : ""}Urgent &amp; Primary Care Projects Across BC
+                  {primaryCare ? `${primaryCare.display} ` : ""}Urgent &amp; Primary Care Projects Across BC {primaryCare && <PreviewBadge />}
                 </h2>
                 <p className="text-gray-600 leading-relaxed font-normal">
                   Our extensive experience in urgent and primary care facilities spans British Columbia, delivering architectural wall protection, hygienic cladding and specialty products in collaboration with multiple general contractors.
@@ -199,6 +202,7 @@ export default function HealthcarePage() {
                     <tr key={row.gc} className="border-b border-slate-200 align-top">
                       <th scope="row" className="py-4 pr-6 font-medium text-[#0f172a]">{row.gc}</th>
                       <td className="py-4 text-slate-600">
+                        {row.confirmed === false && <PreviewBadge />}{" "}
                         {row.packages.map((pkg, i) => (
                           <span key={pkg.name}>
                             {i > 0 ? ", " : ""}
@@ -206,7 +210,7 @@ export default function HealthcarePage() {
                               <Link href={`/projects/${pkg.projectSlug}`} className="font-medium text-[#005EB8] hover:underline">{pkg.name}</Link>
                             ) : (
                               pkg.name
-                            )}
+                            )} {pkg.confirmed === false && <PreviewBadge />}
                           </span>
                         ))}
                       </td>
@@ -250,7 +254,7 @@ export default function HealthcarePage() {
                   {f.projectSlug ? (
                     <Link href={`/projects/${f.projectSlug}`} className="hover:text-white hover:underline">{f.name}</Link>
                   ) : (
-                    <span>{f.name}</span>
+                    <span>{f.name} {!f.confirmed && <PreviewBadge />}</span>
                   )}
                 </li>
               ))}
@@ -280,7 +284,7 @@ export default function HealthcarePage() {
                   className="group flex flex-col p-6 border border-gray-200 rounded-xl hover:border-[#64A70B] transition-colors"
                 >
                   <h3 className="text-lg font-semibold text-[#0f172a] mb-3 group-hover:text-[#64A70B] transition-colors">
-                    {item.name}
+                    {item.name} {!item.confirmed && <PreviewBadge />}
                   </h3>
                   <p className="text-gray-600 text-sm leading-relaxed font-normal mb-4">{item.detail}</p>
                   <div className="mt-auto flex items-center gap-2 text-[#64A70B] text-sm font-medium">

@@ -1,3 +1,4 @@
+import PreviewBadge from "@/app/components/PreviewBadge";
 import { pageMetadata } from "@/app/lib/metadata";
 import { product } from "@/app/data/products";
 import Image from "next/image";
@@ -147,7 +148,7 @@ export default async function ManufacturerDetailPage({ params }: { params: Promi
                     <div className="text-xs font-semibold uppercase tracking-[0.16em] text-slate-400">
                       {String(index + 1).padStart(2, "0")}
                     </div>
-                    <p className="text-sm font-semibold leading-7 text-slate-700">{product}</p>
+                    <p className="text-sm font-semibold leading-7 text-slate-700">{product} {manufacturer.unconfirmedProducts?.includes(product) && <PreviewBadge />}</p>
                   </div>
                 ))}
               </div>

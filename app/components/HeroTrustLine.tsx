@@ -1,3 +1,4 @@
+import PreviewBadge from "@/app/components/PreviewBadge";
 import { getStats } from "@/app/data/stats";
 import BondingShield from "./BondingShield";
 import Link from "next/link";
@@ -47,7 +48,7 @@ export default function HeroTrustLine() {
                 ) : (
                   <strong className="block text-4xl font-semibold tracking-tight text-[#10233F]">{stat.display}</strong>
                 )}
-                <span className="mt-2 block text-sm text-slate-600">{stat.label || stat.display}</span>
+                <span className="mt-2 block text-sm text-slate-600">{stat.label || stat.display} {!stat.confirmed && <PreviewBadge />}</span>
               </div>
             ))}
           </div>

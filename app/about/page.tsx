@@ -1,10 +1,11 @@
+import PreviewBadge from "@/app/components/PreviewBadge";
 import { pageMetadata } from "@/app/lib/metadata";
 import type { Metadata } from "next";
 import { PageHero, Footer, Header, VrcaBadge, ProcoreBadge, AboutStory, AboutPhilosophy } from "@/app/components";
 import Credentials from "@/app/components/Credentials";
 import Link from "next/link";
 import { sitePhotos } from "@/app/data/site-photos";
-import { site } from "@/app/data/site";
+import { badges, site } from "@/app/data/site";
 import { getStats } from "@/app/data/stats";
 import { isVisible } from "@/app/lib/visibility";
 import {
@@ -141,7 +142,7 @@ export default function AboutPage() {
               {differentiators.map((item, index) => (
                 <div key={item.title} className="border border-gray-200 p-6 transition-colors hover:border-[#64A70B] lg:p-7">
                   <div className="text-sm text-[#64A70B] font-medium mb-4">0{index + 1}</div>
-                  <h3 className="text-xl font-semibold text-[#0f172a] mb-3">{item.title}</h3>
+                  <h3 className="text-xl font-semibold text-[#0f172a] mb-3">{item.title} {!item.confirmed && <PreviewBadge />}</h3>
                   <p className="text-gray-600 font-normal leading-relaxed">{item.description}</p>
                 </div>
               ))}
@@ -174,7 +175,7 @@ export default function AboutPage() {
                     <ul className="flex flex-wrap gap-2.5">
                       {items.map((f) => (
                         <li key={f.name} className="rounded-full border border-gray-200 bg-[#f8fafc] px-4 py-2 text-sm font-medium text-gray-700">
-                          {f.name}
+                          {f.name} {!f.confirmed && <PreviewBadge />}
                         </li>
                       ))}
                     </ul>
@@ -200,7 +201,7 @@ export default function AboutPage() {
                   <h3 className="mb-4 text-lg font-semibold text-[#0f172a]">Additional healthcare experience</h3>
                   <ul className="space-y-2.5">
                     {primaryCare && (
-                      <li className="flex items-start gap-2 text-sm text-gray-600"><Check />{primaryCare.display} UPCC &amp; Primary Care Network projects, including those in progress.</li>
+                      <li className="flex items-start gap-2 text-sm text-gray-600"><Check />{primaryCare.display} UPCC &amp; Primary Care Network projects, including those in progress. <PreviewBadge /></li>
                     )}
                     {additionalHealthcareExperience.map((item) => (
                       <li key={item} className="flex items-start gap-2 text-sm text-gray-600"><Check />{item}</li>
@@ -237,12 +238,12 @@ export default function AboutPage() {
                 </h2>
                 <p className="font-normal leading-relaxed text-gray-600">
                   FRP Installations Inc. is a member of the Vancouver Regional Construction Association (VRCA)
-                  {site.badges.some((b) => b.name === "BCWCA") ? " and the BC Wall & Ceiling Association (BCWCA)" : ""}
+                  {badges.some((b) => b.name === "BCWCA") ? <> and the BC Wall &amp; Ceiling Association (BCWCA) <PreviewBadge /></> : null}
                   {" "}and part of the Procore Construction Network.
                 </p>
                 <ul className="mt-5 flex flex-wrap gap-2">
                   {["WorkSafeBC registered", "Bonding Facility Established"]
-                    .filter((name) => site.badges.some((b) => b.name === name))
+                    .filter((name) => badges.some((b) => b.name === name))
                     .map((name) => (
                       <li key={name} className="rounded-full border border-gray-200 px-3 py-1.5 text-xs font-medium text-gray-700">{name}</li>
                     ))}

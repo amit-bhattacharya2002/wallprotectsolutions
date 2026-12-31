@@ -1,22 +1,13 @@
 import { isVisible } from "../lib/visibility";
+export { site, SITE_URL } from "./site-public";
 
-export const SITE_URL = "https://www.frpinstallations.com";
-export const site = {
-  legalName: "FRP Installations Inc.",
-  brand: "Wall Protection Solutions",
-  phone: "604-715-9469",
-  email: "info@frpinstallations.com",
-  hours: "Mon–Fri 8am–5pm Pacific Time",
-  visits: "By appointment only",
-  description: "Specialized supply and installation of wall protection, hygienic wall cladding and architectural specialty products for healthcare, institutional and commercial construction across British Columbia and beyond.",
-  badges: [
+export const badges = [
     {name: "VRCA", confirmed: true},
     {name: "Procore Construction Network", confirmed: true},
     {name: "WorkSafeBC registered", confirmed: true},
     {name: "Bonding Facility Established", confirmed: true},
     {name: "BCWCA", confirmed: false},
-  ].filter(isVisible),
-};
+  ].filter(isVisible);
 const office = { streetAddress: "Unit 503 – 19100 Airport Way", addressLocality: "Pitt Meadows", addressRegion: "BC", postalCode: "V3Y 0E2", addressCountry: "CA", confirmed: false };
 export const address = isVisible(office) ? office : undefined;
 export const officeLabel = address && `${address.streetAddress}, ${address.addressLocality}, ${address.addressRegion} ${address.postalCode}`;

@@ -23,7 +23,7 @@ export interface ProjectAudit {
   areas?: string[];
   /** Replaces the record's finish (e.g. when a trim was recorded as the finish). */
   finish?: string | null;
-  metrics?: { label: string; value: string }[];
+  metrics?: { confirmed: boolean; items: { label: string; value: string }[] };
   gc?: string;
   status?: "complete" | "in-progress" | "awarded";
   /** Hide an unverified year. */
@@ -78,9 +78,9 @@ export const projectAudit: Record<string, ProjectAudit> = {
   dtes: {
     title: "Lily’s Community Health Centre / VCH DTES",
     shortDescription:
-      "Comprehensive architectural wall protection package for an approximately 50,000 sq. ft., two-storey community healthcare facility.",
+      "Comprehensive architectural wall protection package for a community healthcare facility.",
     overview:
-      "Lily’s Community Health Centre serves Vancouver’s Downtown Eastside community. Our architectural wall protection package extended across more than 100 rooms of varying functions, washrooms and extensive corridors. The project combined decorative finishes, impact protection and hygienic wall cladding.",
+      "Lily’s Community Health Centre serves Vancouver’s Downtown Eastside community. Our architectural wall protection package extended across rooms of varying functions, washrooms and extensive corridors. The project combined decorative finishes, impact protection and hygienic wall cladding.",
     industries: ["healthcare"],
     facilityType: "Community health centre",
     products: ["wall-protection", "stainless", "frp"],
@@ -93,13 +93,13 @@ export const projectAudit: Record<string, ProjectAudit> = {
       "Inpro Ricochet flexible wall protection",
       "FRP wall panels",
     ],
-    metrics: [
+    metrics: { confirmed: false, items: [
       { label: "Floors", value: "2" },
       { label: "Facility area", value: "Approximately 50,000 sq. ft." },
       { label: "Rooms", value: "100+" },
       { label: "Washrooms", value: "Approximately 20–30" },
       { label: "Corridors", value: "Approximately 1,000–1,500 linear ft." },
-    ],
+    ] },
     hideYear: true,
     confirm: ["Actual products (Whiterock, wet walls, specialties, FRL vs FRP)", "Project completion date"],
   },
