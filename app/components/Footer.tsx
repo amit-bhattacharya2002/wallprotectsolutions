@@ -1,4 +1,3 @@
-"use client";
 import { site, closing } from "@/app/data/site";
 import OfficeAddress from "./OfficeAddress";
 import { productLinks } from "@/app/data/products";
@@ -103,6 +102,7 @@ export default function Footer({ cta, hideCTA = false }: { cta?: Partial<typeof 
                 <span className="text-xs font-semibold text-[#9BCB4A] leading-tight tracking-[0.18em] uppercase mt-1">
                   {site.brand}
                 </span>
+                <span className="text-[0.48rem] sm:text-[0.55rem] font-normal leading-tight opacity-80">{site.divisionLine}</span>
               </div>
             </Link>
             <p className="mb-7 max-w-sm text-[0.95rem] leading-7 text-white/58">

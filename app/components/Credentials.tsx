@@ -1,3 +1,4 @@
+import PreviewBadge from "@/app/components/PreviewBadge";
 import { getStats, type StatId } from "@/app/data/stats";
 
 export default function Credentials({ ids = [] }: { ids?: StatId[] }) {
@@ -13,7 +14,7 @@ export default function Credentials({ ids = [] }: { ids?: StatId[] }) {
       {stats.map(stat => (
         <div className="flex flex-col-reverse justify-end gap-2 bg-[#10233F] p-6 text-white" key={stat.id}>
           <dt className={stat.label ? "text-sm text-white/80" : "sr-only"}>{stat.label || "Bonding"}</dt>
-          <dd className="text-2xl font-semibold tracking-tight">{stat.display}</dd>
+          <dd className="text-2xl font-semibold tracking-tight">{stat.display} {!stat.confirmed && <PreviewBadge />}</dd>
         </div>
       ))}
     </dl>

@@ -36,13 +36,13 @@ const systems = [
     name: "Altro Tegulis",
     href: "/wall-protection/manufacturers/altro",
     relationship: "",
-    description: "Tile-inspired decorative hygienic wall cladding. Include suitable washroom, bathing and long-term care applications; verify specific product variants and installation requirements.",
+    description: "Tile-effect hygienic panels for washrooms, bathing areas and long-term care where specified. Joint details depend on the product variant.",
   },
   {
     name: "True North",
     href: "/wall-protection/manufacturers/true-north",
     relationship: "",
-    description: "Weldable and thermoformable hygienic cladding. Present as another option for suitable applications, including value engineering when engaged and where project requirements and approvals permit.",
+    description: "Weldable and thermoformable hygienic cladding. A value engineering option where project requirements and approvals permit.",
   },
 ];
 

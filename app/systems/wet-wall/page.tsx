@@ -30,6 +30,7 @@ export default function WetWallPage() {
       <main>
         {/* TODO(photo): Owner action — supply verified photos or manufacturer-approved images showing system construction and joint/transition details; confirm projects actually using the specified solid surface system. */}
         <PageHero
+          awaitingConfirmation={isVisible(proposal)}
           visual="photo"
           backgroundPhoto={sitePhotos.systems.wetWall}
           eyebrow="SOLID SURFACE WET WALL SYSTEMS"

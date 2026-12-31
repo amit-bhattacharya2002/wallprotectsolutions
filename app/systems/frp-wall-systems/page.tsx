@@ -1,3 +1,4 @@
+import PreviewBadge from "@/app/components/PreviewBadge";
 import { pageMetadata } from "@/app/lib/metadata";
 import type { Metadata } from "next";
 import { product } from "@/app/data/products";
@@ -92,7 +93,7 @@ export default function FRPWallSystemsPage() {
                   {isVisible(mfr) && (
                     <p className="flex items-baseline gap-3 text-sm leading-relaxed text-gray-600">
                       <CheckBullet />
-                      <span className="text-pretty">{mfr.products}</span>
+                      <span className="text-pretty">{mfr.products} {!mfr.confirmed && <PreviewBadge />}</span>
                     </p>
                   )}
                 </div>

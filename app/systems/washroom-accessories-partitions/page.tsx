@@ -1,3 +1,4 @@
+import PreviewBadge from "@/app/components/PreviewBadge";
 import { pageMetadata } from "@/app/lib/metadata";
 import type { Metadata } from "next";
 import { Footer, Header, PageHero } from "@/app/components";
@@ -28,6 +29,7 @@ export default function Washroom() {
       <Header />
       <main>
         <PageHero
+          awaitingConfirmation={preview}
           title={pageTitle}
           subtitle={pageIntro}
           eyebrow="WASHROOM ACCESSORIES & PARTITIONS"
@@ -53,7 +55,7 @@ export default function Washroom() {
             </div>
             {proposedSuppliers.length > 0 && (
               <p className="mt-7 border-t border-slate-200 pt-5 text-sm text-slate-600">
-                <strong>Prospective suppliers</strong> · {proposedSuppliers.map(supplier => supplier.name).join(" and ")} (pending confirmation)
+                {proposedSuppliers.map(supplier => supplier.name).join(" and ")} <PreviewBadge />
               </p>
             )}
           </section>

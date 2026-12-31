@@ -70,6 +70,7 @@ export default async function CityPage({ params }: { params: Promise<{ slug: str
       <main>
         {/* TODO(photo): city-specific installation photo when available (service-areas.md §5); current image kept. */}
         <PageHero
+          awaitingConfirmation={city.confirmed === false}
           visual="photo"
           backgroundPhoto={sitePhotos.pages.city}
           breadcrumb={`Service Areas · ${city.region}`}

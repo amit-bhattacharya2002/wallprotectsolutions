@@ -1,3 +1,4 @@
+import PreviewBadge from "@/app/components/PreviewBadge";
 import Link from "next/link";
 import SitePhoto from "./SitePhoto";
 import type { SystemOverviewContent } from "@/app/data/system-overviews";
@@ -18,7 +19,7 @@ export default function SystemOverview({
               {overview.eyebrow}
             </p>
             <h2 className="text-3xl font-semibold tracking-tight text-[#0f172a] md:text-4xl">
-              {overview.name}
+              {overview.name} {overview.confirmed === false && <PreviewBadge />}
             </h2>
             <p className="mt-5 max-w-xl text-base font-normal leading-relaxed text-gray-600">
               {overview.summary}

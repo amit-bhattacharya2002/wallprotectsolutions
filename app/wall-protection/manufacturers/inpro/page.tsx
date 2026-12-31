@@ -186,13 +186,6 @@ export default function InproManufacturerPage() {
             <p className="mt-5 max-w-3xl text-base font-medium leading-8 text-slate-600">
               Ricochet is a flexible decorative wall protection product within the Inpro lineup. We supply and install it where a project calls for decorative wall protection.
             </p>
-            <p className="mt-4 max-w-3xl text-sm font-medium leading-7 text-slate-600">
-              Manufacturer technical data:{" "}
-              <a href="https://prod.inprocorp.com/globalassets/resource-documents/ricochet-flexible-wall-protection_specifications.pdf" target="_blank" rel="noopener noreferrer" className="font-semibold text-[#005EB8] underline underline-offset-2 hover:text-[#64A70B]">
-                Inpro Ricochet specification
-              </a>
-              .
-            </p>
           </div>
         </section>
       </main>

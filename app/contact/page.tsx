@@ -1,6 +1,7 @@
 // Copy: reviews/contact.md (Dec 10, 2026) + on-site-measurement.md §2 (site-visit inquiry type).
 // Staff cards come from app/data/staff.ts (all confirmed: false until Beau confirms names and routing).
 // Only the confirmed general mailbox is published; no proposed aliases.
+import PreviewBadge from "@/app/components/PreviewBadge";
 import { pageMetadata } from "@/app/lib/metadata";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -123,7 +124,7 @@ export default function ContactPage() {
               <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
                 {staff.map((person) => (
                   <div key={person.name} className="surface-card p-6">
-                    <h3 className="font-semibold text-[#0f172a]">{person.name}</h3>
+                    <h3 className="font-semibold text-[#0f172a]">{person.name} {!person.confirmed && <PreviewBadge />}</h3>
                     <p className="mt-2 text-sm leading-relaxed text-gray-600">{person.description}</p>
                   </div>
                 ))}

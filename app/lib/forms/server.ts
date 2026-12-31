@@ -1,22 +1,16 @@
-// Server-side form intake. Import only from route handlers.
-//
-// Delivery is INACTIVE by default (HANDOFF: keep email delivery off until Beau approves his work
-// email). FORM_DELIVERY controls it:
-//   (unset) / "off" → nothing is sent; the API answers 503 and the form shows phone/email instead.
-//   "mock"          → writes the message (JSON, attachment metadata only) to FORM_MOCK_DIR or
-//                     <os tmpdir>/frp-form-mock for local testing. Nothing leaves the machine.
-// A real email transport is intentionally not wired; choose a provider when delivery is approved.
-// Recipients always come from env: FORM_TO_<GROUP>, falling back to FORM_TO_DEFAULT.
+// Server-side only. Mock stores an intake locally; Resend sends it to the routed mailbox.
+import { Resend } from "resend";
 import { createHash, randomBytes } from "node:crypto";
 import { mkdir, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import type { FormDefinition, RouteKey, Values } from "./definitions";
 
-export type DeliveryMode = "off" | "mock";
+export type DeliveryMode = "off" | "mock" | "resend";
 
 export function deliveryMode(): DeliveryMode {
-  return process.env.FORM_DELIVERY === "mock" ? "mock" : "off";
+  const mode = process.env.FORM_DELIVERY;
+  return mode === "mock" || mode === "resend" ? mode : "off";
 }
 
 const envKeyFor = (route: RouteKey) => `FORM_TO_${route.toUpperCase()}`;
@@ -171,8 +165,7 @@ export function buildMessage(
     "",
     attachments.length ? `Attachments: ${attachments.map((a) => `${a.name} (${Math.round(a.size / 1024)} KB)`).join(", ")}` : "Attachments: none",
     "",
-    "--- Structured data (JSON) ---",
-    JSON.stringify(payload, null, 2),
+
   ].join("\n");
 
   return {
@@ -188,10 +181,24 @@ export function buildMessage(
   };
 }
 
-/** Deliver a message. Never sends email in this build; see header. */
-export async function deliver(message: IntakeMessage): Promise<{ delivered: boolean; mode: DeliveryMode }> {
+export async function deliver(message: IntakeMessage, files: Attachment[], replyTo: string): Promise<{ delivered: boolean; mode: DeliveryMode }> {
   const mode = deliveryMode();
   if (mode === "off") return { delivered: false, mode };
+
+  if (mode === "resend") {
+    const to = resolveRecipient(message.route).address;
+    const from = process.env.FORM_FROM?.trim();
+    const apiKey = process.env.RESEND_API_KEY?.trim();
+    if (!to || !from || !apiKey) throw new Error("Incomplete form delivery configuration");
+    const escaped = message.text.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
+    const { data, error } = await new Resend(apiKey).emails.send({
+      from, to, replyTo, subject: message.subject, text: message.text,
+      html: `<pre style="font-family: sans-serif; white-space: pre-wrap">${escaped}</pre>`,
+      attachments: files.map(file => ({ filename: file.name, content: file.content, contentType: file.type })),
+    });
+    if (error || !data?.id) throw new Error("Form email was not accepted");
+    return { delivered: true, mode };
+  }
 
   const dir = process.env.FORM_MOCK_DIR || path.join(tmpdir(), "frp-form-mock");
   await mkdir(dir, { recursive: true });

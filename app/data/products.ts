@@ -89,10 +89,7 @@ export const products = [
     "shortName": "Washroom Accessories & Partitions",
     "route": "/systems/washroom-accessories-partitions",
     "description": "Washroom accessories and toilet partitions.",
-    "manufacturers": [
-      "asi",
-      "frost"
-    ],
+    "manufacturers": [],
     "confirmed": true
   },
   {

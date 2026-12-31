@@ -1,5 +1,5 @@
 "use client";
-import { site } from "@/app/data/site";
+import { site } from "@/app/data/site-public";
 import { productLinks } from "@/app/data/products";
 import { services } from "@/app/data/services";
 
@@ -234,9 +234,9 @@ export default function Header() {
         </div>
 
         {/* ── Row 2: Logo + nav (when scrolled) + search bar + CTA ── */}
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-7xl px-4 max-[374px]:px-2 sm:px-6 lg:px-8">
           <div
-            className={`relative flex items-center gap-2 transition-all duration-300 ease-out sm:gap-3 md:gap-6 ${
+            className={`relative flex items-center gap-2 max-[374px]:gap-1 transition-all duration-300 ease-out sm:gap-3 md:gap-6 ${
               isScrolled ? "py-3" : "py-3 md:py-4"
             }`}
           >
@@ -261,6 +261,7 @@ export default function Header() {
               >
                 {site.brand}
               </span>
+              <span className="text-[0.48rem] sm:text-[0.55rem] font-normal leading-tight opacity-80">{site.divisionLine}</span>
             </Link>
 
             {/* Desktop nav — absolutely centered on this row ONLY when scrolled */}
@@ -323,7 +324,7 @@ export default function Header() {
             </div>
 
             {/* Mobile actions */}
-            <div className="ml-auto flex shrink-0 items-center gap-1.5 lg:hidden">
+            <div className="ml-auto flex shrink-0 items-center gap-1.5 max-[374px]:gap-0 lg:hidden">
               <button
                 type="button"
                 onClick={() => setIsSearchOpen(true)}
@@ -435,6 +436,7 @@ export default function Header() {
             <span className="text-[0.62rem] font-semibold uppercase leading-tight tracking-[0.18em] text-[#64A70B]">
               {site.brand}
             </span>
+            <span className="text-[0.48rem] sm:text-[0.55rem] font-normal leading-tight opacity-80">{site.divisionLine}</span>
           </Link>
           <button
             type="button"

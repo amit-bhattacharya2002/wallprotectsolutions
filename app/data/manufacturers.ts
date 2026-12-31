@@ -62,7 +62,7 @@ const records: Omit<Manufacturer, "productIds">[] = [
     category: "hygienic-cladding",
     relationship: "Manufacturer-Trained and Approved Installer",
     products: ["Altro Whiterock — welded seams and thermoformed corners where specified","Altro Puraguard — trim-finished hygienic panels","Altro Tegulis — tile-effect panels with manufacturer-specific joint details"],
-    notes: ["Whiterock is a welded hygienic wall cladding with thermoformed corners where specified.","Puraguard panels are trim-finished.","Tegulis is a tile-effect panel with manufacturer-specific joint details."],
+    notes: ["Whiterock is a welded hygienic wall cladding with thermoformed corners where specified.","Puraguard is trim-finished PVC wall cladding. It is not weldable.","Tegulis is a tile-effect panel with manufacturer-specific joint details."],
     reference: { label: "Altro Tegulis brochure", href: "https://www.altro.com/getmedia/08a7555f-a618-4a67-9275-f8ddb6f60383/Altro-Tegulis-Brochure_2025-WEB.pdf" },
 
     featured: true,
@@ -193,7 +193,7 @@ const records: Omit<Manufacturer, "productIds">[] = [
     products: ["Palram AG-TUF corrugated PVC liner panels"],
     summary: "Corrugated PVC liner panels, distinct from flat-faced interlocking liner profiles.",
     notes: ["AG-TUF is a corrugated PVC liner profile, distinct from flat-faced interlocking liner products."],
-    reference: { label: "Palram AG-TUF", href: "https://www.palram.com/product/ag-tuf-pvc-corrugated-sheets/" },
+    reference: { label: "Palram AG-TUF", href: "https://www.palram.com/product/ag-tuf/" },
     featured: false,
   },
   {
@@ -226,6 +226,7 @@ const records: Omit<Manufacturer, "productIds">[] = [
 // Relationship badges: Supply & Installation unless a documented designation applies.
 export const manufacturers: Manufacturer[] = records.filter(isVisible).map(({ unconfirmedProducts, ...record }) => ({
   ...record,
+  unconfirmedProducts: SHOW_UNCONFIRMED ? unconfirmedProducts : undefined,
   products: SHOW_UNCONFIRMED && unconfirmedProducts ? [...record.products, ...unconfirmedProducts] : record.products,
   productIds: products.filter(p => p.manufacturers.some(slug => slug === record.slug)).map(p => p.id),
 }));

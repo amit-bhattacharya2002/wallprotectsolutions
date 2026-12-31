@@ -319,7 +319,7 @@ export const resourceArticles: ResourceArticle[] = [
   {
     slug: "value-engineering-wall-protection-scopes",
     status: "published",
-    title: "What architects should know about value engineering wall protection scopes",
+    title: "Value engineering without compromising design intent",
     description: "Wall protection scopes are often targeted for value engineering. This article helps teams understand which changes preserve intent and which create long-term performance risk.",
     tags: ["Value Engineering", "Specification", "Architects"],
     summary: [
